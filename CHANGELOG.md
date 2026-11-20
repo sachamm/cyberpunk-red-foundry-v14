@@ -2,6 +2,13 @@
 
 # Changelog
 
+## Unreleased
+
+### Distribution
+
+- Include complete font and incorporated-code notices, the Stack Overflow attribution, and SolutionMaps tile credits in build output and release archives.
+- Check that release archives preserve every required notice verbatim.
+
 ## Version 0.93.0-v14.alpha.4
 
 ### New Features
