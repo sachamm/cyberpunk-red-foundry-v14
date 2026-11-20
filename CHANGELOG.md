@@ -18,6 +18,8 @@
 
 ### Bug Fixes
 
+- Declare system document types and HTML sanitization fields in `system.json`, removing the deprecated `template.json` and its startup warning.
+
 - Support direct migration from Cyberpunk RED 0.88.2 (data model 24) on Foundry V14, including early installation-reference normalization and recursive migration of serialized equipment.
 - Preserve custom Medtech abilities, recognize spaced legacy skill names, avoid duplicate loaded-ammo references, and await NET architecture tile updates during migration.
 - Keep allowed installation types flat and stamp nested equipment only after its migration transformations complete.

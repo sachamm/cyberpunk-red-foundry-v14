@@ -7,16 +7,11 @@ import { validateOverride } from "../system/overrides.js";
  *
  * **Note**: This uses some advanced Javascript techniques that are not necessary for most data models.
  *
- * In template.json, each Actor or Item type can incorporate several templates which are chunks of data that are
- * common across all the types that use them. One way to represent them in the schema for a given Document type is to
- * duplicate schema definitions for the templates and write them directly into the Data Model for the Document type.
- * This works fine for small templates or systems that do not need many Document types but for more complex systems
- * this boilerplate can become prohibitive.
+ * Actor and Item types share schema fragments through reusable Data Model mixins. Duplicating those fragments
+ * directly in every Document type would create unnecessary boilerplate.
  *
- * Here we have opted to instead create a separate Data Model for each template available. These define their own
- * schemas which are then mixed-in to the final schema for the Document type's Data Model. A Document type Data Model
- * can define its own schema unique to it, and then add templates in direct correspondence to those in template.json
- * via SystemDataModel.mixin.
+ * Each mixin defines a schema which is combined with the Document type's own schema via CPRSystemDataModel.mixin.
+ * Document sub-types and their server-side sanitization fields are declared in system.json.
  */
 
 export default class CPRSystemDataModel extends foundry.abstract.DataModel {
