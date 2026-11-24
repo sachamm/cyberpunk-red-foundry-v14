@@ -17,9 +17,17 @@ import {
 /**
  * Upgrade-path regression for the only supported 0.93.0 upgrade path:
  * Foundry v12 + CPR-C 0.92.4 -> Foundry v13 + CPR-C 0.93.0. Each test boots
- * a real (trimmed) community world saved on exactly that version and drives
- * the full migration UI. It then relaunches the same world
- * and asserts that no second migration is offered.
+ * a real community world saved on that path and drives the full migration
+ * UI. It then relaunches the same world and asserts that no second
+ * migration is offered.
+ *
+ * shadowrun-red-little-europe is the third stamp shape: its
+ * dataModelVersion key is absent from the settings store entirely, so the
+ * registration default ("newCprWorld") applies at runtime exactly as for
+ * chromehorizon's stored sentinel. It was created on v0.92.1 (dm37, below
+ * the assumed floor); migration 038 is a no-op on its data (no Medtech role
+ * item), so the below-floor gap is not observable in this fixture. It is
+ * kept untrimmed because it fits under the secure-file cap.
  *
  * Fixtures live in `.playwright/fixtures/` (gitignored); provenance, trim
  * policy, and the fetch recipe are in tests/playwright/fixtures/README.md. A
@@ -43,13 +51,20 @@ const FIXTURES_DIR = path.resolve(".playwright", "fixtures");
 
 /**
  * Happy path first: hope-reborn carries a real numeric stamp ("40") and
- * migrates cleanly even before the stamp fix. chromehorizon is the lost-stamp
- * regression case (stamp "newCprWorld") and runs last, so its pre-fix failure
- * cannot skip the happy path under serial mode.
+ * migrates cleanly even before the stamp fix. The two lost-stamp regression
+ * cases run last, so their pre-fix failures cannot skip the happy path under
+ * serial mode: chromehorizon stores the "newCprWorld" sentinel explicitly,
+ * while shadowrun-red-little-europe's key is absent from the settings store
+ * (the registration default applies at runtime).
  */
 const FIXTURES = [
   { file: "hope-reborn-trimmed.zip", worldId: "hope-reborn" },
   { file: "chromehorizon-trimmed.zip", worldId: "chromehorizon" },
+  {
+    file: "shadowrun-red-little-europe.zip",
+    worldId: "shadowrun-red-little-europe",
+    from: "v12/0.92.x (lost stamp)",
+  },
 ];
 
 // bump up the test timeout since we're starting/stopping new worlds
@@ -110,7 +125,9 @@ async function stopActiveWorld(page, config) {
 
 for (const fixture of FIXTURES) {
   const zipPath = path.join(FIXTURES_DIR, fixture.file);
-  test(`upgrades ${fixture.worldId} from v12/0.92.4 to v13/0.93.0`, async () => {
+  const fromLabel = fixture.from ?? "v12/0.92.4";
+  const title = `upgrades ${fixture.worldId} from ${fromLabel} to v13/0.93.0`;
+  test(title, async () => {
     test.skip(
       !fs.existsSync(zipPath),
       `${fixture.file} is missing from .playwright/fixtures/ - fetch it per tests/playwright/fixtures/README.md`,

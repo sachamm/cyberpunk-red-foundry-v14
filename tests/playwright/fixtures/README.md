@@ -16,15 +16,17 @@ as GitLab Secure Files on the core project:
 
 ## Current fixtures
 
-| File                        | Secure file ID | dataModelVersion stamp        | Role in the spec                                                                                                                                               |
-| --------------------------- | -------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hope-reborn-trimmed.zip`   | 3556432        | `"40"` (numeric string)       | Happy path: stamped world, exercises migrations 041–050 and the click-and-hold confirm. Passes even before the stamp fix.                                      |
-| `chromehorizon-trimmed.zip` | 3556431        | `"newCprWorld"` (stringified) | Lost-stamp regression: no migration ever completed on this world, so pre-fix the migration dialog never appears and the test fails at the confirm-button wait. |
+| File                              | Secure file ID | dataModelVersion stamp                       | Role in the spec                                                                                                                                                                                                          |
+| --------------------------------- | -------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hope-reborn-trimmed.zip`         | 3556432        | `"40"` (numeric string)                      | Happy path: stamped world, exercises migrations 041–050 and the click-and-hold confirm. Passes even before the stamp fix.                                                                                                 |
+| `chromehorizon-trimmed.zip`       | 3556431        | `"newCprWorld"` (stringified)                | Lost-stamp regression: no migration ever completed on this world, so pre-fix the migration dialog never appears and the test fails at the confirm-button wait.                                                            |
+| `shadowrun-red-little-europe.zip` | 3556462        | key absent (runtime default `"newCprWorld"`) | Third stamp shape: created on v0.92.1 (dm37, below the assumed floor). No Medtech role item, so migration 038 is a no-op on its data and the below-floor gap is not observable here. Kept untrimmed (fits under the cap). |
 
-Both archives contain a single top-level folder matching the world id
-(`hope-reborn/`, `chromehorizon/`), with `world.json` `coreVersion` 12.343 and
-`systemVersion` v0.92.4. Full sha256 checksums are reported by the GitLab API
-and verified on every fetch; they need not be duplicated here.
+Each archive contains a single top-level folder matching the world id, with
+`world.json` `coreVersion` 12.343 and `systemVersion` v0.92.4 — except
+`shadowrun-red-little-europe`, which was created on v0.92.1 and is kept
+untrimmed because it fits under the secure-file cap.
+duplicated here.
 
 ## Fetching locally
 
