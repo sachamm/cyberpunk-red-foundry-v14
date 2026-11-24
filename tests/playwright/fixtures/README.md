@@ -26,7 +26,6 @@ Each archive contains a single top-level folder matching the world id, with
 `world.json` `coreVersion` 12.343 and `systemVersion` v0.92.4 — except
 `shadowrun-red-little-europe`, which was created on v0.92.1 and is kept
 untrimmed because it fits under the secure-file cap.
-duplicated here.
 
 ## Fetching locally
 
