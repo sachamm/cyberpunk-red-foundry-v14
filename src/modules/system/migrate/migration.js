@@ -4,6 +4,7 @@ import MigrationApp from "./migration-app.js";
 import CPR from "../config.js";
 import DEV_MODE from "../devMode.js";
 import MigrationError from "./migration-error.js";
+import * as DataModelVersion from "./data-model-version.js";
 
 /**
  * This class provides a method to find and execute all migrations that are needed
@@ -27,19 +28,27 @@ export default class MigrationRunner {
   };
 
   /**
+   * The data model version we assume for a world whose stamp is missing or
+   * lost but which contains content: the oldest version this release still
+   * supports migrating from (system 0.92.4).
+   */
+  static #ASSUMED_FLOOR_VERSION = 38;
+
+  /**
    * Set up some basic data on the migration runner.
-   *
-   * @param {Number} currDataModelVersion - the current data model version
-   * @param {Number} newDataModelVersion - the data model version we want to get to, may be multiple versions ahead
    */
   constructor() {
-    this.currentDataModelVersion = game.settings.get(
-      game.system.id,
-      "dataModelVersion",
-    );
+    // The raw setting value: a numeric string, the "newCprWorld" sentinel on
+    // brand-new worlds, or nothing parseable when the stamp was lost.
+    const rawVersion = game.settings.get(game.system.id, "dataModelVersion");
+    this.currentDataModelVersion =
+      DataModelVersion.parseDataModelVersion(rawVersion);
     this.newDataModelVersion = MigrationRunner.#LATEST_VERSION;
 
-    this.#migrationClasses = this.filterMigrationClasses();
+    // Computed lazily by the `migrationClasses` getter: for a lost-stamp
+    // world the class list depends on whether the world has content, which
+    // is not loaded yet when this constructor runs in the "init" hook.
+    this.#migrationClasses = null;
 
     // The following properties are set in `migrateWorld()`.
     // They are not necessary to compute unless migrations are needed.
@@ -78,7 +87,44 @@ export default class MigrationRunner {
     return this.#currentMigration;
   }
 
+  /**
+   * Classify this world's data model version stamp. Evaluated on demand, not
+   * at construction: it needs the world's actor and item counts, which are
+   * only loaded once boot has passed the "init" hook.
+   *
+   * @returns {Object} see DataModelVersion.classifyMigration
+   */
+  get stampClassification() {
+    return DataModelVersion.classifyMigration({
+      version: this.currentDataModelVersion,
+      actorCount: game.actors?.size ?? 0,
+      itemCount: game.items?.size ?? 0,
+      latestVersion: MigrationRunner.#LATEST_VERSION,
+      minimumVersion: MigrationRunner.#MINIMUM_VERSION.dataModel,
+      assumedFloorVersion: MigrationRunner.#ASSUMED_FLOOR_VERSION,
+    });
+  }
+
+  /**
+   * The data model version migrations run from: the parsed stamp, or the
+   * assumed floor for a lost-stamp world with content. For worlds that need
+   * no migration at all this is the latest version, so no classes are ever
+   * selected.
+   *
+   * @returns {number}
+   */
+  get effectiveFromVersion() {
+    const classification = this.stampClassification;
+    if (classification.fromVersion !== undefined)
+      return classification.fromVersion;
+    if (classification.version !== undefined) return classification.version;
+    return MigrationRunner.#LATEST_VERSION;
+  }
+
   get migrationClasses() {
+    if (this.#migrationClasses === null) {
+      this.#migrationClasses = this.filterMigrationClasses();
+    }
     return this.#migrationClasses;
   }
 
@@ -102,9 +148,11 @@ export default class MigrationRunner {
    * @return {boolean}
    */
   get needsMigration() {
+    const { action } = this.stampClassification;
     return (
-      game.settings.get(game.system.id, "dataModelVersion") <
-      this.newDataModelVersion
+      action === "migrate" ||
+      action === "assume-floor" ||
+      action === "below-minimum"
     );
   }
 
@@ -152,16 +200,13 @@ export default class MigrationRunner {
    * @return {Array<typeof BaseMigrationScript>} - an ordered list of BaseMigrationScript subclasses.
    */
   filterMigrationClasses() {
-    const { currentDataModelVersion, newDataModelVersion } = this;
-    // Brand new world, already at the latest data model, no migrations needed.
-    if (currentDataModelVersion === "newCprWorld") return [];
-
+    const { effectiveFromVersion, newDataModelVersion } = this;
+    // A world already at (or beyond) the latest data model selects no
+    // classes; a lost-stamp world with content migrates from the assumed floor.
     const migrationClasses = Object.values(Migrations)
       .filter((Migration) => {
         const { version } = Migration;
-        return (
-          version > currentDataModelVersion && version <= newDataModelVersion
-        );
+        return version > effectiveFromVersion && version <= newDataModelVersion;
       })
       .sort((a, b) => (a.version > b.version ? 1 : -1));
     return migrationClasses;
@@ -219,7 +264,7 @@ export default class MigrationRunner {
     // Enforce a minimum version that user has to migrate from.
     // Below this, they will be instructed to first update to
     // the minimum version.
-    const { currentDataModelVersion } = this;
+    const currentDataModelVersion = this.effectiveFromVersion;
     const MINIMUM_VERSION = MigrationRunner.#MINIMUM_VERSION;
     const belowMinimumVersion =
       currentDataModelVersion < MINIMUM_VERSION.dataModel;
@@ -258,12 +303,34 @@ export default class MigrationRunner {
     if (this.migrationSuccessful) {
       // Let the system know that the world has been migrated,
       // so we can show the Changelog upon refresh.
-      game.settings.set(game.system.id, "justMigrated", true);
+      await game.settings.set(game.system.id, "justMigrated", true);
+      // Record the new data model version in the same success block: it must
+      // land with justMigrated, or a world left without a stamp would skip
+      // every future migration silently.
+      await game.settings.set(
+        game.system.id,
+        "dataModelVersion",
+        String(this.newDataModelVersion),
+      );
     }
 
     await migrationApp.setCurrentPhase("end");
 
     return this.migrationSuccessful;
+  }
+
+  /**
+   * Record that this world is already at the latest data model without
+   * running any migrations. Brand-new worlds - and lost-stamp worlds with no
+   * content - have nothing to migrate, but should still carry a real numeric
+   * stamp so future version checks work.
+   */
+  async recordLatestDataModelVersion() {
+    await game.settings.set(
+      game.system.id,
+      "dataModelVersion",
+      String(this.newDataModelVersion),
+    );
   }
 
   /**
