@@ -75,8 +75,11 @@ export default class ClothingUpgradeEffects extends BaseMigrationScript {
       }
     }
     for (const key of Object.keys(legacy)) {
-      delete modifiers[key];
-      if (!serialized) modifiers[`-=${key}`] = null;
+      this.constructor.safeDelete(
+        itemData,
+        `system.modifiers.${key}`,
+        !serialized,
+      );
     }
   }
 }

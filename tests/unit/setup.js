@@ -40,5 +40,18 @@ globalThis.foundry = {
   utils: {
     mergeObject: (a, b) => ({ ...a, ...b }),
     duplicate: (o) => JSON.parse(JSON.stringify(o)),
+    getProperty: (obj, key) =>
+      key
+        .split(".")
+        .reduce((acc, part) => (acc == null ? undefined : acc[part]), obj),
+    hasProperty: (obj, key) => {
+      let curr = obj;
+      for (const part of key.split(".")) {
+        if (curr == null || typeof curr !== "object" || !(part in curr))
+          return false;
+        curr = curr[part];
+      }
+      return true;
+    },
   },
 };

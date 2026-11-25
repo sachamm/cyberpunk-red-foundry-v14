@@ -102,25 +102,28 @@ export default class BaseMigrationScript {
   }
 
   /**
-   * Return a data object that can be merged to delete a document property. This method
-   * safely checks if the property exists before passing back the Foundry-specific directive to
-   * delete a property. Attempting to delete keys in normal JS ways produces errors when calling
-   * Doc.update().
+   * Safely delete a property from a document data object during migration. Deletes the key in
+   * memory and, when `createDbDeleteKey` is true, also adds Foundry's `-=` deletion directive so
+   * `Document.update()` removes the key from the database.
    *
-   * Example deletion key that will delete "data.whatever.property":
-   *    { "data.whatever.-=property": null }
+   * Example deletion key that will delete "system.whatever.property":
+   *    { "system.whatever.-=property": null }
    *
-   * @param {Document} doc - document (item or actor) that we intend to delete properties on
-   * @param {String} prop - dot-notation of the property, "data.roleInfo.role" for example
-   * @returns {Object}
+   * @param {Object} doc - document data (item or actor) to delete properties on
+   * @param {String} prop - dot-notation path of the property, e.g. "system.source"
+   * @param {Boolean} [createDbDeleteKey=true] - whether to also add the Foundry `-=` deletion key
+   *   (pass `false` for plain serialized objects inside arrays such as `cprInstallTree`)
    */
-  static safeDelete(doc, prop) {
+  static safeDelete(doc, prop, createDbDeleteKey = true) {
     if (!foundry.utils.hasProperty(doc, prop)) return;
 
-    const key = prop.match(/.\../)
-      ? prop.replace(/.([^.]*)$/, ".-=$1")
-      : `-=${prop}`;
-    foundry.utils.setProperty(doc, key, null);
+    const parts = prop.split(".");
+    const lastKey = parts.pop();
+    const parent = parts.length
+      ? foundry.utils.getProperty(doc, parts.join("."))
+      : doc;
+    delete parent[lastKey];
+    if (createDbDeleteKey) parent[`-=${lastKey}`] = null;
   }
 
   /**

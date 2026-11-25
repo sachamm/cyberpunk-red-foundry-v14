@@ -47,15 +47,16 @@ export default class RemoveUnusedInstallFlag extends BaseMigrationScript {
     function deleteFlag(tree) {
       for (const itemData of tree) {
         // Update migration record for all item data in tree.
+        itemData.flags ??= {};
         itemData.flags[systemId] = {
           ...itemData.flags[systemId],
           _migration: migrationData,
         };
 
-        BaseMigrationScript.safeDelete(itemData, `flags.cprInstallTree`);
+        BaseMigrationScript.safeDelete(itemData, "flags.cprInstallTree", false);
 
         // Recurse into nested cprInstallTree if present.
-        const childTree = itemData.flags?.cprInstallTree;
+        const childTree = ContainerUtils.getInstallTreeFlag(itemData);
         if (Array.isArray(childTree) && childTree.length > 0) {
           deleteFlag(childTree);
         }
