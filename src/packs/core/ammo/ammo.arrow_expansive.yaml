@@ -29,6 +29,7 @@ system:
         <p>The second Critical Injury does not deal bonus damage.</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

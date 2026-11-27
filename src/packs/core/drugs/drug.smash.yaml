@@ -224,6 +224,7 @@ system:
       </blockquote>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   price:
     market: 10
   revealed: true

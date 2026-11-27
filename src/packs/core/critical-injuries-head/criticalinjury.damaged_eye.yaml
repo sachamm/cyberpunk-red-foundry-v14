@@ -72,6 +72,7 @@ system:
     value: |
       <p>-2 to Ranged and Perception (Sight).</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

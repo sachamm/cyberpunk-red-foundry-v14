@@ -26,6 +26,7 @@ system:
         Contains 8 shots and can be recharged.
       </p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

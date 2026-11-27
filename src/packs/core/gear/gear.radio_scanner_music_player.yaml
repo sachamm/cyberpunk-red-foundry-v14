@@ -24,6 +24,7 @@ system:
       <p>Receive radio transmissions. Range: 1 mile.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

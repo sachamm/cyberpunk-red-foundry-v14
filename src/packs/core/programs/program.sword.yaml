@@ -24,6 +24,7 @@ system:
     value: |
       <p>Deals 3d6 REZ to Black ICE or 2d6 Rez damage to non-Black ICE.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false

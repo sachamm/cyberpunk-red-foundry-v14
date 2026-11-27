@@ -23,6 +23,7 @@ system:
       <p>Detect listening devices. Range 2m/yds.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

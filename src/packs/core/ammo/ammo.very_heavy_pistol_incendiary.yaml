@@ -29,6 +29,7 @@ system:
       </p>
       <blockquote><p>Fire effects do not stack.</p></blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

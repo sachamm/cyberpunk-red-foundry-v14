@@ -45,6 +45,7 @@ system:
   handsReq: 0
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: true
@@ -57,26 +58,15 @@ system:
   isElectronic: false
   isRanged: true
   magazine:
-    ammoData: null
     max: 1
     value: 0
   modifiers:
-    Wardrobe & Style:
-      isSituational: false
-      onByDefault: false
-      type: modifier
-      value: null
     attackmod:
       isSituational: false
       onByDefault: false
       type: modifier
       value: null
     bodySp:
-      isSituational: false
-      onByDefault: false
-      type: modifier
-      value: null
-    cool:
       isSituational: false
       onByDefault: false
       type: modifier

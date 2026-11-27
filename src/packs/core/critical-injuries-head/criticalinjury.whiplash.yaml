@@ -19,6 +19,7 @@ system:
       <p>No other effects beyond increasing the base Death Save Penalty by
       1.</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

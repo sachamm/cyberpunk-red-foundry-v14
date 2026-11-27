@@ -23,6 +23,7 @@ system:
       <p>A bag to carry and conceal items.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

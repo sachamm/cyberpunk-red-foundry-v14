@@ -23,6 +23,7 @@ system:
       <p>Multi-purpose tool that fits in your pocket.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

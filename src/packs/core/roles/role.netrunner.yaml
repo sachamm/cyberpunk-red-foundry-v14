@@ -25,6 +25,7 @@ system:
       </p>
   favorite: false
   hasRoll: true
+  ignoredByBrowser: false
   isSituational: false
   mainRoleAbility: Interface
   onByDefault: false

@@ -23,6 +23,7 @@ system:
       <p>Meal replacement bar.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

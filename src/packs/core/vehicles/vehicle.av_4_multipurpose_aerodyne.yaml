@@ -27,6 +27,7 @@ system:
         <p><strong>Moto Rank Required:</strong> 7</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: true
     allowedTypes:

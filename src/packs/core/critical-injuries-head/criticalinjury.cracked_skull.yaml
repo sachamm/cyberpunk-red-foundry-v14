@@ -22,6 +22,7 @@ system:
         damage).
       </p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

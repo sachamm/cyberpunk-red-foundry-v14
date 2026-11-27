@@ -24,6 +24,7 @@ system:
       <p>Provides shelter from the weather and space for one person.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: true
     allowedTypes:

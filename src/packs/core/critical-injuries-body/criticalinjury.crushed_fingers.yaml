@@ -65,6 +65,7 @@ system:
     value: |
       <p>-4 to hand actions.</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

@@ -29,6 +29,7 @@ system:
         <p><em>Not currently supported, manually reduce armour on hit</em></p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

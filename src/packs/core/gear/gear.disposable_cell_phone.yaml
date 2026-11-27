@@ -23,6 +23,7 @@ system:
       <p>Voice calls only.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

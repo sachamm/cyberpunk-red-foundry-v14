@@ -153,7 +153,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:
@@ -162,7 +161,6 @@ system:
   revealed: true
   rof: 1
   size: 1
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 362

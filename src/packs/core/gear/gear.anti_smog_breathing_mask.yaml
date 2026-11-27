@@ -23,6 +23,7 @@ system:
       <p>Airborne toxin filter.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

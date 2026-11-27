@@ -30,6 +30,7 @@ system:
   headLocation:
     ablation: 0
     sp: 18
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

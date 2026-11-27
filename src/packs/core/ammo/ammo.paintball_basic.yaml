@@ -23,6 +23,7 @@ system:
     value: |
       <p>Regular paintballs that don't do any damage. Can obstruct vision.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

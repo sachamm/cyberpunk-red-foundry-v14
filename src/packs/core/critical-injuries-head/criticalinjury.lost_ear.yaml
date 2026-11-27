@@ -66,6 +66,7 @@ system:
         to hearing based Perception.
       </p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

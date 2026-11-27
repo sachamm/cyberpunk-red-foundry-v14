@@ -27,6 +27,7 @@ system:
         has 1 use per Netrun.
       </p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false

@@ -29,6 +29,7 @@ system:
         <p>Non-lethal damage not currently supported by system.</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

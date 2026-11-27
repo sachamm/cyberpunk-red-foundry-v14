@@ -60,6 +60,7 @@ system:
       </p>
   favorite: false
   hasRoll: false
+  ignoredByBrowser: false
   isSituational: false
   mainRoleAbility: Operator
   onByDefault: false

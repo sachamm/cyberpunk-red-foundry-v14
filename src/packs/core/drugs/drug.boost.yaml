@@ -128,6 +128,7 @@ system:
       </ul>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   price:
     market: 50
   revealed: true

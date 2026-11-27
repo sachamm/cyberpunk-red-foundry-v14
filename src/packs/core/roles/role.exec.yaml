@@ -25,6 +25,7 @@ system:
       </p>
   favorite: false
   hasRoll: false
+  ignoredByBrowser: false
   isSituational: false
   mainRoleAbility: Teamwork
   onByDefault: false

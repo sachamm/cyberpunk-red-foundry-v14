@@ -19,6 +19,7 @@ system:
       <p>Suffer crit damage at end of turn if you move more than 4m/yrds on
       foot.</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

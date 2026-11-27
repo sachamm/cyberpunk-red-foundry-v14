@@ -64,6 +64,7 @@ system:
     value: |
       <p>-4 to Speech Actions.</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

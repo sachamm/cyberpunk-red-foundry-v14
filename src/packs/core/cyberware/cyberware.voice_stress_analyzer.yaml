@@ -98,6 +98,7 @@ system:
     static: 3
   ignoreArmorPercent: 50
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: false
@@ -111,7 +112,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:

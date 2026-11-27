@@ -23,6 +23,7 @@ system:
       <p>Protects the wearer from radiation.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

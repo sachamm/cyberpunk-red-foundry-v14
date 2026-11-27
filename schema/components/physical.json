@@ -12,7 +12,10 @@
           "type": "boolean"
         }
       },
-      "required": ["concealable", "isConcealed"]
+      "required": [
+        "concealable",
+        "isConcealed"
+      ]
     },
     "brand": {
       "type": "string",
@@ -133,5 +136,7 @@
       ]
     }
   },
-  "required": ["concealable"]
+  "required": [
+    "concealable"
+  ]
 }

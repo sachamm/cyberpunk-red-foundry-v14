@@ -71,6 +71,7 @@ system:
     value: |
       <p>Eye is removed. -4 to Ranged Attacks and vision based Perception.</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 0

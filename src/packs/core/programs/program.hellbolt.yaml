@@ -27,6 +27,7 @@ system:
         insulated.
       </p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false

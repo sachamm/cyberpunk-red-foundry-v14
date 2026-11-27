@@ -64,6 +64,7 @@ system:
     value: |
       <p>-2 to every action.</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 13

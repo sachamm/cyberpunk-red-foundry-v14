@@ -27,6 +27,7 @@ system:
         for 1d6 rounds.1 use per netrun.
       </p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false

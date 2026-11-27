@@ -36,6 +36,7 @@ system:
       </blockquote>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   price:
     market: 0
   revealed: true

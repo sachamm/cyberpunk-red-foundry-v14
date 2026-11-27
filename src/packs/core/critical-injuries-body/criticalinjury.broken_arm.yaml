@@ -18,6 +18,7 @@ system:
     value: |
       <p>Arm unusable. Drop what it was holding</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

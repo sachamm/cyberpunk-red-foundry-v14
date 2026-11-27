@@ -23,6 +23,7 @@ system:
     value: |
       <p>Double ablation to armor.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

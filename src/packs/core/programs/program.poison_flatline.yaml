@@ -24,6 +24,7 @@ system:
     value: |
       <p>Destroys a non-Black ICE on the enemy's cyberdeck at random.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false

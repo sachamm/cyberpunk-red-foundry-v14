@@ -29,6 +29,7 @@ system:
       </p>
       <blockquote><p>Does not affect inorganic targets.</p></blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

@@ -37,7 +37,6 @@ system:
     market: 20
   providesHardening: false
   revealed: true
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 353

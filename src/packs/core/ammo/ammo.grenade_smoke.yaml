@@ -26,6 +26,7 @@ system:
         <p>Tasks obscured by smoke have a <strong>-4 penalty</strong>.</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

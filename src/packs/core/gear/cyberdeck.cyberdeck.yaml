@@ -22,6 +22,7 @@ system:
       <p>Netrunner deck. 7 slots.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: true

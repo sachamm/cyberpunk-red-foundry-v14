@@ -23,6 +23,7 @@ system:
       <p>Magnification: x2 or x3.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

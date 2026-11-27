@@ -23,6 +23,7 @@ system:
       <p>Tool bag filled with basic tools for everyday repairs.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

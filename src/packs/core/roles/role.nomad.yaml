@@ -164,6 +164,7 @@ system:
       </p>
   favorite: false
   hasRoll: false
+  ignoredByBrowser: false
   isSituational: false
   mainRoleAbility: Moto
   onByDefault: false

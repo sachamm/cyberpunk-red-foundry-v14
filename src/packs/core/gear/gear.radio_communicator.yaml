@@ -23,6 +23,7 @@ system:
       <p>Range: 1 mile. In-ear.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

@@ -42,6 +42,7 @@ system:
   handsReq: 2
   ignoreArmorPercent: 50
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:
@@ -51,7 +52,6 @@ system:
     usedSlots: 0
   isRanged: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:

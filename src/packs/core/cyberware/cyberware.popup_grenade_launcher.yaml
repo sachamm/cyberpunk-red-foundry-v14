@@ -52,6 +52,7 @@ system:
     static: 7
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: clinic
   installedItems:
     allowed: true
@@ -66,7 +67,6 @@ system:
   isRanged: true
   isWeapon: true
   magazine:
-    ammoData: null
     max: 1
     value: 0
   price:

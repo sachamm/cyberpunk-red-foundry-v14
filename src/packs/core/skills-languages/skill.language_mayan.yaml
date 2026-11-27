@@ -20,6 +20,7 @@ system:
     value: ""
   difficulty: typical
   favorite: false
+  ignoredByBrowser: false
   level: 4
   skillType: language
   sources:

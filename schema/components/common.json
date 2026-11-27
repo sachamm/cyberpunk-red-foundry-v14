@@ -9,11 +9,16 @@
           "type": "string"
         }
       },
-      "required": ["value"]
+      "required": [
+        "value"
+      ]
     },
     "favorite": {
       "type": "boolean",
       "const": false
+    },
+    "ignoredByBrowser": {
+      "type": "boolean"
     },
     "sources": {
       "type": "array",
@@ -29,9 +34,32 @@
             "minimum": 0
           }
         },
-        "required": ["page"]
+        "required": [
+          "page"
+        ]
       }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "book": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "page"
+      ]
     }
   },
-  "required": ["description", "favorite", "sources"]
+  "required": [
+    "description",
+    "favorite",
+    "ignoredByBrowser",
+    "sources"
+  ]
 }

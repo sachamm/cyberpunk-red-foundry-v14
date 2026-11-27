@@ -19,6 +19,7 @@ system:
     value: |
       <p>Hand removed, drop anything it was holding.</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

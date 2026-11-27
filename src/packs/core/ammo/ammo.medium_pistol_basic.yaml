@@ -23,6 +23,7 @@ system:
     value: |
       <p>Basic ammo, nothing special.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

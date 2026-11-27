@@ -19,6 +19,7 @@ system:
     value: |
       <p>Next turn: No action, move only.</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

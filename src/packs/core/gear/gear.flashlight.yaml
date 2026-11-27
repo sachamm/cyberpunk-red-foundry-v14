@@ -68,6 +68,7 @@ system:
       <p>10h of light on a single charge. 100m/yd range.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

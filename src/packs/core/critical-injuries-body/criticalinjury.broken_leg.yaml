@@ -64,6 +64,7 @@ system:
     value: |
       <p>-4 MOVE (minimum MOVE of 1).</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

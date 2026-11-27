@@ -23,6 +23,7 @@ system:
       <p>A braindance viewing device.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

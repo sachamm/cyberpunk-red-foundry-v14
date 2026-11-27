@@ -26,6 +26,7 @@ system:
         end of their turn unless they use action to extinguish flames. Does not stack.
       </p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

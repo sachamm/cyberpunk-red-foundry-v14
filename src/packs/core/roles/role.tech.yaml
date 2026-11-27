@@ -1003,7 +1003,6 @@ system:
   onByDefault: false
   rank: 4
   skill: "--"
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 147

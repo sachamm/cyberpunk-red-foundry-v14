@@ -23,6 +23,7 @@ system:
       <p>Comm scrambler/receiver.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

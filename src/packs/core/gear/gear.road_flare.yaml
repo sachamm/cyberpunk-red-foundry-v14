@@ -68,6 +68,7 @@ system:
       <p>Range: 100m/yd. Duration: 1h. Provides illumination.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

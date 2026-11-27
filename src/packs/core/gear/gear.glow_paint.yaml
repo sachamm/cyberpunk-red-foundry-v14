@@ -23,6 +23,7 @@ system:
       <p>Spraypaint with glow-in-the-dark effect.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

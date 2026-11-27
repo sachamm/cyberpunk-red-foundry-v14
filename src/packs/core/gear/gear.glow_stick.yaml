@@ -68,6 +68,7 @@ system:
       <p>Duration: 10h. Range: 4m/yds.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

@@ -65,6 +65,7 @@ system:
     value: |
       <p>Leg is removed. Cannot Dodge. -6 MOVE (minimum MOVE of 1).</p>
   favorite: false
+  ignoredByBrowser: false
   location: body
   quickFix:
     dvFirstAid: 0

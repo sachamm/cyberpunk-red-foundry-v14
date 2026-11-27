@@ -24,6 +24,7 @@ system:
       <p>Show your allegiance with Gang colors!</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

@@ -69,6 +69,7 @@ system:
     value: |
       <p>+2 to Speed while Rezzed.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   interface: 0
   isRezzed: false
