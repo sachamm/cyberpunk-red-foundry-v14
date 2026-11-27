@@ -1,3 +1,4 @@
+import { cprConfirm } from "../../dialog/cpr-dialog.js";
 import CPRSystemUtils from "../../utils/cpr-systemUtils.js";
 import Progress from "../../utils/Progress.js";
 import CPR from "../config.js";
@@ -147,6 +148,16 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
   #lastMsgTime = Date.now();
 
   /**
+   * Full-screen backdrop element blocking pointer interaction with Foundry's
+   * canvas, sidebar, and UI chrome while MigrationApp is open, while still
+   * allowing Foundry windows (such as Module Management and its reload prompt)
+   * to stack cleanly above MigrationApp.
+   *
+   * @type {HTMLElement|null}
+   */
+  #backdropElement = null;
+
+  /**
    * A private reference to the migration runner which created this app.
    *
    * @type {MigrationRunner}
@@ -242,6 +253,7 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
       navigate: MigrationApp.navigateMessages,
       confirmMigration: MigrationApp.confirmMigration,
       togglePackSelection: MigrationApp.togglePackSelection,
+      openModuleManagement: MigrationApp.openModuleManagement,
       refresh: MigrationApp.refresh,
     },
     modal: true,
@@ -282,11 +294,15 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
     // Gather modules that have relevant compendia.
     const defaultMods = game.settings.get(game.system.id, "moduleMigrationIds");
     context.packModules = {};
+    context.hasInactiveModules = false;
     Object.keys(this.modPackOptions).forEach((moduleId) => {
       const mod = game.modules.get(moduleId);
+      const active = Boolean(mod?.active);
+      if (!active) context.hasInactiveModules = true;
       const modData = {
         title: mod.title,
-        selected: defaultMods.includes(moduleId),
+        active,
+        selected: active && defaultMods.includes(moduleId),
       };
       context.packModules[moduleId] = modData;
     });
@@ -308,9 +324,11 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
   /** @override */
   _onFirstRender(_context, _options) {
     const { element } = this;
+    element.show();
     const devModeShowModal = DEV_MODE.migrations.app.modal;
-    if (this.options.modal && devModeShowModal) element.showModal();
-    else element.show();
+    if (this.options.modal && devModeShowModal) {
+      this.#lockBackground();
+    }
 
     this.renderNav(); // Hide nav buttons.
 
@@ -386,15 +404,90 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
   }
 
   /**
+   * Locks Foundry's underlying canvas and UI chrome (`#board`, `#interface`)
+   * with a full-screen backdrop and `inert` attribute so users cannot interact
+   * with the world while MigrationApp is open, while still allowing Foundry
+   * ApplicationV2 windows (such as Module Management and its reload prompt)
+   * to stack cleanly above MigrationApp.
+   *
+   * @returns {void}
+   */
+  #lockBackground() {
+    if (!this.#backdropElement) {
+      const backdrop = document.createElement("div");
+      backdrop.className = "cpr-migration-backdrop";
+      document.body.appendChild(backdrop);
+      this.#backdropElement = backdrop;
+    }
+
+    for (const id of ["board", "interface"]) {
+      const el = document.getElementById(id);
+      if (el) el.inert = true;
+    }
+  }
+
+  /**
+   * Opens Foundry's Module Management application above MigrationApp.
+   *
+   * @returns {Promise<void>}
+   */
+  static async openModuleManagement() {
+    const existingApp = foundry.applications.instances.get("module-management");
+    const moduleManagement =
+      existingApp || new foundry.applications.sidebar.apps.ModuleManagement();
+
+    await moduleManagement.render({ force: true });
+    moduleManagement.bringToFront?.();
+  }
+
+  /**
    * Toggles the selection of a pack by adding or removing the 'text-pill' class.
+   * If the module is currently deactivated in Foundry, prevents checking it and
+   * prompts the user with option to open Module Management.
    *
    * @param {Event} event - The event that triggered the toggle.
    * @param {HTMLElement} target - The element with [data-action] attribute which triggered the event.
-   * @return {void}
+   * @return {Promise<void>}
    */
-  static togglePackSelection(event, target) {
-    if (target === event.target) return; // Prevent double click of label/checkbox.
-    target.classList.toggle("text-pill");
+  static async togglePackSelection(event, target) {
+    const checkbox = target.querySelector('input[type="checkbox"]');
+    if (event.target !== checkbox) return; // Prevent double click of label/icon/checkbox.
+
+    if (target.dataset.moduleActive !== "true") {
+      event.preventDefault();
+      checkbox.checked = false;
+      target.classList.remove("text-pill");
+
+      const { moduleId } = target.dataset;
+      const mod = game.modules.get(moduleId);
+      const moduleTitle = mod?.title ?? moduleId;
+
+      const openManager = await cprConfirm(
+        CPRSystemUtils.Format("CPR.migration.app.inactiveModuleDialogContent", {
+          moduleTitle,
+        }),
+        {
+          title: CPRSystemUtils.Localize(
+            "CPR.migration.app.inactiveModuleDialogTitle",
+          ),
+          yes: {
+            label: "CPR.migration.buttons.moduleManagement",
+            icon: "fa-solid fa-cubes",
+          },
+          no: {
+            label: "CPR.migration.buttons.dismiss",
+            icon: "fa-solid fa-xmark",
+          },
+        },
+      );
+
+      if (openManager) {
+        await MigrationApp.openModuleManagement.call(this);
+      }
+      return;
+    }
+
+    target.classList.toggle("text-pill", checkbox.checked);
   }
 
   /**
@@ -414,8 +507,10 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
       formData.moduleChoices = [formData.moduleChoices];
     }
 
-    // Filter out empty values.
-    const moduleChoiceIds = formData.moduleChoices.filter((c) => c);
+    // Filter out empty values and any inactive modules.
+    const moduleChoiceIds = formData.moduleChoices.filter(
+      (c) => c && game.modules.get(c)?.active,
+    );
 
     // Save user choices, if indicated.
     if (formData.saveSelection)
