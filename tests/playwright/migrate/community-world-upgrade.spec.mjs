@@ -15,21 +15,13 @@ import {
 } from "../../../tools/playwright/setup/foundry-setup.mjs";
 
 /**
- * Upgrade-path regression for 0.93.0 upgrades from Foundry v12 worlds. The
- * recommended source release is CPR-C 0.92.4; any world stamped at a data
- * model from 0.92.0 (dm34) to 0.92.4 (dm38) is a supported source. The three
- * fixtures cover a stamped world ("40"), the stored-sentinel lost stamp, and
- * the absent-key lost stamp on a dm37-era world. Each test boots a real
+ * Upgrade-path tests for 0.93.0 upgrades from Foundry v12 worlds. The
+ * recommended source release is CPR-C 0.92.4 but any world stamped at a data
+ * model from 0.92.0 (dm34) to 0.92.4 (dm38) should work. The three
+ * fixtures cover a stamped world at "40", one unknown, and one
+ * unknown on a dm37-era world. Each test boots a real
  * community world and drives the full migration UI. It then relaunches the
  * same world and asserts that no second migration is offered.
- *
- * shadowrun-red-little-europe is the third stamp shape: its
- * dataModelVersion key is absent from the settings store entirely, so the
- * registration default ("newCprWorld") applies at runtime exactly as for
- * chromehorizon's stored sentinel. It was created on v0.92.1 (dm37, below
- * the assumed floor); migration 038 is a no-op on its data (no Medtech role
- * item), so the below-floor gap is not observable in this fixture. It is
- * kept untrimmed because it fits under the secure-file cap.
  *
  * Fixtures live in `.playwright/fixtures/` (gitignored); provenance, trim
  * policy, and the fetch recipe are in tests/playwright/fixtures/README.md. A

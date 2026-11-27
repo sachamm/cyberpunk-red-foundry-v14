@@ -249,15 +249,13 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
 
     // Collect every top-level document in a single round trip, then check each
     // post-migration shape in Node against the per-script coverage map.
+    // Note that IDs are essentially random, so we need to go by names.
     const docs = await page.evaluate(() => ({
       items: game.items.map((i) => i.toObject()),
       actors: game.actors.map((a) => a.toObject()),
     }));
 
     expect(docs.items.length, "fixture item count").toBe(16);
-    // Six actors: the five fixture documents plus the Black ICE template
-    // actor the system auto-creates on first launch (create-black-ice-actor.js).
-    // Its _id is random, so identify it by type and name.
     expect(docs.actors.length, "fixture actor count").toBe(6);
     const itemById = new Map(docs.items.map((d) => [d._id, d]));
     const actorById = new Map(docs.actors.map((d) => [d._id, d]));
@@ -289,8 +287,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     // 035: a weapon created on the actor sheet (no weaponSkill) gets "Handgun".
     expect(stunGun.system.weaponSkill, "035").toBe("Handgun");
 
-    // 036: 'programs' becomes 'program'. The dev branch produces a nested
-    // array while MR !1741 flattens it, so assert on the flattened set.
+    // 036: 'programs' becomes 'program' with a flattened list
     const allowedTypes = cyberdeck.system.installedItems.allowedTypes.flat();
     expect(allowedTypes, "036").toContain("program");
     expect(allowedTypes, "036").toContain("itemUpgrade");
@@ -304,10 +301,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       IDS.rubberAmmo,
     ]);
 
-    // 038: the Medtech role's abilities are reconfigured into exactly three.
-    // RoleDataModel.migrateData sorts role abilities by name (a behaviour
-    // predating 0.92.4), so the derived "Surgery" lands between the two
-    // renamed abilities rather than last, as the migration script appends it.
+    // 038: the Medtech role's abilities are reconfigured into exactly three
     expect(
       medtech.system.abilities.map((a) => a.name),
       "038",
@@ -349,11 +343,8 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       "systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_rubber.svg",
     );
 
-    // 041: the legacy top-level install tree flag is removed; the system-
-    // scoped tree is kept and each entry receives the migration record. The
-    // nested program is asserted through the system-scoped copy, which 041
-    // never touches (leftover "-=" markers on other copies are version-
-    // dependent and deliberately not asserted).
+    // 041: the legacy top-level install tree flag is removed
+    // the system-scoped tree is kept and each entry receives the migration record.
     expect(cyberdeck.flags.cprInstallTree, "041").toBeUndefined();
     const installTree = cyberdeck.flags[SYSTEM_ID].cprInstallTree;
     expect(installTree.length, "041").toBe(1);
@@ -377,14 +368,10 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       bonus: 5,
     });
 
-    // 043: loot boxes are hidden from the document browser.
+    // 043: loot boxes are hidden from the document browser
     expect(itemById.get(IDS.lootBox).system.ignoredByBrowser, "043").toBe(true);
 
-    // 044: every item's single source becomes a sources array. The raw
-    // record no longer carries a `system.source` key, but the deprecated
-    // field is still declared in the common schema (nullable SchemaField),
-    // so v13's schema cleaning re-injects it as null at every document
-    // construction - assert that, not absence.
+    // 044: every item's single source becomes a sources array
     for (const item of docs.items) {
       expect(item.system.source, `044 ${item.name}`).toBeNull();
       expect(Array.isArray(item.system.sources), `044 ${item.name}`).toBe(true);
@@ -404,8 +391,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       "systems/cyberpunk-red-core/icons/compendium/cyberware/wolvers.svg",
     );
 
-    // 046: content moved to the dlc module is relinked - both image paths and
-    // branded-weapon compendium UUIDs.
+    // 046: content moved to the dlc module is relinked
     expect(clothingUpgrade.img, "046").toBe(
       "systems/cyberpunk-red-core/icons/compendium/upgrades/bulletproof_glass.svg",
     );
@@ -428,7 +414,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     );
 
     // 049: legacy clothing modifiers are preserved as reference data and
-    // converted into a transferring Active Effect (ADD mode).
+    // converted into a transferring Active Effect.
     expect(
       clothingUpgrade.flags[SYSTEM_ID].legacyClothingModifiers,
       "049",
@@ -482,7 +468,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     expect(bottoms.effects.length, "049").toBe(0);
 
     // 050: the Tech role's four Expertise abilities become situational bonuses
-    // that grant the seven Maker skills; user-set ranks are preserved and only
+    // that grant the seven Maker skills. User-set ranks are preserved and only
     // Field Expertise is on by default.
     const techAbilities = new Map(
       tech.system.abilities.map((a) => [a.name, a]),
