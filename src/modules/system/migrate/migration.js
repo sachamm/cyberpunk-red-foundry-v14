@@ -29,8 +29,8 @@ export default class MigrationRunner {
 
   /**
    * The data model version we assume for a world whose stamp is missing or
-   * lost but which contains content: the oldest version this release still
-   * supports migrating from (system 0.92.4).
+   * lost but which contains content: the 0.92.4 baseline, the recommended
+   * release to update through before 0.93.0 (see CHANGELOG).
    */
   static #ASSUMED_FLOOR_VERSION = 38;
 

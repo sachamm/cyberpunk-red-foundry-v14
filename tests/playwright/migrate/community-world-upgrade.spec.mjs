@@ -15,11 +15,13 @@ import {
 } from "../../../tools/playwright/setup/foundry-setup.mjs";
 
 /**
- * Upgrade-path regression for the only supported 0.93.0 upgrade path:
- * Foundry v12 + CPR-C 0.92.4 -> Foundry v13 + CPR-C 0.93.0. Each test boots
- * a real community world saved on that path and drives the full migration
- * UI. It then relaunches the same world and asserts that no second
- * migration is offered.
+ * Upgrade-path regression for 0.93.0 upgrades from Foundry v12 worlds. The
+ * recommended source release is CPR-C 0.92.4; any world stamped at a data
+ * model from 0.92.0 (dm34) to 0.92.4 (dm38) is a supported source. The three
+ * fixtures cover a stamped world ("40"), the stored-sentinel lost stamp, and
+ * the absent-key lost stamp on a dm37-era world. Each test boots a real
+ * community world and drives the full migration UI. It then relaunches the
+ * same world and asserts that no second migration is offered.
  *
  * shadowrun-red-little-europe is the third stamp shape: its
  * dataModelVersion key is absent from the settings store entirely, so the

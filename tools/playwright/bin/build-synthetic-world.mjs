@@ -9,11 +9,15 @@ import { pathToFileURL } from "node:url";
  * Builds the synthetic migration-coverage world fixture:
  * `.playwright/fixtures/synthetic-migration-coverage.zip`.
  *
- * The world is a minimal, fully bootable Foundry v12 / CPR-C v0.92.4 world
- * (dataModelVersion stamp "34") whose documents are the committed fixture docs
- * from `tests/playwright/fixtures/previous-version-fixtures.json`, already in
- * their pre-migration shapes so that every migration script after 34 (035-050)
- * has at least one document to act on. The spec
+ * The world is a minimal, fully bootable Foundry v12 world whose shell claims
+ * CPR-C v0.92.4 (the recommended 0.93.0 source release) but whose
+ * dataModelVersion stamp is "34" - the minimum supported data model, shipped
+ * with 0.92.0. The stamp is deliberately older than the shell so that every
+ * migration script after 34 (035-050) has at least one document to act on,
+ * including 035-038, which a real 0.92.4 -> 0.93.0 upgrade would never run.
+ * The documents are the committed fixture docs from
+ * `tests/playwright/fixtures/previous-version-fixtures.json`, already in
+ * their pre-migration shapes. The spec
  * `tests/playwright/migrate/synthetic-migration-coverage.spec.mjs` generates
  * the zip in beforeAll, imports it, drives the v12 -> v13 / 0.92.4 -> 0.93.0
  * migration UI, and asserts the version-independent post-shape of every

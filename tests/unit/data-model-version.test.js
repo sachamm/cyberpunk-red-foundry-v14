@@ -8,8 +8,8 @@ import {
  * Test the dataModelVersion parse/classify helpers that back the
  * migration stamp fix.
  *
- * Note that 38 is the dataModelVersion that shipped with 0.92.4,
- * and everything to 50 is what is in 0.93.0.
+ * Note that 38 is the dataModelVersion of the 0.92.4 baseline (first
+ * shipped with 0.92.3), and everything to 50 is what is in 0.93.0.
  */
 const LATEST_VERSION = 50;
 const MINIMUM_VERSION = 34;

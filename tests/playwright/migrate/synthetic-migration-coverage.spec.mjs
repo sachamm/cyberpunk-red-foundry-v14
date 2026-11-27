@@ -15,31 +15,13 @@ import {
 } from "../../../tools/playwright/setup/foundry-setup.mjs";
 
 /**
- * Synthetic upgrade-path coverage for every migration script in the range a
- * supported 0.93.0 upgrade can run: Foundry v12 + CPR-C 0.92.4 -> Foundry v13
- * + CPR-C 0.93.0. The world below is stamped at dataModelVersion "34", so a
- * single migration pass runs scripts 035-050 - the full range, including
- * 035-037, which the lost-stamp assume-floor path (floor 38) never reaches.
- * The world carries at least one impacted object per script; the per-script
- * coverage map is asserted below and documented in
- * tests/playwright/fixtures/README.md.
- *
- * Unlike the community worlds in .playwright/fixtures/ (trimmed real saves
- * hosted as secure files), this zip is generated on demand by
- * tools/playwright/bin/build-synthetic-world.mjs from committed source data,
- * so nothing world-shaped is committed and CI needs no secure-file fetch:
- * beforeAll builds it into .playwright/fixtures/ (gitignored; a failed build
- * fails this spec loudly), and cprc-cicd publishes the generated zip as a
- * test-browser artifact. The base documents are committed fixture docs
- * (tests/playwright/fixtures/previous-version-fixtures.json), already in
- * their pre-migration shapes; the cyberdeck carries a nested cprInstallTree
- * to exercise migration 041 (variant used in MR !1741).
- *
- * Assertions are deliberately version-independent: where a post-shape differs
- * between the dev branch and MR !1741 (036's nested-vs-flat allowedTypes,
- * 041's leftover "-=" marker keys), only what holds for both is asserted.
- * Objects that may receive data-model defaults on load are checked with
- * toMatchObject; scalars and flags (unstructured, no injection) exactly.
+ * Synthetic upgrade-path coverage for every migration script a supported
+ * 0.93.0 upgrade can run: Foundry v12 + CPR-C 0.92.x -> Foundry v13 +
+ * CPR-C 0.93.0. The world's shell claims CPR-C v0.92.4 (the recommended
+ * source release), but its dataModelVersion stamp is "34" - the minimum
+ * supported data model, shipped with 0.92.0 - deliberately older than the
+ * shell so a single migration pass runs scripts 035-050, including 035-038,
+ * which a real 0.92.4 -> 0.93.0 upgrade would never run.
  *
  * The test drives the full migration UI, asserts the outcome stamp, relaunches
  * the world to prove no second migration is offered, then collects every
@@ -61,15 +43,9 @@ import {
 
 const SYSTEM_ID = "cyberpunk-red-core";
 const WORLD_ID = "synthetic-migration-coverage";
-// Generated on demand into the gitignored .playwright/ directory (the same
-// one CI's fetch-secure-files.mjs drops the community zips into); cprc-cicd
-// publishes it as a test-browser artifact.
 const ZIP_PATH = path.resolve(".playwright", "fixtures", `${WORLD_ID}.zip`);
-
-/** Every top-level document is stamped with this record after migration. */
 const STAMP = { previous: 34, current: 50 };
 
-/** Deterministic fixture ids (see tools/playwright/bin/build-synthetic-world.mjs). */
 const IDS = {
   cyberdeck: "AUMkHYqfODTjgtMD",
   stunGun: "yJ8sMz4BMgQ7ZH3K",
@@ -116,9 +92,6 @@ test.beforeAll(async () => {
     );
   }
   activeWorldId = session.worldId;
-
-  // Generate the fixture world from the committed sample docs. There is no
-  // committed zip to fall back to, so a build failure fails this spec loudly.
   await buildSyntheticWorld({ outZipPath: ZIP_PATH });
 });
 
@@ -133,11 +106,6 @@ async function withCleanPage(fn) {
   }
 }
 
-/*
- * Probe the server directly: while a world is active, GET /setup redirects to
- * /join (this bare request carries no session cookie); without an active
- * world it reaches the setup screen or its admin gate.
- */
 async function worldIsActive(config) {
   try {
     const response = await fetch(`${config.url}/setup`, { redirect: "follow" });
@@ -163,7 +131,7 @@ async function stopActiveWorld(page, config) {
   await expectWorldStopped(page, config);
 }
 
-test("upgrades synthetic-migration-coverage from dm34/0.92.4 to dm50/0.93.0", async () => {
+test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", async () => {
   const config = resolveHarnessConfig({
     mode: "test",
     dataPathMode: "isolated",
