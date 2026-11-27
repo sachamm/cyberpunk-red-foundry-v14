@@ -12,7 +12,7 @@ during a CI run. They are acted upon by
 customized (within reason and within the UI), the better.
 
 A second, fully deterministic fixture for per-script coverage is generated on
-demand from the committed sample docs in this directory — see
+demand from the committed fixture docs in this directory — see
 [Synthetic coverage world](#synthetic-coverage-world).
 
 The zips are **not** committed — `.playwright/` is gitignored. They are hosted
@@ -60,7 +60,7 @@ world's compendium packs.
 fully deterministic fixture: `synthetic-migration-coverage.zip`. Unlike the
 community worlds above, it is **not committed** — the spec generates it on
 demand in `beforeAll` via `tools/playwright/bin/build-synthetic-world.mjs`
-from the committed sample docs (`previous-version-fixtures.json`) and writes
+from the committed fixture docs (`previous-version-fixtures.json`) and writes
 it to `.playwright/fixtures/` (gitignored). A failed build fails the spec
 loudly, and cprc-cicd publishes the generated zip as a test-browser artifact.
 
@@ -75,10 +75,11 @@ skipped as already migrated.
 
 Five actors (V plus one blackIce, container, demon, and mook — every actor
 type a script in range migrates) and 16 items covering every item type an
-impacted script touches. Sample documents contributed by the community
-(`previous-version-fixtures.json`); the cyberdeck install-tree shape extends
-the sample with a nested `cprInstallTree` to exercise migration 041 (variant
-used in MR !1741). After the first launch the world carries a sixth actor:
+impacted script touches. The documents are committed fixture input
+(`previous-version-fixtures.json`), already in the pre-migration shapes the
+coverage table below describes; the cyberdeck carries a nested
+`cprInstallTree` to exercise migration 041 (variant used in MR !1741). After
+the first launch the world carries a sixth actor:
 the Black ICE template that the system auto-creates (random id, identified by
 type and name in the spec). V's three embedded items are stored in the
 `actors.items` sublevel like any real Foundry world.
@@ -95,8 +96,8 @@ This writes `.playwright/fixtures/synthetic-migration-coverage.zip` for manual
 inspection (the spec itself regenerates it on every run). The output is
 byte-stable — zip entry timestamps are pinned and LevelDB's timestamped info
 log is dropped — so repeated builds produce identical archives. Rebuild after
-changing the generator, the sample JSON, or any fixture pre-shape a spec
-assertion depends on.
+changing the generator or the fixture JSON (a spec assertion may depend on
+any document's pre-migration shape).
 
 ### Per-script coverage
 

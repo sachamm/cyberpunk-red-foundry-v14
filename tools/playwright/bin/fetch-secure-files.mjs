@@ -3,10 +3,9 @@
  * `.playwright/fixtures/`, verifying each file's sha256 against the checksum
  * reported by the API.
  *
- * CI only: self-gates on `CI_JOB_TOKEN` + `CI_API_V4_URL`, so a local run is a
- * no-op. Local developers fetch fixtures by hand instead - see
- * `tests/playwright/fixtures/README.md` for the recipe. Called from
- * `run-tests.mjs` after the build, before Playwright starts.
+ * Distributing worlds is against the homebrew policy, so we store a few as
+ * "secure files" in gitlab, much like a token or other credential. They're used
+ * test migrations; there's no better test than real user data.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -41,8 +40,9 @@ async function main() {
     fail("Neither CI_PROJECT_ID nor CI_PROJECT_PATH is set.");
   }
 
+  // get the list of secure files (worlds) via API
+  // the gitlab CLI equivalent is: `glab securefile list`
   const headers = { Authorization: `Bearer ${token}` };
-
   const listUrl = `${apiBase}/projects/${projectId}/secure_files`;
   const listResponse = await fetch(listUrl, { headers });
   if (!listResponse.ok) {
@@ -65,6 +65,7 @@ async function main() {
 
   fs.mkdirSync(FIXTURES_DIR, { recursive: true });
 
+  // we assume a sha256 checksum, and make sure it is not already downloaded
   for (const file of zips) {
     if (file.checksum_algorithm !== "sha256") {
       fail(
@@ -84,6 +85,7 @@ async function main() {
       continue;
     }
 
+    // gitlab CLI equivalent: `glab securefile get ${file.id}` (e.g. 3556432)
     const downloadUrl = `${apiBase}/projects/${projectId}/secure_files/${file.id}/download`;
     const downloadResponse = await fetch(downloadUrl, { headers });
     if (!downloadResponse.ok) {

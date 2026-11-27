@@ -55,7 +55,7 @@
       "_id": "hgYX1T8OCsSUL5zC",
       "name": "Metalgear",
       "type": "armor",
-      "img": "systems/cyberpunk-red-core/icons/compendium/armor/metalgear.svg",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/tactile_boot.svg",
       "flags": {
         "cyberpunk-red-core": {
           "_migration": {
@@ -86,9 +86,7 @@
         },
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -142,9 +140,7 @@
         "favorite": false,
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -209,12 +205,105 @@
       "type": "cyberdeck",
       "img": "systems/cyberpunk-red-core/icons/compendium/gear/cyberdeck_excellent.svg",
       "flags": {
-        "cprInstallTree": [],
+        "cprInstallTree": [
+          {
+            "_id": "NestedUpgrade001",
+            "name": "Hardened Circuitry",
+            "type": "itemUpgrade",
+            "flags": {
+              "cprInstallTree": [
+                {
+                  "_id": "NestedProgram001",
+                  "name": "Armor (Nested)",
+                  "type": "program",
+                  "flags": {
+                    "cprInstallTree": [],
+                    "cyberpunk-red-core": {
+                      "_migration": {
+                        "current": 34,
+                        "previous": "33"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cyberpunk-red-core": {
+                "_migration": {
+                  "current": 34,
+                  "previous": "33"
+                },
+                "cprInstallTree": [
+                  {
+                    "_id": "NestedProgram001",
+                    "name": "Armor (Nested)",
+                    "type": "program",
+                    "flags": {
+                      "cprInstallTree": [],
+                      "cyberpunk-red-core": {
+                        "_migration": {
+                          "current": 34,
+                          "previous": "33"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
         "cyberpunk-red-core": {
           "_migration": {
             "current": 33,
             "previous": "24"
-          }
+          },
+          "cprInstallTree": [
+            {
+              "_id": "NestedUpgrade001",
+              "name": "Hardened Circuitry",
+              "type": "itemUpgrade",
+              "flags": {
+                "cprInstallTree": [
+                  {
+                    "_id": "NestedProgram001",
+                    "name": "Armor (Nested)",
+                    "type": "program",
+                    "flags": {
+                      "cprInstallTree": [],
+                      "cyberpunk-red-core": {
+                        "_migration": {
+                          "current": 34,
+                          "previous": "33"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "cyberpunk-red-core": {
+                  "_migration": {
+                    "current": 34,
+                    "previous": "33"
+                  },
+                  "cprInstallTree": [
+                    {
+                      "_id": "NestedProgram001",
+                      "name": "Armor (Nested)",
+                      "type": "program",
+                      "flags": {
+                        "cprInstallTree": [],
+                        "cyberpunk-red-core": {
+                          "_migration": {
+                            "current": 34,
+                            "previous": "33"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       },
       "effects": [],
@@ -232,14 +321,8 @@
         "installLocation": "mall",
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade",
-            "programs"
-          ],
-          "list": [
-            "Item.yommG7jwlXzoyf8Z",
-            "yommG7jwlXzoyf8Z"
-          ],
+          "allowedTypes": ["itemUpgrade", "programs"],
+          "list": ["yommG7jwlXzoyf8Z"],
           "slots": 9,
           "usedSlots": 0
         },
@@ -300,9 +383,7 @@
         "installLocation": "clinic",
         "installedItems": {
           "allowed": false,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -401,9 +482,7 @@
         "favorite": false,
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -461,9 +540,7 @@
         "installLocation": "mall",
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -760,9 +837,7 @@
         "favorite": false,
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 3,
           "usedSlots": 0
@@ -795,9 +870,7 @@
       },
       "effects": [],
       "system": {
-        "ammoVariety": [
-          "battery"
-        ],
+        "ammoVariety": ["battery"],
         "attackmod": 0,
         "brand": "",
         "canIgnoreArmor": false,
@@ -822,9 +895,7 @@
         "ignoreBelowSP": 0,
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "itemUpgrade"
-          ],
+          "allowedTypes": ["itemUpgrade"],
           "list": [],
           "slots": 0,
           "usedSlots": 0
@@ -850,8 +921,71 @@
         "unarmedAutomaticCalculation": true,
         "usage": "equipped",
         "usesType": "magazine",
-        "weaponSkill": "Handgun",
         "weaponType": "heavyPistol"
+      }
+    },
+    "roleMedtech": {
+      "_id": "MedtechRole00000",
+      "name": "Medtech",
+      "type": "role",
+      "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Role.svg",
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 33,
+            "previous": "24"
+          }
+        }
+      },
+      "effects": [],
+      "system": {
+        "abilities": [
+          {
+            "bonusRatio": 1,
+            "bonuses": [],
+            "hasRoll": true,
+            "isSituational": false,
+            "multiplier": 0.5,
+            "name": "Medical Tech",
+            "onByDefault": false,
+            "rank": 3,
+            "skill": "varying",
+            "stat": "tech",
+            "universalBonuses": []
+          },
+          {
+            "bonusRatio": 1,
+            "bonuses": [],
+            "hasRoll": true,
+            "isSituational": false,
+            "multiplier": 0.5,
+            "name": "Surgery",
+            "onByDefault": false,
+            "rank": 4,
+            "skill": "varying",
+            "stat": "tech",
+            "universalBonuses": []
+          }
+        ],
+        "addRoleAbilityRank": true,
+        "bonusRatio": 1,
+        "bonuses": [],
+        "description": {
+          "value": "<p>Tech Maker role.</p>"
+        },
+        "favorite": false,
+        "hasRoll": false,
+        "isSituational": false,
+        "mainRoleAbility": "Maker",
+        "onByDefault": false,
+        "rank": 4,
+        "skill": "--",
+        "source": {
+          "book": "Core",
+          "page": 147
+        },
+        "stat": "--",
+        "universalBonuses": []
       }
     }
   },
@@ -917,9 +1051,7 @@
           },
           "effects": [],
           "system": {
-            "ammoVariety": [
-              "battery"
-            ],
+            "ammoVariety": ["battery"],
             "attackmod": 0,
             "brand": "",
             "canIgnoreArmor": false,
@@ -944,10 +1076,8 @@
             "ignoreBelowSP": 0,
             "installedItems": {
               "allowed": true,
-              "allowedTypes": [
-                "itemUpgrade"
-              ],
-              "list": [],
+              "allowedTypes": ["itemUpgrade"],
+              "list": ["WOJD6hQVUVEK8AsJ", "DanglingUpgrade0"],
               "slots": 0,
               "usedSlots": 0
             },
@@ -1071,9 +1201,7 @@
             "installLocation": "clinic",
             "installedItems": {
               "allowed": false,
-              "allowedTypes": [
-                "itemUpgrade"
-              ],
+              "allowedTypes": ["itemUpgrade"],
               "list": [],
               "slots": 3,
               "usedSlots": 0
@@ -1157,29 +1285,19 @@
           }
         },
         "improvementPoints": {
-          "transactions": [
-            [
-              "Initial IP",
-              "100"
-            ]
-          ],
+          "transactions": [["Initial IP", "100"]],
           "value": 100
         },
         "information": {
           "alias": "V",
           "description": "<p>Mercenary</p>",
           "history": "",
-          "notes": ""
+          "notes": "@UUID[Compendium.cyberpunk-red-core.upgrades.itemUpgrade.ajAbsPsSmQxsBbKn] @UUID[Compendium.cyberpunk-red-core.core_weapons-branded.weapon.BrandedWeapon0]"
         },
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "cyberware",
-            "programs"
-          ],
-          "list": [
-            "Actor.CharActorId00001.Item.9pZMYMlVFeWDS56L"
-          ]
+          "allowedTypes": ["cyberware", "programs"],
+          "list": ["9pZMYMlVFeWDS56L"]
         },
         "lifepath": {
           "aboutPeople": "",
@@ -1264,12 +1382,7 @@
           }
         },
         "wealth": {
-          "transactions": [
-            [
-              "Starting eddies",
-              "2550"
-            ]
-          ],
+          "transactions": [["Starting eddies", "2550"]],
           "value": 2550
         },
         "weapons": {}
@@ -1453,9 +1566,7 @@
         },
         "installedItems": {
           "allowed": true,
-          "allowedTypes": [
-            "cyberware"
-          ],
+          "allowedTypes": ["cyberware"],
           "list": []
         },
         "reputation": {

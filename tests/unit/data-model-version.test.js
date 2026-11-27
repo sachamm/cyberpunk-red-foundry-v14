@@ -8,9 +8,8 @@ import {
  * Test the dataModelVersion parse/classify helpers that back the
  * migration stamp fix.
  *
- * The literals below mirror the release-critical values for 0.93.0: latest
- * data model 50, minimum supported source 34 (system "0.89.3"), and the
- * assumed floor 38 (system 0.92.4) for worlds whose stamp is missing or lost.
+ * Note that 38 is the dataModelVersion that shipped with 0.92.4,
+ * and everything to 50 is what is in 0.93.0.
  */
 const LATEST_VERSION = 50;
 const MINIMUM_VERSION = 34;

@@ -30,10 +30,10 @@ import {
  * so nothing world-shaped is committed and CI needs no secure-file fetch:
  * beforeAll builds it into .playwright/fixtures/ (gitignored; a failed build
  * fails this spec loudly), and cprc-cicd publishes the generated zip as a
- * test-browser artifact. The base documents are community-contributed
- * samples (tests/playwright/fixtures/previous-version-fixtures.json), and
- * the cyberdeck install-tree shape extends the sample with a nested
- * cprInstallTree to exercise migration 041 (variant used in MR !1741).
+ * test-browser artifact. The base documents are committed fixture docs
+ * (tests/playwright/fixtures/previous-version-fixtures.json), already in
+ * their pre-migration shapes; the cyberdeck carries a nested cprInstallTree
+ * to exercise migration 041 (variant used in MR !1741).
  *
  * Assertions are deliberately version-independent: where a post-shape differs
  * between the dev branch and MR !1741 (036's nested-vs-flat allowedTypes,
