@@ -3,25 +3,27 @@ import AdmZip from "adm-zip";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 /*
  * Builds the synthetic migration-coverage world fixture:
- * `tests/playwright/fixtures/synthetic-migration-coverage.zip`.
+ * `.playwright/fixtures/synthetic-migration-coverage.zip`.
  *
  * The world is a minimal, fully bootable Foundry v12 / CPR-C v0.92.4 world
  * (dataModelVersion stamp "34") whose documents are the community sample docs
- * from `previous-version-fixtures.json` reshaped so that every migration
- * script after 38 (035-050) has at least one document to act on. The spec
- * `tests/playwright/migrate/synthetic-migration-coverage.spec.mjs` imports the
- * zip, drives the v12 -> v13 / 0.92.4 -> 0.93.0 migration UI, and asserts the
- * version-independent post-shape of every affected document.
+ * from `tests/playwright/fixtures/previous-version-fixtures.json` reshaped so
+ * that every migration script after 38 (035-050) has at least one document to
+ * act on. The spec
+ * `tests/playwright/migrate/synthetic-migration-coverage.spec.mjs` generates
+ * the zip in beforeAll, imports it, drives the v12 -> v13 / 0.92.4 -> 0.93.0
+ * migration UI, and asserts the version-independent post-shape of every
+ * affected document.
  *
  * Unlike the community worlds (which are trimmed real saves hosted as secure
- * files), this fixture is generated from committed source data so CI never
- * needs to fetch anything: run `npm run build:synthetic-fixture` after
- * changing the sample docs or a pre-shape below, and commit the new zip.
- *
- * Run from the repo root: `node tools/playwright/bin/build-synthetic-world.mjs`.
+ * files), this fixture is generated on demand from committed source data: no
+ * world-shaped artifact is committed, `.playwright/` is gitignored, and CI
+ * publishes the generated zip as a test-browser artifact via cprc-cicd. Run
+ * `npm run build:synthetic-fixture` to inspect the zip by hand.
  */
 
 const FIXTURES_DIR = path.resolve("tests", "playwright", "fixtures");
@@ -29,8 +31,11 @@ const SAMPLE_DOCS_PATH = path.join(
   FIXTURES_DIR,
   "previous-version-fixtures.json",
 );
-const OUT_ZIP_PATH = path.join(
-  FIXTURES_DIR,
+// Generated output: never committed (.playwright/ is gitignored), and the
+// same directory CI's fetch-secure-files.mjs drops the community zips into.
+const OUT_ZIP_PATH = path.resolve(
+  ".playwright",
+  "fixtures",
   "synthetic-migration-coverage.zip",
 );
 
@@ -47,6 +52,11 @@ const STAMP_DOC_ID = "SyntheticStamp00";
 
 // Fixed timestamp so the generated _stats blocks are stable across rebuilds.
 const FIXED_TIME = Date.parse("2026-09-15T12:00:00Z");
+// adm-zip stamps new entries with the build machine's current time; pin every
+// entry to a fixed instant so the archive bytes do not depend on when (or in
+// which timezone) the zip is built. Local components, because adm-zip packs
+// header.time through the Date's local getters.
+const ZIP_ENTRY_TIME = new Date(2026, 8, 15, 12, 0, 0);
 
 // Pre-shape document ids (none of these exist in the sample docs).
 const MEDTECH_ROLE_ID = "MedtechRole00000";
@@ -71,15 +81,20 @@ const STORES = [
   "users",
 ];
 
-await main();
-
 /**
- * Reads the sample docs, applies the pre-shapes, and writes the zip.
+ * Builds the synthetic world zip from the committed sample docs.
  *
- * @returns {Promise<void>}
+ * @param {{sampleDocsPath?: string, outZipPath?: string}} [options]
+ *   - `sampleDocsPath`: input JSON (default SAMPLE_DOCS_PATH)
+ *   - `outZipPath`: output zip (default OUT_ZIP_PATH); parent directories are
+ *     created if missing
+ * @returns {Promise<{outZipPath: string, actorCount: number, itemCount: number, embeddedItemCount: number}>}
  */
-async function main() {
-  const fixture = JSON.parse(fs.readFileSync(SAMPLE_DOCS_PATH, "utf8"));
+export async function buildSyntheticWorld({
+  sampleDocsPath = SAMPLE_DOCS_PATH,
+  outZipPath = OUT_ZIP_PATH,
+} = {}) {
+  const fixture = JSON.parse(fs.readFileSync(sampleDocsPath, "utf8"));
   const items = Object.values(fixture.Item);
   const actors = Object.values(fixture.Actor);
 
@@ -102,19 +117,41 @@ async function main() {
       settings: [buildStampSetting()],
     });
 
+    // LevelDB's info log (LOG) embeds wall-clock timestamps and thread ids;
+    // drop it so rebuilds are byte-identical. Foundry recreates it on boot.
+    for (const store of STORES) {
+      const infoLog = path.join(worldDir, "data", store, "LOG");
+      if (fs.existsSync(infoLog)) fs.rmSync(infoLog);
+    }
+
     const zip = new AdmZip();
     addDirectoryToZip(zip, worldDir, WORLD_ID);
-    fs.mkdirSync(FIXTURES_DIR, { recursive: true });
-    zip.writeZip(OUT_ZIP_PATH);
+    fs.mkdirSync(path.dirname(outZipPath), { recursive: true });
+    zip.writeZip(outZipPath);
 
-    console.log(
-      `Wrote ${OUT_ZIP_PATH} (${fs.statSync(OUT_ZIP_PATH).size} bytes) ` +
-        `with ${actors.length} actor(s), ${items.length} item(s), ` +
-        `${embeddedItems.length} embedded item record(s), 1 user, 1 setting.`,
-    );
+    return {
+      outZipPath,
+      actorCount: actors.length,
+      itemCount: items.length,
+      embeddedItemCount: embeddedItems.length,
+    };
   } finally {
     fs.rmSync(worldDir, { recursive: true, force: true });
   }
+}
+
+// Direct-execution guard: `npm run build:synthetic-fixture` runs this file as
+// a CLI; imports (the spec) only call buildSyntheticWorld.
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const result = await buildSyntheticWorld();
+  console.log(
+    `Wrote ${result.outZipPath} (${fs.statSync(result.outZipPath).size} bytes) ` +
+      `with ${result.actorCount} actor(s), ${result.itemCount} item(s), ` +
+      `${result.embeddedItemCount} embedded item record(s), 1 user, 1 setting.`,
+  );
 }
 
 /**
@@ -444,6 +481,9 @@ async function writeStores(worldDir, docsByStore) {
 
 /**
  * Adds every file under `dir` to the zip under `<prefix>/<relative path>`.
+ * adm-zip sorts entries by name when writing, so the archive bytes depend on
+ * entry names and content only - except timestamps, which are pinned to
+ * ZIP_ENTRY_TIME per entry.
  *
  * @param {AdmZip} zip - the zip being built
  * @param {string} dir - the directory to add
@@ -454,6 +494,9 @@ function addDirectoryToZip(zip, dir, prefix) {
     const full = path.join(dir, entry.name);
     const zipName = `${prefix}/${entry.name}`;
     if (entry.isDirectory()) addDirectoryToZip(zip, full, zipName);
-    else zip.addFile(zipName, fs.readFileSync(full));
+    else {
+      const fileEntry = zip.addFile(zipName, fs.readFileSync(full));
+      fileEntry.header.time = ZIP_ENTRY_TIME;
+    }
   }
 }
