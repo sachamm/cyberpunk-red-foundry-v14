@@ -287,11 +287,11 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     // 035: a weapon created on the actor sheet (no weaponSkill) gets "Handgun".
     expect(stunGun.system.weaponSkill, "035").toBe("Handgun");
 
-    // 036: 'programs' becomes 'program' with a flattened list
-    const allowedTypes = cyberdeck.system.installedItems.allowedTypes.flat();
-    expect(allowedTypes, "036").toContain("program");
-    expect(allowedTypes, "036").toContain("itemUpgrade");
-    expect(allowedTypes, "036").not.toContain("programs");
+    // 036: 'programs' becomes 'program'; the resulting list is flat and exact.
+    expect(cyberdeck.system.installedItems.allowedTypes, "036").toEqual([
+      "program",
+      "itemUpgrade",
+    ]);
 
     // 037: upgrades that exist neither on the actor nor in the world are
     // removed from the embedded weapon's installed list.
@@ -343,8 +343,8 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       "systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_rubber.svg",
     );
 
-    // 041: the legacy top-level install tree flag is removed
-    // the system-scoped tree is kept and each entry receives the migration record.
+    // 041: the legacy top-level install tree flag is removed and
+    // the system-scoped tree is kept with the records.
     expect(cyberdeck.flags.cprInstallTree, "041").toBeUndefined();
     const installTree = cyberdeck.flags[SYSTEM_ID].cprInstallTree;
     expect(installTree.length, "041").toBe(1);
@@ -353,6 +353,13 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     expect(installTree[0].flags[SYSTEM_ID].cprInstallTree[0]._id, "041").toBe(
       "NestedProgram001",
     );
+    expect(installTree[0].flags.cprInstallTree, "041").toBeUndefined();
+    expect(installTree[0].flags["-=cprInstallTree"], "041").toBeUndefined();
+    expect(
+      installTree[0].flags[SYSTEM_ID].cprInstallTree[0].flags[SYSTEM_ID]
+        ._migration,
+      "041",
+    ).toEqual(STAMP);
 
     // 042: damage-critical backfill - the Stun Gun can never crit, and rubber
     // ammo overrides the loaded weapon to never crit.

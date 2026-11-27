@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
  * their pre-migration shapes. The spec
  * `tests/playwright/migrate/synthetic-migration-coverage.spec.mjs` generates
  * the zip in beforeAll, imports it, drives the v12 -> v13 / 0.92.4 -> 0.93.0
- * migration UI, and asserts the version-independent post-shape of every
+ * migration UI, and asserts the exact post-migration shape of every
  * affected document.
  *
  * Unlike the community worlds (which are trimmed real saves hosted as secure
