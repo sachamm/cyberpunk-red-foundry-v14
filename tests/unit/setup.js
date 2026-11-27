@@ -3,10 +3,10 @@
  *
  * Most of the system references Foundry globals that don't exist in bare Node.
  * This stubs only the thin slice that Foundry-light units touch at import or call
- * time — `game` (i18n/settings/system), `CONFIG`, `Hooks`, `foundry.utils`. Grow
- * it as more modules come under test, but keep it minimal and predictable: a unit
- * that needs a lot of Foundry surface belongs in the Playwright/live-Foundry layer,
- * not here.
+ * time — `game` (i18n/settings/system), `CONFIG`, `Hooks`, `foundry.utils`,
+ * `foundry.applications`. Grow it as more modules come under test, but keep it
+ * minimal and predictable: a unit that needs a lot of Foundry surface belongs in
+ * the Playwright/live-Foundry layer, not here.
  */
 globalThis.Hooks = {
   on() {},
@@ -53,5 +53,16 @@ globalThis.foundry = {
       }
       return true;
     },
+  },
+  // The MigrationRunner import chain (migration-app.js, cpr-dialog.js) reads
+  // these at module scope. Only HandlebarsApplicationMixin is actually called
+  // (at class-definition time); the rest just need to exist so destructuring
+  // does not throw.
+  applications: {
+    api: {
+      ApplicationV2: class {},
+      HandlebarsApplicationMixin: (base) => base,
+    },
+    handlebars: {},
   },
 };
