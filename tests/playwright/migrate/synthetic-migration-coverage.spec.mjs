@@ -378,9 +378,10 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     // 043: loot boxes are hidden from the document browser
     expect(itemById.get(IDS.lootBox).system.ignoredByBrowser, "043").toBe(true);
 
-    // 044: every item's single source becomes a sources array
+    // 044: every item's single source becomes a sources array; the old key is
+    // deleted and, as a non-nullable optional field, reads back as undefined.
     for (const item of docs.items) {
-      expect(item.system.source, `044 ${item.name}`).toBeNull();
+      expect(item.system.source, `044 ${item.name}`).toBeUndefined();
       expect(Array.isArray(item.system.sources), `044 ${item.name}`).toBe(true);
     }
     expect(cyberdeck.system.sources, "044").toEqual([
