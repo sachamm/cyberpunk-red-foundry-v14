@@ -7,15 +7,15 @@ flags:
       current: 42
       previous: "41"
     cprInstallTree:
-      - _id: lExOdUfAaRuqXyKN
+      - _id: a2NCN9BeOSd91e5p
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.CgBrO0lr5fXzvcVY
           coreVersion: "13.351"
-          createdTime: 1785101132290
+          createdTime: 1795987567050
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: aeZ1eHbUQsohUjKc
-          modifiedTime: 1785101132290
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795987567050
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
@@ -137,7 +137,7 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - lExOdUfAaRuqXyKN
+      - a2NCN9BeOSd91e5p
     slots: 1
     usedSlots: 0
   isElectronic: false

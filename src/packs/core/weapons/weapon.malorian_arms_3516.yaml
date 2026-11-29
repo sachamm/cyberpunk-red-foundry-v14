@@ -7,15 +7,15 @@ flags:
       current: 42
       previous: "41"
     cprInstallTree:
-      - _id: lfmDBb1QqtUGQaJA
+      - _id: k6SRuG85PxVM5fLG
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_upgrades.Item.BC8S1sdK0QGdyHNC
           coreVersion: "13.351"
-          createdTime: 1783963722922
+          createdTime: 1795987603461
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: 62fniNbymaXTm4QO
-          modifiedTime: 1783963722922
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795987603461
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
@@ -186,7 +186,7 @@ system:
       - itemUpgrade
       - ammo
     list:
-      - lfmDBb1QqtUGQaJA
+      - k6SRuG85PxVM5fLG
     slots: 2
     usedSlots: 2
   isRanged: true

@@ -7,15 +7,15 @@ flags:
       current: 42
       previous: "41"
     cprInstallTree:
-      - _id: xwxBw789VBRqy0KF
+      - _id: DzNSN2SrYoq8mgja
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.Sr9OA45oTqAPn9X0
           coreVersion: "13.351"
-          createdTime: 1785101121834
+          createdTime: 1795987567015
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: aeZ1eHbUQsohUjKc
-          modifiedTime: 1785101121834
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795987567015
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
@@ -94,15 +94,15 @@ flags:
           weaponSkill: Archery
           weaponType: assaultRifle
         type: cyberware
-      - _id: fEnzvlOSXnEeznJW
+      - _id: comxFwrVYsOQIPrf
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.W7S33SRvtrZUpceP
           coreVersion: "13.351"
-          createdTime: 1785101121834
+          createdTime: 1795987567015
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: aeZ1eHbUQsohUjKc
-          modifiedTime: 1785101121834
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795987567015
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
@@ -218,8 +218,8 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - xwxBw789VBRqy0KF
-      - fEnzvlOSXnEeznJW
+      - DzNSN2SrYoq8mgja
+      - comxFwrVYsOQIPrf
     slots: 3
     usedSlots: 0
   isElectronic: true
