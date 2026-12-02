@@ -721,7 +721,10 @@ export default class CPRSystemUtils {
   /**
    * Get the whole prototype chain as an array so we know what kind of roll this is, and what its parent classes are.
    * Used in roll-dialog.js sheet data and determining which modifiers apply to the rolls.
-   * Adapted from this comment: https://stackoverflow.com/a/70089208
+   * Adapted from Julian Gong's 2021-11-23 answer (CC BY-SA 4.0):
+   * https://stackoverflow.com/a/70089208
+   * Uses Object.getPrototypeOf and returns filtered constructor names.
+   * See THIRD_PARTY_NOTICES.md and LICENSES/CC-BY-SA-4.0.txt.
    *
    * @param {Object} objectData - some object with a class
    * @return {Array.<string>} - array of parent class names; strings.

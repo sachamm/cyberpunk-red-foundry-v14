@@ -39,8 +39,11 @@ export default class GitHubConfig extends Config {
       ...this.manifest,
       version: this.version,
       url: REPOSITORY,
-      manifest: `${base}/system.json`,
+      manifest: /^\d+\.\d+\.\d+-v14\.release\.\d+$/.test(this.version)
+        ? `${REPOSITORY}/releases/latest/download/system.json`
+        : `${base}/system.json`,
       download: `${base}/${this.id}-${this.version}.zip`,
+      bugs: `${REPOSITORY}/issues`,
     };
   }
 

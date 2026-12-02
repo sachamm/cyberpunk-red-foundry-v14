@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import AdmZip from "adm-zip";
 import { releaseVersion, REPOSITORY } from "./config.mjs";
+import { LEGAL_NOTICE_FILES } from "./notices.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = JSON.parse(fs.readFileSync(path.join(root, "src/system.json")));
@@ -22,6 +23,7 @@ for (const name of [
   "LICENCE.md",
   "CREDITS.md",
   "README.md",
+  "CONTRIBUTING.md",
   "AI_POLICY.md",
   "CHANGELOG.md",
   "RELEASING.md",
@@ -78,6 +80,17 @@ zip.addLocalFolder(staging);
 zip.writeZip(path.join(output, zipName));
 // Read the archive back, including CRC verification, before exposing the manifest.
 const archive = new AdmZip(path.join(output, zipName));
+for (const [original, installed] of LEGAL_NOTICE_FILES) {
+  if (
+    !archive
+      .readFile(installed)
+      ?.equals(fs.readFileSync(path.join(root, original)))
+  ) {
+    throw new Error(
+      `Release archive is missing or changed legal notice: ${installed}`,
+    );
+  }
+}
 if (
   !archive.test() ||
   archive.readAsText("system.json") !==

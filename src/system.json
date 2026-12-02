@@ -1,17 +1,21 @@
 {
-  "version": "0.93.0-v14.alpha.4",
+  "version": "0.93.0-v14.release.1",
   "flags": {
     "featureVideoURL": ""
   },
   "id": "cyberpunk-red-core",
-  "title": "Cyberpunk RED - CORE (v14 fork)",
-  "description": "Experimental independent Foundry v14 fork of the Cyberpunk RED Core system.",
+  "title": "Core System: for Cyberpunk RED (Foundry v14)",
+  "description": "Independent Foundry v14 fork of the Cyberpunk RED Core system. Unofficial fan content; not endorsed by R. Talsorian Games.",
   "compatibility": {
     "minimum": 14,
     "verified": 14,
     "maximum": 14
   },
   "authors": [
+    {
+      "name": "Sacha (v14 fork maintainer)",
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14"
+    },
     {
       "name": "The Project Red Team",
       "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core"
@@ -570,7 +574,8 @@
   "secondaryTokenAttribute": null,
   "background": "systems/cyberpunk-red-core/images/Foundry-Background.webp",
   "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14",
-  "manifest": "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v0.93.0-v14.alpha.4/system.json",
-  "download": "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v0.93.0-v14.alpha.4/cyberpunk-red-core-0.93.0-v14.alpha.4.zip",
+  "manifest": "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/system.json",
+  "download": "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v0.93.0-v14.release.1/cyberpunk-red-core-0.93.0-v14.release.1.zip",
+  "bugs": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues",
   "license": "LICENCE.md"
 }

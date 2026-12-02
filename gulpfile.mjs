@@ -7,6 +7,7 @@ import { buildCredits } from "./gulp/credits.mjs";
 import { PackUtils } from "./gulp/utils/PackUtils.mjs";
 import { cprTransformEntry } from "./gulp/utils/cprPackData.mjs";
 import Config from "./tools/release/config.mjs";
+import { copyLegalNotices } from "./tools/release/notices.mjs";
 
 // DevMode defaults are project-specific, so they live here rather than in the
 // shared build system. Merged with any `devMode` block in foundryconfig.json.
@@ -60,6 +61,9 @@ gulp.task("generateEnvFile", BuildTools.generateEnvFile(config));
 gulp.task("cleanBuildDir", BuildTools.cleanBuildDir(config));
 gulp.task("buildManifest", BuildTools.buildManifest(config));
 gulp.task("copyStaticAssets", BuildTools.copyStaticAssets(config));
+gulp.task("copyLegalNotices", async () => {
+  copyLegalNotices(config.root, config.buildDirPath);
+});
 gulp.task("generateDevMode", BuildTools.generateDevMode(config));
 gulp.task("compileCss", CssTools.compileCss(config));
 gulp.task("processImages", ImageTools.processImages(config));
@@ -81,6 +85,7 @@ const assets = gulp.series(
   "compileCss",
   "processImages",
   "copyStaticAssets",
+  "copyLegalNotices",
   "compilePacks",
   "generateDevMode",
 );

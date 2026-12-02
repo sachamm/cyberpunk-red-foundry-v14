@@ -1,25 +1,31 @@
-# Cyberpunk RED for Foundry v14
+# Core System for Foundry v14
 
-An experimental implementation of the Cyberpunk RED Core rules for **Foundry VTT v14**.
+An independent fork of Project Red's Cyberpunk RED Core system for **Foundry VTT v14**, maintained by Sacha.
 
 [Releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) · [Report an issue](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues) · [License](LICENCE.md)
 
-> Disclaimer: This game system is unofficial content provided under the [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/) of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
+> Disclaimer: Core System: for Cyberpunk RED (Foundry v14) is unofficial content provided under the [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/) of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
 
 ## Compatibility
 
-This system supports Foundry v14 only. Releases are experimental and may contain bugs.
+This system supports Foundry v14 only. It shares its ancestry and system ID with Project Red's system, but this fork's releases and support are maintained separately. Report fork issues here rather than to the upstream team.
 
 Use a separate Foundry data folder and back up any existing worlds before testing migrations. The system ID is `cyberpunk-red-core`, so installing it replaces any existing system with that ID in the same data folder. Migrated worlds must not be opened with an older system or Foundry version.
 
 ## Installing
 
-1. Choose a version from this repository's [GitHub releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases), including prereleases for alpha builds.
-2. Copy the link to the `system.json` file in that release's assets.
-3. In Foundry v14's system installer, paste that link into **Manifest URL** and install.
-4. Create a new world using the installed Cyberpunk RED system, or test a backed-up world in your separate data folder.
+Use this manifest URL for the public release channel:
 
-Use the manifest URL for the specific version you want. GitHub's `latest` download route does not select prereleases; to move between alpha versions, install the newer release's manifest URL explicitly.
+```text
+https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/system.json
+```
+
+1. In Foundry v14, open **Game Systems → Install System**.
+2. Paste the URL into **Manifest URL** and install.
+3. Create a new world using **Core System: for Cyberpunk RED (Foundry v14)**, or test a backed-up world in your separate data folder.
+4. Use Foundry's system update control to receive later public releases.
+
+The public channel tracks the latest non-prerelease. To select a specific version or test an alpha, choose a version from [GitHub releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) and copy its `system.json` asset URL. GitHub's `latest` route excludes prereleases. Public builds follow the public update channel; alpha builds retain version-specific manifests and require explicit upgrades.
 
 ## Migrating an older campaign
 
@@ -37,10 +43,14 @@ Find version-specific notes and downloads on the [GitHub releases page](https://
 
 ## Bugs and Contributions
 
-Report bugs and feature requests in this repository's [issue tracker](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues). For bugs, include the Foundry build, system version, reproduction steps, and relevant error messages.
+Anyone with a GitHub account can [report a bug](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/new?template=bug-report.yml) or [request a feature](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/new?template=feature-request.yml). Search the [issue tracker](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues) first; add useful details to an existing report when it describes the same problem.
+
+The bug form asks for Foundry and system versions, steps to reproduce, expected and actual results, and module information. Screenshots and browser-console errors help. You do not need to diagnose or fix the code. See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting and contribution guidance.
 
 Contributions can be submitted as [pull requests](https://github.com/sachamm/cyberpunk-red-foundry-v14/pulls). See the [AI contribution policy](AI_POLICY.md) and [build and release instructions](RELEASING.md).
 
 ## Credits and License
 
-Contributor and asset attributions are recorded in [CREDITS.md](CREDITS.md). The code is distributed under the [GNU General Public License v3](LICENCE.md).
+The system code is distributed under [GPL-3.0-only](LICENCE.md), retaining the upstream license. This fork includes modifications for Foundry v14 and legacy-world migration. Public release preparation was updated on 2 December 2026; see [CHANGELOG.md](CHANGELOG.md) for version history.
+
+Fonts, artwork, game content, and incorporated third-party material retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the bundled `LICENSES/` directory, and [CREDITS.md](CREDITS.md). The GPL code license does not grant rights to RTG's trademarks or game material. Release downloads include corresponding source and license notices.

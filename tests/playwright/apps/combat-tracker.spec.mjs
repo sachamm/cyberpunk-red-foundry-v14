@@ -13,6 +13,17 @@ import {
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 installConsoleErrorHarness();
 
+test.afterEach(async ({ page }) => {
+  const started = await page
+    .evaluate(() => Boolean(game.combat?.started))
+    .catch(() => false);
+  if (!started) return;
+  await openSidebarTab(page, "combat");
+  await page.locator('#combat [data-action="endCombat"]').click();
+  await page.locator('.application.dialog [data-action="yes"]').click();
+  await page.waitForFunction(() => !game.combat?.started);
+});
+
 test("combat orders meatspace and NET actors, advances turns, and persists", async ({
   page,
 }) => {
@@ -85,7 +96,8 @@ test("combat orders meatspace and NET actors, advances turns, and persists", asy
         ),
       actors.map((a) => a.actorId),
     );
-    expect(initiatives[0]).toBeGreaterThanOrEqual(0);
+    // An imploding RED die can produce a negative initiative.
+    expect(Number.isFinite(initiatives[0])).toBe(true);
     expect(initiatives[1]).toBe(initiatives[0] + 1);
     expect(initiatives[2]).toBe(initiatives[1] + 1);
     await expect(page.locator("#combat .combatant").first()).toHaveAttribute(

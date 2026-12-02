@@ -60,7 +60,7 @@ export async function openCompendiumPack(page, packId) {
   }
   await expect(entry).toBeVisible();
   await entry.click();
-  const popout = page.locator(`#compendium-${packId.replaceAll(".", "_")}`);
+  const popout = page.locator(`#Compendium-${packId.replaceAll(".", "_")}`);
   await expect(popout).toBeVisible();
   return popout;
 }

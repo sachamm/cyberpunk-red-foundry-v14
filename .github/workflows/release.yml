@@ -31,8 +31,8 @@ jobs:
           tag="v${version}"
           notes=".github/release-notes/${tag}.md"
           publish=false
-          if [[ "${version}" != *-v14.* ]]; then
-            echo "Version ${version} is not a v14 fork version; skipping."
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+-v14\.(alpha|beta|rc)\.[0-9]+$ ]]; then
+            echo "Version ${version} is not an alpha, beta, or rc; use the manual release process."
           elif [[ ! -f "${notes}" ]]; then
             echo "No ${notes}; leaving ${tag} to the manual release process."
           elif gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
