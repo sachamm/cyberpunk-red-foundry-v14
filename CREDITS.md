@@ -11,12 +11,16 @@ and its separate licenses are identified in [THIRD_PARTY_NOTICES.md](THIRD_PARTY
 
 This game system (including items provided in the compendium) contains unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
 
-### Creative Commons 3.0
+### Icon sources
 
 - The icons used by our compendiums are provided by:
   - Guard13007, Delapouite, Lorc, Skoll, Quoting, DarkZaitzev, Carl Olsen, sbed, John Colburn, and Lord Berandas at [Game Icons](https://game-icons.net) under the [CC-BY license](https://creativecommons.org/licenses/by/3.0/)
   - various creators at [SVG Repo](https://www.svgrepo.com/) under Public Domain, Open Source and Creative Commons licenses
   - various creators at [The Noun Project](https://thenounproject.com/) under the [CC-BY license](https://creativecommons.org/licenses/by/3.0/)
+
+Individual source-page creators and license labels are recorded in
+[ICON_ATTRIBUTIONS.md](ICON_ATTRIBUTIONS.md). The Noun Project names in the
+asset list below were verified against their source pages on 2 December 2026.
 
 ## Code
 
@@ -55,7 +59,7 @@ This game system (including items provided in the compendium) contains unofficia
 - New SVG ammo icons have been recreated following the styles established by the original PNG images provided by [Mirradin](https://reddit.com/user/Mirrandin)
 - `src/icons/compendium/ammo/battery.svg` remixed from [Soda Can](https://game-icons.net/1x1/guard13007/soda-can.html) by Guard13007
 - `src/icons/compendium/ammo/bow*` derived from Mirradin's original iconset by Aru.Guy & `src/icons/prototypes/badges`
-- `src/icons/compendium/ammo/grenade*` remixed from [Gas Grenade](https://thenounproject.com/icon/gas-grenade-688890/) & `src/icons/prototypes/badges`
+- `src/icons/compendium/ammo/grenade*` remixed from [Gas Grenade](https://thenounproject.com/icon/gas-grenade-688890/) by lastspark (CC BY 3.0) & `src/icons/prototypes/badges`
 - `src/icons/compendium/ammo/paintball*` remixed from [Round Shot](https://www.svgrepo.com/svg/170009/round-shot) & `src/icons/prototypes/badges`
 - `src/icons/compendium/ammo/pistolheavy*` derived from Mirradin's original iconset by Aru.Guy & `src/icons/prototypes/badges`
 - `src/icons/compendium/ammo/pistolmedium*` derived from Mirradin's original iconset by Aru.Guy & `src/icons/prototypes/badges`
@@ -69,20 +73,20 @@ This game system (including items provided in the compendium) contains unofficia
 
 - `src/icons/compendium/armor/bodyweightsuit.svg` remixed from [wetsuit](https://www.svgrepo.com/svg/20767/wetsuit)
 - `src/icons/compendium/armor/bulletproofshield.svg` remixed from [shield-defense](https://www.svgrepo.com/svg/288878/shield-defense)
-- `src/icons/compendium/armor/flak_body.svg` remixed from [armor](https://thenounproject.com/icon/armor-4069130/)
-- `src/icons/compendium/armor/flak_head.svg`remixed from [Military Helmet](https://thenounproject.com/icon/military-helmet-4831041/)
-- `src/icons/compendium/armor/heavy-armorjack_body.svg`remixed from [body armor](https://thenounproject.com/icon/body-armor-2851572/)
+- `src/icons/compendium/armor/flak_body.svg` remixed from [armor](https://thenounproject.com/icon/armor-4069130/) by iconixar (CC BY 3.0)
+- `src/icons/compendium/armor/flak_head.svg`remixed from [Military Helmet](https://thenounproject.com/icon/military-helmet-4831041/) by Koson Rattanaphan (CC BY 3.0)
+- `src/icons/compendium/armor/heavy-armorjack_body.svg`remixed from [body armor](https://thenounproject.com/icon/body-armor-2851572/) by Template (CC BY 3.0)
 - `src/icons/compendium/armor/heavy-armorjack_head.svg` remixed from [helmet](https://www.svgrepo.com/svg/213639/helmet)
-- `src/icons/compendium/armor/kevlar_body.svg`remixed from [paintball armor](https://thenounproject.com/icon/paintball-armor-2873933/)
-- `src/icons/compendium/armor/kevlar_head.svg`remixed from [Helmet](https://thenounproject.com/icon/helmet-4599995/)
-- `src/icons/compendium/armor/leathers_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-4283441/)
-- `src/icons/compendium/armor/leathers_head.svg`remixed from [trapper hat](https://thenounproject.com/icon/trapper-hat-414768/)
-- `src/icons/compendium/armor/light-armorjack_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-4782900/)
-- `src/icons/compendium/armor/light-armorjack_head.svg`remixed from [Army Helmet](https://thenounproject.com/icon/army-helmet-3484118/)
-- `src/icons/compendium/armor/medium-armorjack_body.svg`remixed from [bulletproof](https://thenounproject.com/icon/bulletproof-4018221/)
-- `src/icons/compendium/armor/medium-armorjack_head.svg`remixed from [Military Helmet](https://thenounproject.com/icon/military-helmet-4460876/)
-- `src/icons/compendium/armor/metalgear_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-2551945/)
-- `src/icons/compendium/armor/metalgear_head.svg`remixed from [Helmet](https://thenounproject.com/icon/helmet-3834669/)
+- `src/icons/compendium/armor/kevlar_body.svg`remixed from [paintball armor](https://thenounproject.com/icon/paintball-armor-2873933/) by Template (CC BY 3.0)
+- `src/icons/compendium/armor/kevlar_head.svg`remixed from [Helmet](https://thenounproject.com/icon/helmet-4599995/) by Icons Cart (CC BY 3.0)
+- `src/icons/compendium/armor/leathers_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-4283441/) by Amethyst Studio (CC BY 3.0)
+- `src/icons/compendium/armor/leathers_head.svg`remixed from [trapper hat](https://thenounproject.com/icon/trapper-hat-414768/) by parkjisun (CC BY 3.0)
+- `src/icons/compendium/armor/light-armorjack_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-4782900/) by ratacon studio (CC BY 3.0)
+- `src/icons/compendium/armor/light-armorjack_head.svg`remixed from [Army Helmet](https://thenounproject.com/icon/army-helmet-3484118/) by fauzan akbar (CC BY 3.0)
+- `src/icons/compendium/armor/medium-armorjack_body.svg`remixed from [bulletproof](https://thenounproject.com/icon/bulletproof-4018221/) by Icongeek26 (CC BY 3.0)
+- `src/icons/compendium/armor/medium-armorjack_head.svg`remixed from [Military Helmet](https://thenounproject.com/icon/military-helmet-4460876/) by Soremba (CC BY 3.0)
+- `src/icons/compendium/armor/metalgear_body.svg`remixed from [armor](https://thenounproject.com/icon/armor-2551945/) by Smalllike (CC BY 3.0)
+- `src/icons/compendium/armor/metalgear_head.svg`remixed from [Helmet](https://thenounproject.com/icon/helmet-3834669/) by myiconfinder (CC BY 3.0)
 
 ### compendium/blackice/
 
@@ -166,7 +170,7 @@ This game system (including items provided in the compendium) contains unofficia
 - `src/icons/compendium/cyberware/emp_threading.svg` remixed from [Tree Shape Of Straight Lines Like A Computer Printed Circuit](https://www.svgrepo.com/svg/25715/tree-shape-of-straight-lines-like-a-computer-printed-circuit)
 - `src/icons/compendium/cyberware/enhanced_antibodies.svg` derived from prototype icon and [Antibody](https://www.svgrepo.com/svg/321735/antibody)
 - `src/icons/compendium/cyberware/exposed_coverings.svg` derived from Plastic Coverings and [Circuitry](https://game-icons.net/1x1/lorc/circuitry.html) by Lorc
-- `src/icons/compendium/cyberware/exotic_bodysculpt.svg` remixed from [Scalpel](https://thenounproject.com/icon/scalpel-7724917/)
+- `src/icons/compendium/cyberware/exotic_bodysculpt.svg` remixed from [Scalpel](https://thenounproject.com/icon/scalpel-7724917/) by Muhammad Fadli Rusady (CC BY 3.0)
 - `src/icons/compendium/cyberware/gills.svg` derived from prototype icon and [Water](https://www.svgrepo.com/svg/352680/water)
 - `src/icons/compendium/cyberware/grafted_muscle_and_lace.svg` derived from prototype icon and [Biceps](https://game-icons.net/1x1/delapouite/biceps.html) by Delapouite
 - `src/icons/compendium/cyberware/grapple_hand.svg` derived from prototype icon and [Keyboard Piano](https://www.svgrepo.com/svg/262262/keyboard-piano)
@@ -222,7 +226,7 @@ This game system (including items provided in the compendium) contains unofficia
 - `src/icons/compendium/cyberware/skinwatch.svg` remixed from [Wristwatch Watch](https://www.svgrepo.com/svg/302337/wristwatch-watch)
 - `src/icons/compendium/cyberware/skin_weave.svg` remixed from [Wolverine Claws](https://game-icons.net/1x1/lorc/wolverine-claws.html) by Lorc
 - `src/icons/compendium/cyberware/slice_n_dice.svg` derived from prototype icon and [Whiplash](https://game-icons.net/1x1/lorc/whiplash.html) by Lorc
-- `src/icons/compendium/cyberware/standard_bodysculpt.svg` remixed from [Scalpel](https://thenounproject.com/icon/scalpel-7724917/)
+- `src/icons/compendium/cyberware/standard_bodysculpt.svg` remixed from [Scalpel](https://thenounproject.com/icon/scalpel-7724917/) by Muhammad Fadli Rusady (CC BY 3.0)
 - `src/icons/compendium/cyberware/standard_foot.svg` remixed from [Left Foot](https://www.svgrepo.com/svg/78614/left-foot)
 - `src/icons/compendium/cyberware/standard_hand.svg` remixed from [Hand Drag](https://www.svgrepo.com/svg/188175/hand-drag)
 - `src/icons/compendium/cyberware/subdermal_armor.svg` remixed from [Shoulder Armor](https://game-icons.net/1x1/delapouite/shoulder-armor.html) by Delapouite
@@ -268,8 +272,8 @@ This game system (including items provided in the compendium) contains unofficia
 - `src/icons/compendium/default/Default_Skill.svg` remixed from [Skills](https://game-icons.net/1x1/delapouite/skills.html) by Delapouite
 - `src/icons/compendium/default/Default_Vehicle.svg` remixed from [Jeep](https://game-icons.net/1x1/delapouite/jeep.html) by Delapouite
 - `src/icons/compendium/default/Default_Weapon.svg` remixed from [Pistol Gun](https://game-icons.net/1x1/john-colburn/pistol-gun.html) by John Colburn
-- `src/icons/compendium/default/default-blackice.svg` remixed from [demon skull](https://thenounproject.com/icon/demon-skull-1629062/)
-- `src/icons/compendium/default/default-demon.svg` remixed from [demon](https://thenounproject.com/icon/demon-159676/)
+- `src/icons/compendium/default/default-blackice.svg` remixed from [demon skull](https://thenounproject.com/icon/demon-skull-1629062/) by Daniel Schott (CC BY 3.0)
+- `src/icons/compendium/default/default-demon.svg` remixed from [demon](https://thenounproject.com/icon/demon-159676/) by RareSloth (CC BY 3.0)
 - `src/icons/compendium/default/default-implanted-linearframe.svg` [Robot](https://www.svgrepo.com/svg/99793/robot) and [Man Body Person Human](https://www.svgrepo.com/svg/307391/man-boy-person-human)
 - `src/icons/compendium/default/default-linearframe.svg` [Robot](https://www.svgrepo.com/svg/99793/robot)
 
@@ -307,10 +311,10 @@ This game system (including items provided in the compendium) contains unofficia
 - `src/icons/compendium/gear/drum_syntheziser.svg` remixed from [Piter Kidanchuk](https://www.shutterstock.com/g/Piter+Kidanchuk) via [Shutterstock](https://www.shutterstock.com)
 - `src/icons/compendium/gear/duct_tape.svg` by [Adhesive Tape](https://www.svgrepo.com/svg/46986/adhesive-tape)
 - `src/icons/compendium/gear/electric_guitar.svg` remixed from [Electric Guitar](https://www.svgrepo.com/svg/1816/triangular-guitar-silhouette)
-- `src/icons/compendium/gear/flashlight.svg` remixed from [flashlight](https://thenounproject.com/icon/flashlight-7434008/)
+- `src/icons/compendium/gear/flashlight.svg` remixed from [flashlight](https://thenounproject.com/icon/flashlight-7434008/) by Risa Yustissa (CC BY 3.0)
 - `src/icons/compendium/gear/foodstick.svg` remixed from [Food Pet Shop](https://www.svgrepo.com/svg/256438/food-pet-shop)
 - `src/icons/compendium/gear/glow_paint.svg` remixed from [Spray](https://game-icons.net/1x1/lorc/spray.html) by Lorc
-- `src/icons/compendium/gear/glowstick.svg` by [Damion](https://thenounproject.com/term/glow-stick/16239/)
+- `src/icons/compendium/gear/glowstick.svg` by [Damion](https://thenounproject.com/term/glow-stick/16239/) by Damion (CC BY 3.0)
 - `src/icons/compendium/gear/grapple_gun.svg` remixed from [Grapple](https://game-icons.net/1x1/lorc/grapple.html) by Lorc and [Gun Controller](https://www.svgrepo.com/svg/87765/gun-controller)
 - `src/icons/compendium/gear/handcuffs.svg` remixed from [Handcuffs](https://game-icons.net/1x1/lorc/handcuffs.html) by Lorc
 - `src/icons/compendium/gear/homing_tracer.svg` remixed from [Map](https://www.svgrepo.com/svg/86709/map)
@@ -449,7 +453,7 @@ This game system (including items provided in the compendium) contains unofficia
 - `src/icons/compendium/upgrades/backup_drive.svg` derived from prototype and [HDD](https://www.svgrepo.com/svg/144727/hdd)
 - `src/icons/compendium/upgrades/bayonet.svg` remixed from [Bayonet](https://game-icons.net/1x1/skoll/bayonet.html) by Skoll
 - `src/icons/compendium/upgrades/bulletproof_glass.svg` remixed from [Wiper Windshield](https://www.svgrepo.com/svg/232201/wiper-windshield) & [Bullet Impacts](https://www.svgrepo.com/svg/321922/bullet-impacts)
-- `src/icons/compendium/upgrades/combat_plow.svg` remixed from [Snow Plow Truk](https://thenounproject.com/icon/snow-plow-truck-8309808/)
+- `src/icons/compendium/upgrades/combat_plow.svg` remixed from [Snow Plow Truk](https://thenounproject.com/icon/snow-plow-truck-8309808/) by Studio Danro (CC BY 3.0)
 - `src/icons/compendium/upgrades/communications_center.svg` remixed from [Radar Dish](https://game-icons.net/1x1/lorc/radar-dish.html) by Lorc
 - `src/icons/compendium/upgrades/deployable_spike_strip.svg` remixed from [Spiky Pit](https://game-icons.net/1x1/delapouite/spiky-pit.html) by Delapouite
 - `src/icons/compendium/upgrades/dna_lock.svg` derived from prototype and [Combination Lock](https://game-icons.net/1x1/skoll/combination-lock.html) by Skoll and [DNA 2](https://game-icons.net/1x1/lorc/dna2.html) by Lorc
@@ -480,20 +484,20 @@ This game system (including items provided in the compendium) contains unofficia
 ### compendium/vehicles/
 
 - `src/icons/compendium/vehicles/airplane.svg` remixed from [Commercial Airplane](https://game-icons.net/1x1/delapouite/commercial-airplane.html) by Delapouite
-- `src/icons/compendium/vehicles/bike_road.svg` remixed from [Motorcycle](https://thenounproject.com/icon/motorcycle-5867409/)
-- `src/icons/compendium/vehicles/bike_super.svg` remixed from [Motorcycle](https://thenounproject.com/icon/motorcycle-5867412/)
+- `src/icons/compendium/vehicles/bike_road.svg` remixed from [Motorcycle](https://thenounproject.com/icon/motorcycle-5867409/) by Nawicon (CC BY 3.0)
+- `src/icons/compendium/vehicles/bike_super.svg` remixed from [Motorcycle](https://thenounproject.com/icon/motorcycle-5867412/) by Nawicon (CC BY 3.0)
 - `src/icons/compendium/vehicles/blimp.svg` remixed from [Zeppelin](https://game-icons.net/1x1/skoll/zeppelin.html) by Skoll
-- `src/icons/compendium/vehicles/cabincruiser.svg` remixed from [speed Boat](https://thenounproject.com/icon/speed-boat-6151528/)
-- `src/icons/compendium/vehicles/groundcar_compact.svg` remixed from [Car](https://thenounproject.com/icon/car-8413196/)
-- `src/icons/compendium/vehicles/groundcar_performance.svg` remixed from [Sports Car](https://thenounproject.com/icon/sports-car-8314659/)
-- `src/icons/compendium/vehicles/groundcar_super.svg` remixed from [Super Car](https://thenounproject.com/icon/sport-car-6151530/)
+- `src/icons/compendium/vehicles/cabincruiser.svg` remixed from [speed Boat](https://thenounproject.com/icon/speed-boat-6151528/) by Fazrian Zahrawani (CC BY 3.0)
+- `src/icons/compendium/vehicles/groundcar_compact.svg` remixed from [Car](https://thenounproject.com/icon/car-8413196/) by Dong Gyu Yang (CC BY 3.0)
+- `src/icons/compendium/vehicles/groundcar_performance.svg` remixed from [Sports Car](https://thenounproject.com/icon/sports-car-8314659/) by Izwar Muis (CC BY 3.0)
+- `src/icons/compendium/vehicles/groundcar_super.svg` remixed from [Super Car](https://thenounproject.com/icon/sport-car-6151530/) by Fazrian Zahrawani (CC BY 3.0)
 - `src/icons/compendium/vehicles/helicopter.svg` remixed from [Helicopter](https://game-icons.net/1x1/delapouite/helicopter.html) by Delapouite
-- `src/icons/compendium/vehicles/jetski.svg` remixed from [jetski](https://thenounproject.com/icon/jetski-6151529/)
+- `src/icons/compendium/vehicles/jetski.svg` remixed from [jetski](https://thenounproject.com/icon/jetski-6151529/) by Fazrian Zahrawani (CC BY 3.0)
 - `src/icons/compendium/vehicles/motorbike.svg` remixed from [Scooter](https://game-icons.net/1x1/delapouite/scooter.html) by Delapouite
 - `src/icons/compendium/vehicles/ship.svg` remixed from [Ship Bow](https://game-icons.net/1x1/delapouite/ship-bow.html) by Delapouite
-- `src/icons/compendium/vehicles/speed_boat.svg` remixed from [Speed Boat](https://thenounproject.com/icon/speed-boat-6151528/)
+- `src/icons/compendium/vehicles/speed_boat.svg` remixed from [Speed Boat](https://thenounproject.com/icon/speed-boat-6151528/) by Fazrian Zahrawani (CC BY 3.0)
 - `src/icons/compendium/vehicles/super_car.svg` remixed from [F1 Car](https://game-icons.net/1x1/skoll/f1-car.html) by Skoll
-- `src/icons/compendium/vehicles/yacht.svg` remixed from [Sailboat](https://thenounproject.com/icon/sail-boat-6151549/)
+- `src/icons/compendium/vehicles/yacht.svg` remixed from [Sailboat](https://thenounproject.com/icon/sail-boat-6151549/) by Fazrian Zahrawani (CC BY 3.0)
 
 ### compendium/weapons/
 
@@ -549,21 +553,21 @@ This game system (including items provided in the compendium) contains unofficia
 #### universal-dice/
 
 - `src/icons/dice/universal-dice/d2.svg` created by Aru.Guy
-- `src/icons/dice/universal-dice/d4.svg` remixed from [d4 dice](https://thenounproject.com/icon/d4-dice-6143968/)
-- `src/icons/dice/universal-dice/d6.svg` remixed from [d6 dice](https://thenounproject.com/icon/d6-dice-6143965/)
-- `src/icons/dice/universal-dice/d8.svg` remixed from [d8 dice](https://thenounproject.com/icon/d8-dice-6143970/)
-- `src/icons/dice/universal-dice/d10.svg` remixed from [d10 dice](https://thenounproject.com/icon/d10-dice-6143967/)
-- `src/icons/dice/universal-dice/d12.svg` remixed from [d12 dice](https://thenounproject.com/icon/d12-dice-6143973/)
-- `src/icons/dice/universal-dice/d20.svg` remixed from [d20 dice](https://thenounproject.com/icon/d20-dice-6143974/)
-- `src/icons/dice/universal-dice/d100.svg` remixed from [d10 dice](https://thenounproject.com/icon/d10-dice-6143967/)
+- `src/icons/dice/universal-dice/d4.svg` remixed from [d4 dice](https://thenounproject.com/icon/d4-dice-6143968/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d6.svg` remixed from [d6 dice](https://thenounproject.com/icon/d6-dice-6143965/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d8.svg` remixed from [d8 dice](https://thenounproject.com/icon/d8-dice-6143970/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d10.svg` remixed from [d10 dice](https://thenounproject.com/icon/d10-dice-6143967/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d12.svg` remixed from [d12 dice](https://thenounproject.com/icon/d12-dice-6143973/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d20.svg` remixed from [d20 dice](https://thenounproject.com/icon/d20-dice-6143974/) by Lucas Rathgeb (CC BY 3.0)
+- `src/icons/dice/universal-dice/d100.svg` remixed from [d10 dice](https://thenounproject.com/icon/d10-dice-6143967/) by Lucas Rathgeb (CC BY 3.0)
 
 ### hud/
 
 - `src/icons/hud/dv-icon.svg` provided by Darin Sorrentino
-- `src/icons/hud/turn-marker_default.svg` created by Aru.Guy & [Technology](https://thenounproject.com/term/cyberpunk/1797860/)
+- `src/icons/hud/turn-marker_default.svg` created by Aru.Guy & [Technology](https://thenounproject.com/term/cyberpunk/1797860/) by Olena Panasovska (CC BY 3.0)
 - `src/icons/hud/turn-marker_no-center.svg` created by Aru.Guy
 - `src/icons/hud/turn-marker_no-graphic.svg` created by Aru.Guy
-- `src/icons/hud/turn-marker_no-shade.svg` created by Aru.Guy & [Technology](https://thenounproject.com/term/cyberpunk/1797860/)
+- `src/icons/hud/turn-marker_no-shade.svg` created by Aru.Guy & [Technology](https://thenounproject.com/term/cyberpunk/1797860/) by Olena Panasovska (CC BY 3.0)
 - `src/icons/hud/wounded_lightly.svg` remixed from [Nested Hearts](https://game-icons.net/1x1/delapouite/nested-hearts.html) by Delapouite
 - `src/icons/hud/wounded_mortally.svg` remixed from [Nested Hearts](https://game-icons.net/1x1/delapouite/nested-hearts.html) by Delapouite & [Death Skull](https://game-icons.net/1x1/sbed/death-skull.html) by sbed
 - `src/icons/hud/wounded_none.svg` remixed from [Nested Hearts](https://game-icons.net/1x1/delapouite/nested-hearts.html) by Delapouite
