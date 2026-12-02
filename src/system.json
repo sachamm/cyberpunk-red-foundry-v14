@@ -4,7 +4,7 @@
     "featureVideoURL": ""
   },
   "id": "cyberpunk-red-core",
-  "title": "Cyberpunk RED - CORE (v14 fork)",
+  "title": "Core System: for Cyberpunk RED (Foundry v14)",
   "description": "Independent Foundry v14 fork of the Cyberpunk RED Core system. Unofficial fan content; not endorsed by R. Talsorian Games.",
   "compatibility": {
     "minimum": 14,
