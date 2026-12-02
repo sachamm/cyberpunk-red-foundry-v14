@@ -25,7 +25,7 @@ https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/sy
 3. Create a new world using **Core System: for Cyberpunk RED (Foundry v14)**, or test a backed-up world in your separate data folder.
 4. Use Foundry's system update control to receive later public releases.
 
-The public channel becomes available when the first non-prerelease is published. Until then, or to test an alpha, choose a version from [GitHub releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) and copy its `system.json` asset URL. GitHub's `latest` route excludes prereleases. Public builds follow the public update channel; alpha builds retain version-specific manifests and require explicit upgrades.
+The public channel tracks the latest non-prerelease. To select a specific version or test an alpha, choose a version from [GitHub releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) and copy its `system.json` asset URL. GitHub's `latest` route excludes prereleases. Public builds follow the public update channel; alpha builds retain version-specific manifests and require explicit upgrades.
 
 ## Migrating an older campaign
 
