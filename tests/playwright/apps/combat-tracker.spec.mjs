@@ -96,7 +96,8 @@ test("combat orders meatspace and NET actors, advances turns, and persists", asy
         ),
       actors.map((a) => a.actorId),
     );
-    expect(initiatives[0]).toBeGreaterThanOrEqual(0);
+    // An imploding RED die can produce a negative initiative.
+    expect(Number.isFinite(initiatives[0])).toBe(true);
     expect(initiatives[1]).toBe(initiatives[0] + 1);
     expect(initiatives[2]).toBe(initiatives[1] + 1);
     await expect(page.locator("#combat .combatant").first()).toHaveAttribute(
