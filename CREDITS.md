@@ -2,6 +2,11 @@
 
 This game system is the product of the CPR System Dev Team, made possible by this amazing community!
 
+This independent Foundry v14 fork is maintained by Sacha. The original Project
+Red team and community contributors retain credit for the upstream system.
+Fork changes are recorded in [CHANGELOG.md](CHANGELOG.md); incorporated material
+and its separate licenses are identified in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Legal Stuff
 
 This game system (including items provided in the compendium) contains unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.

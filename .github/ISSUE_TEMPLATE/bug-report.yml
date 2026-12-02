@@ -1,0 +1,93 @@
+name: Bug report
+description: Report a problem with the Foundry v14 fork.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Search existing issues first. You do not need to fix the code to report a bug.
+        Reports are public: remove passwords, license keys, personal information, and campaign spoilers. Do not upload whole world backups or rulebook scans.
+  - type: input
+    id: system-version
+    attributes:
+      label: System version
+      description: Copy the installed Cyberpunk RED fork version.
+      placeholder: 0.93.0-v14.release.1
+    validations:
+      required: true
+  - type: input
+    id: foundry-version
+    attributes:
+      label: Foundry version and build
+      placeholder: 14.370
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system, and hosting
+      placeholder: Chrome on Windows; self-hosted Foundry
+    validations:
+      required: true
+  - type: dropdown
+    id: user-role
+    attributes:
+      label: Signed in as
+      options:
+        - GM
+        - Player
+        - Both
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from the world or sheet you opened. Give the smallest sequence that shows the problem.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: You can attach screenshots here.
+    validations:
+      required: true
+  - type: dropdown
+    id: modules-disabled
+    attributes:
+      label: Does it happen with all modules disabled?
+      options:
+        - Not tested
+        - Yes
+        - No
+        - No modules installed
+    validations:
+      required: true
+  - type: textarea
+    id: modules
+    attributes:
+      label: Enabled modules and versions
+      description: Especially useful if the problem only happens with modules enabled.
+  - type: textarea
+    id: errors
+    attributes:
+      label: Console errors or logs
+      description: Press F12, open Console, reproduce the problem, and paste the relevant error and stack trace. Remove private information first.
+      render: text
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration details, if applicable
+      description: Original Foundry and system versions, the failing migration step, and whether you tested a copy of the backup.

@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to the Foundry v14 fork.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Describe the play situation and identify homebrew rules or module dependencies.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and additional context

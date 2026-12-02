@@ -1,6 +1,6 @@
 # Foundry v14 fork releases
 
-This is an experimental independent fork of Project Red's system. The internal
+This is an independent fork of Project Red's system. The internal
 system ID remains `cyberpunk-red-core` so existing worlds and assets resolve.
 It replaces the upstream system installation; keep a separate Foundry data
 folder and a backup of any world before testing migrations. Migrated worlds
@@ -14,7 +14,9 @@ Use Node 24 and run:
 npm ci
 npm run lint
 npm run test:unit
-npm run package:release -- 0.93.0-v14.alpha.4
+npm run prettier
+npm run stylelint
+npm run package:release -- 0.93.0-v14.release.1
 ```
 
 The release command ignores local Foundry paths and developer migration
@@ -27,13 +29,44 @@ settings. It builds only into `dist/staging/cyberpunk-red-core` and writes:
   including local uncommitted changes, for GPL distribution.
 - `dist/release/SHA256SUMS`: SHA-256 checksums for all three artifacts.
 
-The package includes upstream credits and GPL text. `build-info.json` records
+The package includes upstream credits, GPL text, third-party notices, full font
+and incorporated-code licenses, and tile credits. The packager verifies that
+required legal notices reach the install archive byte for byte. `build-info.json` records
 its source commit and whether it contains uncommitted changes. Public builds
 should come from a clean tagged checkout. The GitHub packaging workflow builds
 and uploads these artifacts on manual dispatch or a `v*-v14.*` tag. It does not
 publish a release and does not run licensed Foundry browser tests.
 
-## Validate and publish
+## Prepare the first public release
+
+The proposed version is **0.93.0-v14.release.1**, the first non-alpha release of this
+fork. "Public release" describes this fork's distribution channel; it does not
+mean official RTG or Project Red approval. The `-v14.release.1` suffix identifies the
+fork build; GitHub's prerelease flag controls the public update channel.
+Foundry compares dotted version labels as text, so `release.1` sorts after
+`alpha.4`; shortening the suffix to `v14.1` would sort behind the alpha series.
+
+Before publication:
+
+- Run the checks above and record their actual results in
+  `.github/release-notes/v0.93.0-v14.release.1.md`.
+- Complete the licensed browser and packaged-install checks below. Do not carry
+  forward an earlier release's test results as validation of this build.
+- Review the outstanding media provenance and permission questions recorded in
+  `THIRD_PARTY_NOTICES.md`: icon creators and conflicting SVG metadata;
+  redistribution scope for SolutionMaps maps/tiles, contributor backgrounds,
+  and Q-Workshop/RTG branded dice; and publisher naming, branding, and content
+  limits. Preserving notices does not resolve those questions. Confirm the
+  applicable grants or replace affected material before treating it as cleared.
+- Confirm GitHub Issues is enabled. The repository is public, so reporters need
+  a GitHub account but no collaborator invitation. Merge `.github/ISSUE_TEMPLATE/`
+  into the default branch (`dev`) to make the forms available; preview both forms
+  from **Issues → New issue** after integration.
+- Review the repository description in GitHub settings: replace the old
+  "work in progress; not yet verified" description when release validation is
+  complete. Repository visibility and access do not need to change.
+
+## Validate and publish deliberately
 
 1. Run the browser suite against licensed Foundry 14 using the isolated test
    instance. Check combat, netrunning, migrations and the canvas/DV ruler.
@@ -42,15 +75,26 @@ publish a release and does not run licensed Foundry browser tests.
 3. Test a backed-up real pre-v14 campaign. Historical seeded fixtures cover
    migrations but do not substitute for a genuine old-world export.
 4. Commit the reviewed source and tag the exact version as `v<version>`.
-5. Build from that clean tag and create a GitHub **prerelease**. Upload all four
-   files from `dist/release`. Include compatibility limits and test results.
+   Confirm that no unrelated changes are included.
+5. Build from that clean tag and create a GitHub **draft release**. Upload all
+   four files from `dist/release` and use the matching release-notes file.
+   Review its version, source commit, asset names, compatibility limits, and
+   test results before publishing. For `0.93.0-v14.release.1`, clear **Set as a
+   pre-release** and select **Set as the latest release** at publication.
+   For `alpha`, `beta`, or `rc` builds, set the prerelease flag instead.
 6. Install from the uploaded `system.json` URL in a fresh isolated Foundry 14
    instance and verify the downloaded package launches.
 
-The manifest uses version-specific GitHub release URLs because GitHub's
-`latest` download route does not select prereleases. To move between alpha
-versions, install the newer release's manifest URL explicitly. The URLs will
-only resolve after their release assets are published.
+Public versions use `X.Y.Z-v14.release.N`. Their `manifest` field points at
+`https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/system.json`,
+while `download` always points at the exact tagged ZIP. The public channel does
+not resolve until the first non-prerelease is published. Alpha, beta, and rc
+manifests remain version-specific because GitHub's `latest` route excludes
+prereleases; upgrading between those builds requires an explicit manifest URL.
+
+The automatic publisher accepts only `X.Y.Z-v14.alpha.N`, `beta.N`, and `rc.N`.
+It skips public release versions, including on manual workflow dispatch.
+Merging this preparation branch must not publish the first public release.
 
 ## Current validation limits
 
@@ -59,6 +103,8 @@ fixtures, full migration wizard execution, token state and compendia, active
 effects, actor creation, roll cards, combat initiative and turn progression,
 Interface and program rolls, rez controls, and the real canvas/DV ruler. A real
 pre-v14 campaign export and third-party module combinations remain unverified.
+These are historical results; the browser suite has not been rerun for the
+first public release preparation.
 
 ## Automated daily upstream sync
 

@@ -78,3 +78,23 @@ Some icon metadata conflicts with the source credits, and the scope of some
 special artwork permissions for public forks still needs confirmation. These
 notices document existing sources and grants; they are not a claim that those
 outstanding provenance questions have been resolved.
+
+## Outstanding release review
+
+Before the first public release, review the unresolved source and permission
+questions carried forward from the earlier audit:
+
+- Reconcile the battery and grenade SVG metadata with their credited source
+  icons, and complete individual creator and license records for Noun Project
+  and SVG Repo assets where the current records are incomplete.
+- Confirm that the grants for SolutionMaps maps and animated tiles, contributor
+  backgrounds and artwork, and Q-Workshop/RTG branded dice cover redistribution
+  in this public fork, its source archives, and derivatives. Existing credits
+  record claimed permission; they do not establish its full scope.
+- Review the package's naming, branding, and game-content summaries against
+  the [RTG Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/)
+  and any applicable specific permission. The upstream GPL license does not
+  answer these publisher-content questions.
+
+These items remain open. The notice repairs in this release preparation do not
+claim that all bundled media and publisher content have been cleared.

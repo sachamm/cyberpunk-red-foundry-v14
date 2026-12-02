@@ -23,6 +23,7 @@ for (const name of [
   "LICENCE.md",
   "CREDITS.md",
   "README.md",
+  "CONTRIBUTING.md",
   "AI_POLICY.md",
   "CHANGELOG.md",
   "RELEASING.md",

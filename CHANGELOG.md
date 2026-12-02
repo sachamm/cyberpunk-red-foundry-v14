@@ -2,12 +2,15 @@
 
 # Changelog
 
-## Unreleased
+## Version 0.93.0-v14.release.1
 
 ### Distribution
 
 - Include complete font and incorporated-code notices, the Stack Overflow attribution, and SolutionMaps tile credits in build output and release archives.
 - Check that release archives preserve every required notice verbatim.
+- Prepare the first non-alpha fork release, with a public update manifest and version-specific install archive.
+- Add GitHub bug-report and feature-request forms, contributor guidance, and fork maintainer attribution.
+- Keep automatic publishing limited to alpha, beta, and release-candidate versions.
 
 ## Version 0.93.0-v14.alpha.4
 
