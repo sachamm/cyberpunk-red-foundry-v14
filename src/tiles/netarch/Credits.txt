@@ -1,10 +1,3 @@
-Netarchitechture tiles were created by the talented creator SolutionMaps at https://www.patreon.com/solutionmaps and are provided along with the Cyberpunk RED Core system with his permission.
+The current NET architecture tiles and blank scene backgrounds are original geometric artwork generated for this Foundry v14 fork on 2 December 2026. They are distributed under GPL-3.0-only. The generator source is tools/release/generate-netarch-art.mjs in the corresponding source archive.
 
----
-The following are the credits he put with the his work
-
-Icons used on the tiles were created by the talented folks over at www.game-icons.net and used under the terms of Creative Commons 3.0 BY license.
-https://creativecommons.org/licenses/by/3.0/
-
-For further information or links to the icon authors please visit:
-https://game-icons.net/about.html
+Earlier upstream versions used SolutionMaps artwork and credited game-icons.net inputs. This release replaces those images and animations; it does not expand the earlier permission statement or relicense the previous artwork.

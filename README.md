@@ -4,7 +4,7 @@ An independent fork of Project Red's Cyberpunk RED Core system for **Foundry VTT
 
 [Releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) · [Report an issue](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues) · [License](LICENCE.md)
 
-> Disclaimer: This game system is unofficial content provided under the [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/) of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
+> Disclaimer: Core System: for Cyberpunk RED (Foundry v14) is unofficial content provided under the [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/) of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
 
 ## Compatibility
 

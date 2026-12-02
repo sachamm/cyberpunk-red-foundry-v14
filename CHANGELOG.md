@@ -6,11 +6,18 @@
 
 ### Distribution
 
-- Include complete font and incorporated-code notices, the Stack Overflow attribution, and SolutionMaps tile credits in build output and release archives.
+- Include complete font and incorporated-code notices, the Stack Overflow attribution, and current media credits in build output and release archives.
 - Check that release archives preserve every required notice verbatim.
 - Prepare the first non-alpha fork release, with a public update manifest and version-specific install archive.
 - Add GitHub bug-report and feature-request forms, contributor guidance, and fork maintainer attribution.
 - Keep automatic publishing limited to alpha, beta, and release-candidate versions.
+- Complete icon creator/license records and correct stale ammo-icon metadata.
+- Replace unverified icons, branded interface images, sample maps, and static/animated NET media with original geometric artwork; preserve asset filenames.
+- Use a generic package title with the game name as a descriptive subtitle.
+
+### Testing
+
+- Validate all 554 browser cases on Foundry 14.370 using the packaged build, with focused reruns after correcting the v14 compendium selector and combat-test isolation/initiative assumptions.
 
 ## Version 0.93.0-v14.alpha.4
 
