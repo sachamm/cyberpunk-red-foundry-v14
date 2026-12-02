@@ -13,6 +13,17 @@ import {
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 installConsoleErrorHarness();
 
+test.afterEach(async ({ page }) => {
+  const started = await page
+    .evaluate(() => Boolean(game.combat?.started))
+    .catch(() => false);
+  if (!started) return;
+  await openSidebarTab(page, "combat");
+  await page.locator('#combat [data-action="endCombat"]').click();
+  await page.locator('.application.dialog [data-action="yes"]').click();
+  await page.waitForFunction(() => !game.combat?.started);
+});
+
 test("combat orders meatspace and NET actors, advances turns, and persists", async ({
   page,
 }) => {
