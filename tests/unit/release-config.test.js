@@ -30,4 +30,16 @@ describe("GitHub release isolation", () => {
       expect(() => releaseVersion(value)).toThrow();
     },
   );
+
+  it("keeps public releases on the update channel while pinning their archive", () => {
+    vi.stubEnv("CPR_RELEASE_VERSION", "0.93.0-v14.release.1");
+    const config = new GitHubConfig({ manifestFile: "src/system.json" });
+    expect(config.generateManifest).toMatchObject({
+      manifest:
+        "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/system.json",
+      download:
+        "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v0.93.0-v14.release.1/cyberpunk-red-core-0.93.0-v14.release.1.zip",
+      bugs: "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues",
+    });
+  });
 });
