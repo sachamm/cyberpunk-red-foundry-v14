@@ -27,6 +27,19 @@ test("replacement images and animations decode from the installed system", async
     "assets/scenes/Dystopian_City_Junction_thumb.webp",
     "assets/scenes/Dystopian_City_Streets_thumb.webp",
     "assets/scenes/Netarch_Template_thumb.webp",
+    "icons/compendium/cyberware/artificial_shoulder_mount.svg",
+    "icons/compendium/cyberware/implanted_linearframe_beta.svg",
+    "icons/compendium/cyberware/implanted_linearframe_sigma.svg",
+    "icons/compendium/cyberware/neural_link.svg",
+    "icons/compendium/cyberware/radiation_detector.svg",
+    "icons/compendium/cyberware/shift_tacts.svg",
+    "icons/compendium/default/default-implanted-linearframe.svg",
+    "icons/compendium/default/default-linearframe.svg",
+    "icons/compendium/drugs/blue_glass.svg",
+    "icons/compendium/gear/audio_recorder.svg",
+    "icons/compendium/status/radiation_high.svg",
+    "icons/compendium/upgrades/armored_chassis.svg",
+    "icons/compendium/upgrades/smuggling_upgrade.svg",
   ];
   const videoPaths = [
     ...fs
