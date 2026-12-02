@@ -52,12 +52,10 @@ Before publication:
   `.github/release-notes/v0.93.0-v14.release.1.md`.
 - Complete the licensed browser and packaged-install checks below. Do not carry
   forward an earlier release's test results as validation of this build.
-- Review the outstanding media provenance and permission questions recorded in
-  `THIRD_PARTY_NOTICES.md`: icon creators and conflicting SVG metadata;
-  redistribution scope for SolutionMaps maps/tiles, contributor backgrounds,
-  and Q-Workshop/RTG branded dice; and publisher naming, branding, and content
-  limits. Preserving notices does not resolve those questions. Confirm the
-  applicable grants or replace affected material before treating it as cleared.
+- Review the replacement artwork and the completed finding-by-finding record in
+  `THIRD_PARTY_NOTICES.md`. The candidate replaces uncertain media, preserves
+  source-specific icon licenses, and retains the documented conditions for the
+  branded dice. Do not restore earlier media without an appropriate rights basis.
 - Confirm GitHub Issues is enabled. The repository is public, so reporters need
   a GitHub account but no collaborator invitation. Merge `.github/ISSUE_TEMPLATE/`
   into the default branch (`dev`) to make the forms available; preview both forms
@@ -103,8 +101,23 @@ fixtures, full migration wizard execution, token state and compendia, active
 effects, actor creation, roll cards, combat initiative and turn progression,
 Interface and program rolls, rez controls, and the real canvas/DV ruler. A real
 pre-v14 campaign export and third-party module combinations remain unverified.
-These are historical results; the browser suite has not been rerun for the
-first public release preparation.
+On 2 December 2026, the packaged-build browser suite and focused reruns
+provided passing coverage for all 554 original cases. Three additional release
+media tests passed, giving 557 distinct cases with passing coverage. Six final
+package smoke checks covered Black ICE, compendium headers, media playback,
+and static/animated NET scene generation with DV variants. All 91 replacement
+images and videos were decoded or played from the installed package.
+
+The original full run exposed an obsolete compendium popout selector and a
+combat test that left an encounter active. Focused reruns fixed those test
+issues and a false assumption that RED-die initiative cannot be negative. No
+gameplay-code change was needed. Unit tests (235), ESLint (five existing TODO
+warnings), Prettier, Stylelint, and changed Markdown checks passed.
+
+Windows unit checks used an ignored worktree-local temporary directory;
+Stylelint ran directly to avoid Unix quoting in the npm script. Browser checks
+used isolated data directories, ephemeral worlds, and distinct localhost ports.
+They did not use live campaign data.
 
 ## Automated daily upstream sync
 
