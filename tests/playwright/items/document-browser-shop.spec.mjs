@@ -117,7 +117,19 @@ test.describe("Document browser — player shop", () => {
     await expect(min).toBeVisible();
     await expect(buyableRows.first()).toBeVisible();
 
-    await min.fill("1000000");
+    // DLC vehicles can cost more than a million; exceed the actual catalog.
+    const maximumPrice = await player.evaluate(async () => {
+      const { default: Index } = await import(
+        `/systems/${game.system.id}/modules/apps/browser/cpr-browser-index.js`
+      );
+      const entries = await Index.getEntries("Item");
+      return entries.reduce(
+        (maximum, entry) =>
+          Math.max(maximum, Number(entry.system?.price?.market) || 0),
+        0,
+      );
+    });
+    await min.fill(String(maximumPrice + 1));
     await min.blur();
     await expect(buyableRows).toHaveCount(0);
 
