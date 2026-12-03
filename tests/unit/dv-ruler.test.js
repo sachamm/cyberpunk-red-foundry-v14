@@ -24,7 +24,7 @@ beforeEach(async () => {
           document: {
             getFlag: () => ({
               name: "DV Sniper Rifle",
-              table: { "0_6": "30", "801_1600": "25" },
+              table: { "0_6": "30", "7_12": "25", "801_1600": "25" },
             }),
           },
         },
@@ -39,6 +39,13 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("DV ruler", () => {
+  it("uses the next DV band for fractional distances between integer table ranges", () => {
+    const context = new Ruler()._getWaypointLabelContext(
+      { measurement: { distance: 6.5 } },
+      {},
+    );
+    expect(context.dvLabel).toBe("DV: 25 Sniper Rifle");
+  });
   it("uses measured distance rather than localized display text", () => {
     const context = new Ruler()._getWaypointLabelContext(
       { measurement: { distance: 1000 } },
