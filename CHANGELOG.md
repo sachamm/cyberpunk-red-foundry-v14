@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+## Version 1.0.0
+
+### Distribution
+
+- Use independent fork version numbers and track upstream ancestry separately in release build metadata. Keep the existing public update URL and version-specific preview manifests.
+
 ### New Features
 
 - Bundle the Cyberpunk RED DLC compendia (Black Chrome, DLC, Elflines Online) until the DLC module supports Foundry v14.
@@ -14,6 +20,10 @@
 - Migrate existing DLC artwork and compendium references to the bundled content without re-importing documents or replacing customized world items, actor inventories, or unlinked token data.
 - Keep ranged DV bands continuous at fractional distances in both the measurement ruler and hover display.
 - Colour the native v14 token movement path and grid highlights by cumulative walking and running allowances: green within a Move Action, yellow through a Run Action, and red beyond both (#7).
+
+### Testing
+
+- Validate all 564 browser cases on packaged Foundry 14.370 through the full sharded suite and a focused rerun after correcting a fixed-price catalog assumption. Pass all 328 unit tests and verify independent release ordering with Foundry's version comparator.
 
 ## Version 0.93.0-v14.release.1
 

@@ -53,6 +53,6 @@ Contributions can be submitted as [pull requests](https://github.com/sachamm/cyb
 
 ## Credits and License
 
-The system code is distributed under [GPL-3.0-only](LICENCE.md), retaining the upstream license. This fork includes modifications for Foundry v14 and legacy-world migration. Public release preparation was updated on 2 December 2026; see [CHANGELOG.md](CHANGELOG.md) for version history.
+The system code is distributed under [GPL-3.0-only](LICENCE.md), retaining the upstream license. This fork includes modifications for Foundry v14 and legacy-world migration. See [CHANGELOG.md](CHANGELOG.md) for version history and [RELEASING.md](RELEASING.md) for the release process.
 
 Fonts, artwork, game content, and incorporated third-party material retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the bundled `LICENSES/` directory, and [CREDITS.md](CREDITS.md). The GPL code license does not grant rights to RTG's trademarks or game material. Release downloads include corresponding source and license notices.
