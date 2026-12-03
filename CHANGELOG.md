@@ -11,6 +11,7 @@
 
 ### Bug Fixes
 
+- Migrate existing DLC artwork and compendium references to the bundled content without re-importing documents or replacing customized world items, actor inventories, or unlinked token data.
 - Keep ranged DV bands continuous at fractional distances in both the measurement ruler and hover display.
 - Colour the native v14 token movement path and grid highlights by cumulative walking and running allowances: green within a Move Action, yellow through a Run Action, and red beyond both (#7).
 

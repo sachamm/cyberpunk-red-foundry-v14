@@ -33,6 +33,26 @@ worlds still resolve, and appear in the "Cyberpunk RED: DLC" compendium folder. 
 `npm run dlc:import-legacy -- /path/to/fvtt-cyberpunk-red-core` (checked out at `v0.89.2`); a module
 re-sync leaves `legacy/` alone.
 
+## Existing worlds
+
+Installing the bundle does not import any compendium documents into the world.
+Existing world items and actor inventories remain copies with their original IDs,
+names, quantities, stats, and customizations; no copies are deleted or deduplicated.
+
+Data migration 51 updates references from the old module to the bundled system
+content, including artwork, known compendium collection IDs, descriptions,
+source UUIDs, embedded equipment, unlinked token actors, journals, roll tables,
+macros, scenes, and world compendia. Locked world compendia are relocked afterward.
+Running the migration again does not import or duplicate anything. Unknown module
+pack IDs are left alone. Builds with `CPR_SKIP_DLC=1` leave external DLC references
+unchanged; if such a world has already reached migration 51, rerun migration 51
+after enabling the bundle.
+
+If the standalone DLC module is also enabled, Foundry can display both sets of
+compendia under different collection IDs. Disable that module to use the bundle
+alone. Do not re-import existing world items just to update their paths: the
+migration redirects them without replacing your customized copies.
+
 ## Build
 
 `npx gulp build` includes the DLC automatically. `tools/dlc/dlc.mjs` merges `dlc.json` into the built
@@ -58,5 +78,8 @@ When the official module supports Foundry v14:
    `GitHubConfig` directly as `Config`) and the `bundleDlc` task.
 3. Remove the `dlc:import` and `dlc:import-legacy` scripts from `package.json` and `tools/dlc` from its `lint` script.
 
-Items already dragged into a world are copies and keep working, but their images and links point at
-`systems/cyberpunk-red-core/dlc/…`. Re-import them from the official module's compendia to repoint them.
+Before removing the bundle from an existing world, provide a reverse reference
+migration to the standalone module. Existing copies retain their customized data,
+but their images and links otherwise continue to point at
+`systems/cyberpunk-red-core/dlc/…`. Re-importing copies is not a substitute for
+migrating references and can create duplicates.
