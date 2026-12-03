@@ -103,22 +103,31 @@ from the repository in `tools/release/upstream.json`, never automatically merge 
 `dev` branch. The procedure in this section replaces the historical instruction
 that compared upstream versions to the fork's version number.
 
-1. Fetch upstream release tags. Use `lastMergedRelease` in the ancestry record
-   and Git ancestry to determine whether a release is new. Never compare upstream
-   tags with `src/system.json`'s fork version. Already-merged tags need no work.
-2. Create a working branch from `origin/dev` and merge the new upstream release
+1. Pull this fork first: `git fetch origin --prune --tags`, then work only from
+   the fetched `origin/dev`, never a stale local checkout. Read this file,
+   `CLAUDE.md`, and `tools/release/upstream.json` from `origin/dev`, and check for
+   open pull requests and releases on `dev` that the sync must not duplicate.
+   Fetch `origin` again before pushing or merging; if `dev` moved, merge it into
+   the working branch and rerun the checks.
+2. Fetch upstream release tags. Use `lastMergedRelease` in the ancestry record
+   and Git ancestry to determine whether a release is new. Upstream patch tags can
+   be cut from a release branch and forward-ported to its `dev`, so a tag's commit
+   may not be an ancestor even when its changes are already in the fork. Never
+   compare upstream tags with `src/system.json`'s fork version. Already-merged
+   tags need no work.
+3. Create a working branch from `origin/dev` and merge the new upstream release
    with a merge commit. Preserve fork features, Foundry compatibility, and legacy
    migration support. Never hand-edit the vendored `gulp/` subtree.
-3. Update `tools/release/upstream.json` to the imported upstream version and full
+4. Update `tools/release/upstream.json` to the imported upstream version and full
    commit, including `lastMergedRelease`. Record already-covered release tags even
    when the existing development baseline contains all of their commits.
-4. Run lint, formatting, unit tests, and packaging; run licensed browser tests when
+5. Run lint, formatting, unit tests, and packaging; run licensed browser tests when
    available and explicitly record when unavailable. Stop and report unresolved
    conflicts or failed checks.
-5. Prepare a PR with an upstream-change summary and validation. Choose the next
+6. Prepare a PR with an upstream-change summary and validation. Choose the next
    independent fork version by the changes, using an alpha/beta/rc suffix if a
    preview is appropriate. Never construct a fork version from the upstream tag.
-6. Merge the reviewed PR. A committed preview version with matching release notes
+7. Merge the reviewed PR. A committed preview version with matching release notes
    can use the `Publish prerelease` workflow; public versions follow manual publication.
 
 ## Compatibility limits
