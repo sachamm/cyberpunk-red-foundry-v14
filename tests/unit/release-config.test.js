@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import path from "node:path";
-import GitHubConfig, { releaseVersion } from "../../tools/release/config.mjs";
+import GitHubConfig, {
+  isAutomaticPrerelease,
+  releaseVersion,
+} from "../../tools/release/config.mjs";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -41,5 +44,43 @@ describe("GitHub release isolation", () => {
         "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v0.93.0-v14.release.1/cyberpunk-red-core-0.93.0-v14.release.1.zip",
       bugs: "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues",
     });
+  });
+
+  it.each(["1.0.0", "1.0.1", "1.1.0", "2.0.0"])(
+    "keeps independent public version %s on the existing update channel",
+    (version) => {
+      vi.stubEnv("CPR_RELEASE_VERSION", version);
+      const config = new GitHubConfig({ manifestFile: "src/system.json" });
+      expect(config.generateManifest).toMatchObject({
+        version,
+        manifest:
+          "https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/latest/download/system.json",
+        download: `https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v${version}/cyberpunk-red-core-${version}.zip`,
+      });
+    },
+  );
+
+  it.each(["1.1.0-alpha.1", "1.1.0-beta.2", "1.1.0-rc.1"])(
+    "isolates preview %s from the public channel",
+    (version) => {
+      vi.stubEnv("CPR_RELEASE_VERSION", version);
+      const config = new GitHubConfig({ manifestFile: "src/system.json" });
+      expect(config.generateManifest.manifest).toBe(
+        `https://github.com/sachamm/cyberpunk-red-foundry-v14/releases/download/v${version}/system.json`,
+      );
+    },
+  );
+
+  it.each([
+    ["1.0.0", false],
+    ["1.1.0-rc.1", true],
+    ["1.1.0-alpha.2", true],
+    ["1.1.0-beta.3", true],
+    ["0.93.0-v14.alpha.4", true],
+    ["0.93.0-v14.release.1", false],
+    ["1.0.0-custom.1", false],
+    ["../escape", false],
+  ])("automatic publishing policy for %s is %s", (version, expected) => {
+    expect(isAutomaticPrerelease(version)).toBe(expected);
   });
 });
