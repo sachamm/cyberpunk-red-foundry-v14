@@ -6,8 +6,13 @@ import { buildChangelog } from "./gulp/changelog.mjs";
 import { buildCredits } from "./gulp/credits.mjs";
 import { PackUtils } from "./gulp/utils/PackUtils.mjs";
 import { cprTransformEntry } from "./gulp/utils/cprPackData.mjs";
-import Config from "./tools/release/config.mjs";
+import GitHubConfig from "./tools/release/config.mjs";
 import { copyLegalNotices } from "./tools/release/notices.mjs";
+// Bundled DLC: remove this import, the withDlc() wrapper and the bundleDlc
+// task to drop it (see src/dlc/README.md).
+import { withDlc, bundleDlc } from "./tools/dlc/dlc.mjs";
+
+const Config = withDlc(GitHubConfig);
 
 // DevMode defaults are project-specific, so they live here rather than in the
 // shared build system. Merged with any `devMode` block in foundryconfig.json.
@@ -70,6 +75,7 @@ gulp.task("processImages", ImageTools.processImages(config));
 gulp.task("buildChangelog", buildChangelog(config));
 gulp.task("buildCredits", buildCredits(config));
 gulp.task("compilePacks", PackUtils.compilePacks(config));
+gulp.task("bundleDlc", bundleDlc(config));
 gulp.task("extractPacksTask", PackUtils.extractPacks(config));
 gulp.task("watchStaticAssets", BuildTools.watchStaticAssets(config));
 gulp.task("watchImages", ImageTools.watchImages(config));
@@ -87,6 +93,7 @@ const assets = gulp.series(
   "copyStaticAssets",
   "copyLegalNotices",
   "compilePacks",
+  "bundleDlc",
   "generateDevMode",
 );
 

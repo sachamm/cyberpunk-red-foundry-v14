@@ -6,6 +6,7 @@
 
 ### New Features
 
+- Bundle the Cyberpunk RED DLC compendia (Black Chrome, DLC, Elflines Online) until the DLC module supports Foundry v14.
 - Show ranged weapon DVs beside hovered combat targets for the current combatant, including installed cyberweapons, weapon attachments, custom DV tables, Autofire, and out-of-range indicators. Respect ownership and visibility, refresh on turn changes, and provide a per-user enable/disable setting (#8). Adapted from Diwako's MIT-licensed CPRED Additions with its license notice preserved.
 
 ### Bug Fixes
