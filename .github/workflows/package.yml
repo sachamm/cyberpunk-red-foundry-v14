@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version without v (for example 0.93.0-v14.release.1)
+        description: Fork version without v (for example 1.0.0)
         required: true
-        default: 0.93.0-v14.release.1
+        default: 1.0.0
   push:
-    tags: ["v*-v14.*"]
+    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
 permissions:
   contents: read
 jobs:

@@ -8,6 +8,8 @@ An independent fork of Project Red's Cyberpunk RED Core system for **Foundry VTT
 
 ## Compatibility
 
+Starting with 1.0.0, this fork uses independent version numbers: patch releases fix bugs, minor releases add features, and major releases introduce breaking changes. Upstream ancestry is recorded separately in release build metadata.
+
 This system supports Foundry v14 only. It shares its ancestry and system ID with Project Red's system, but this fork's releases and support are maintained separately. Report fork issues here rather than to the upstream team.
 
 Use a separate Foundry data folder and back up any existing worlds before testing migrations. The system ID is `cyberpunk-red-core`, so installing it replaces any existing system with that ID in the same data folder. Migrated worlds must not be opened with an older system or Foundry version.

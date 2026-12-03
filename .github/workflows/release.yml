@@ -1,7 +1,7 @@
-name: Publish v14 prerelease
+name: Publish prerelease
 # Publishes a GitHub prerelease when dev carries a system.json version that has
 # release notes in .github/release-notes/v<version>.md and no tag yet. The
-# daily upstream sync commits both files together; a version bump without a
+# release preparation commits both files together; a version bump without a
 # notes file is left for the manual process in RELEASING.md.
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           tag="v${version}"
           notes=".github/release-notes/${tag}.md"
           publish=false
-          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+-v14\.(alpha|beta|rc)\.[0-9]+$ ]]; then
+          if ! node --input-type=module -e 'import { isAutomaticPrerelease } from "./tools/release/version.mjs"; process.exit(isAutomaticPrerelease(process.argv[1]) ? 0 : 1)' "${version}"; then
             echo "Version ${version} is not an alpha, beta, or rc; use the manual release process."
           elif [[ ! -f "${notes}" ]]; then
             echo "No ${notes}; leaving ${tag} to the manual release process."
@@ -74,5 +74,5 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --target "${GITHUB_SHA}" \
             --prerelease \
-            --title "Cyberpunk RED for Foundry v14 - ${title#Foundry v14 }" \
+            --title "${title}" \
             --notes-file "${NOTES}"

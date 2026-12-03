@@ -37,6 +37,9 @@ const provenance = {
   version,
   commit: git("rev-parse", "HEAD"),
   dirty: Boolean(git("status", "--porcelain")),
+  upstream: JSON.parse(
+    fs.readFileSync(path.join(root, "tools/release/upstream.json"), "utf8"),
+  ),
 };
 fs.writeFileSync(
   path.join(staging, "build-info.json"),

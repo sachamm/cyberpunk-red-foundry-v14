@@ -12,7 +12,7 @@ body:
     attributes:
       label: System version
       description: Copy the installed Cyberpunk RED fork version.
-      placeholder: 0.93.0-v14.release.1
+      placeholder: 1.0.0
     validations:
       required: true
   - type: input
