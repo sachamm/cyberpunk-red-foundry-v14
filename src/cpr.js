@@ -9,6 +9,7 @@ import CPRDemonActorSheet from "./modules/actor/sheet/cpr-demon-sheet.js";
 import CPRMookActorSheet from "./modules/actor/sheet/cpr-mook-sheet.js";
 import CPRCombat from "./modules/combat/cpr-combat.js";
 import CPRCombatant from "./modules/combat/cpr-combatant.js";
+import CPRTokenRuler from "./modules/canvas/cpr-token-ruler.js";
 
 import CPRItemSheet from "./modules/item/sheet/cpr-item-sheet.js";
 import CPRDocumentBrowser from "./modules/apps/browser/cpr-document-browser.js";
@@ -148,6 +149,7 @@ Hooks.once("init", async () => {
   CONFIG.Combat.documentClass = CPRCombat;
   CONFIG.Item.documentClass = itemConstructor;
   CONFIG.Combatant.documentClass = CPRCombatant;
+  CONFIG.Token.rulerClass = CPRTokenRuler;
 
   // Register Actor data models.
   CONFIG.Actor.dataModels.blackIce = BlackIceDataModel;

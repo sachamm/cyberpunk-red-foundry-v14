@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Unreleased
+
+### Bug Fixes
+
+- Colour the native v14 token movement path and grid highlights by cumulative walking and running allowances: green within a Move Action, yellow through a Run Action, and red beyond both (#7).
+
 ## Version 0.93.0-v14.release.1
 
 ### Distribution
