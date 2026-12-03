@@ -7,11 +7,22 @@ import CPRHomebrewSettings from "../apps/cpr-homebrew-settings.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import ModuleMigrationSettings from "../apps/settings/module-migration-settings.js";
+import { dvHoverDisplay } from "../canvas/cpr-dv-hover.js";
 
 /**
  * This file defines user settings for the system module.
  */
 const registerSystemSettings = () => {
+  game.settings.register(game.system.id, "dvHoverDisplay", {
+    name: "CPR.settings.dvHoverDisplay.name",
+    hint: "CPR.settings.dvHoverDisplay.hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () =>
+      dvHoverDisplay.refresh().catch((error) => LOGGER.error(error)),
+  });
   /*
    *  Display / User Settings
    */

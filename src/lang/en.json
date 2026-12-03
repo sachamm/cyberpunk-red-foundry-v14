@@ -1,4 +1,10 @@
 {
+  "CPR.dvHover.weaponDv": "{name}: {dv}",
+  "CPR.dvHover.autofireWeapon": "{name} ({autofire})",
+  "CPR.dvHover.outOfRange": "Out of range",
+  "CPR.dvHover.tableUnavailable": "DV table unavailable",
+  "CPR.settings.dvHoverDisplay.name": "Weapon DVs on token hover",
+  "CPR.settings.dvHoverDisplay.hint": "During combat, hover over a visible target to see ranged weapon DVs for the current combatant, if you own that combatant. Includes equipped weapons, installed cyberweapons, attachments, and Autofire.",
   "CPR.actorSheets.clearFilter": "Clear filter",
   "CPR.actorSheets.commonActions.changeAmmo": "Change Ammo",
   "CPR.actorSheets.commonActions.createNewItem": "Create new item on actor",

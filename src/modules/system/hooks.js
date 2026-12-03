@@ -37,6 +37,7 @@ const hooksImports = [
   "item/set-default-image.js",
   "setup/create-black-ice-actor.js",
   "token/add-dv-token-hud.js",
+  "token/show-dv-on-hover.js",
   "token/close-unlinked-sheet-on-delete.js",
   "token/warn-on-moving-locked-container.js",
 ];

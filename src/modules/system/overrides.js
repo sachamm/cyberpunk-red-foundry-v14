@@ -1,3 +1,5 @@
+import { getRangeDv } from "../utils/cpr-dv.js";
+
 export default function overrideRulerFunctions() {
   // Patch the ruler class prototype directly rather than a live instance from
   // `canvas.controls.ruler` — the latter is null when no scene is active (the
@@ -14,19 +16,7 @@ export default function overrideRulerFunctions() {
       const token = canvas.tokens.controlled[0];
       const dvTableFlag = token?.document.getFlag(game.system.id, "cprDvTable");
       if (dvTableFlag) {
-        const distance = Math.round(waypoint.measurement.distance * 100) / 100;
-
-        let DV = 0;
-        for (const range of Object.keys(dvTableFlag.table)) {
-          const [start, end] = range.split("_");
-          if (distance >= +start && distance <= +end) {
-            DV = dvTableFlag.table[range];
-            if (typeof DV === "object") {
-              DV = DV.description;
-            }
-            break;
-          }
-        }
+        const DV = getRangeDv(dvTableFlag.table, waypoint.measurement.distance);
 
         if (DV) {
           context.dvLabel = `DV: ${DV} ${dvTableFlag.name.replace(/^DV /, "")}`;

@@ -4,8 +4,13 @@
 
 ## Unreleased
 
+### New Features
+
+- Show ranged weapon DVs beside hovered combat targets for the current combatant, including installed cyberweapons, weapon attachments, custom DV tables, Autofire, and out-of-range indicators. Respect ownership and visibility, refresh on turn changes, and provide a per-user enable/disable setting (#8). Adapted from Diwako's MIT-licensed CPRED Additions with its license notice preserved.
+
 ### Bug Fixes
 
+- Keep ranged DV bands continuous at fractional distances in both the measurement ruler and hover display.
 - Colour the native v14 token movement path and grid highlights by cumulative walking and running allowances: green within a Move Action, yellow through a Run Action, and red beyond both (#7).
 
 ## Version 0.93.0-v14.release.1

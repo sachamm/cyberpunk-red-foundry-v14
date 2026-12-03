@@ -27,6 +27,15 @@ The fonts remain under OFL 1.1.
 
 ## Incorporated code and styles
 
+- `src/modules/utils/cpr-dv.js` and `src/modules/canvas/cpr-dv-hover.js` adapt
+  Diwako's CPRED Additions
+  [`scripts/dvDisplay.js`](https://github.com/diwako/foundry-cyberpunk-red-core-additions/blob/59eea7a464ead79a308dadb11957874ba29c3326/scripts/dvDisplay.js)
+  and [`scripts/utils.js`](https://github.com/diwako/foundry-cyberpunk-red-core-additions/blob/59eea7a464ead79a308dadb11957874ba29c3326/scripts/utils.js).
+  Copyright (c) 2023 diwako. The complete upstream
+  [MIT notice](LICENSES/diwako-cpred-additions-MIT.txt) accompanies the adaptation.
+  Changes use Foundry v14 hooks and text rendering, the current combatant,
+  ownership and visibility checks, current weapon/cyberware/attachment getters,
+  shared DV range lookup, and cancellation of stale asynchronous lookups.
 - Portions of `src/modules/datamodels/system-data-model.js`,
   `src/modules/cpr-active-effect.js`, and `src/modules/actor/cpr-actor.js`
   adapt the [D&D5e system](https://github.com/foundryvtt/dnd5e).

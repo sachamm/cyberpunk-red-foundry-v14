@@ -17,6 +17,10 @@ export const LEGAL_NOTICE_FILES = [
   ["LICENSES/rubik-OFL-1.1.txt", "LICENSES/rubik-OFL-1.1.txt"],
   ["LICENSES/tektur-OFL-1.1.txt", "LICENSES/tektur-OFL-1.1.txt"],
   ["LICENSES/dnd5e-MIT.txt", "LICENSES/dnd5e-MIT.txt"],
+  [
+    "LICENSES/diwako-cpred-additions-MIT.txt",
+    "LICENSES/diwako-cpred-additions-MIT.txt",
+  ],
   ["LICENSES/codepen-glitch-MIT.txt", "LICENSES/codepen-glitch-MIT.txt"],
   ["LICENSES/CC-BY-3.0.txt", "LICENSES/CC-BY-3.0.txt"],
   ["LICENSES/CC-BY-SA-4.0.txt", "LICENSES/CC-BY-SA-4.0.txt"],
