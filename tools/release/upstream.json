@@ -3,7 +3,7 @@
   "baseVersion": "0.93.0-dev",
   "commit": "3aa484e3b545da8a4b458fdbc516407589bc6711",
   "lastMergedRelease": {
-    "tag": "v0.92",
-    "commit": "d137843178b33edf2615efbdc066cb0735fa92f5"
+    "tag": "v0.92.4",
+    "commit": "75b8c9d7cb76ed1ea2797a3404ce77172d424b6b"
   }
 }
