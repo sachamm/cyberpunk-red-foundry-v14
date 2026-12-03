@@ -1,3 +1,4 @@
+import { expect } from "@playwright/test";
 import { reloadReadyWorld } from "../session/world.mjs";
 import { openSidebarTab } from "./sidebar.mjs";
 import { dismissNotifications } from "./sheets.mjs";
@@ -101,6 +102,16 @@ export async function measureCanvasDistanceViaUI(
     (points.start.y + points.end.y) / 2,
     { steps: 3 },
   );
-  await page.waitForFunction(() => canvas.controls.ruler.active);
+  // The 10 FPS fixture throttles pointer moves. Repeat the midpoint move so
+  // Foundry can start the ruler even when the initial move fell between frames.
+  await expect
+    .poll(async () => {
+      const x = (points.start.x + points.end.x) / 2;
+      const y = (points.start.y + points.end.y) / 2;
+      await page.mouse.move(x + 1, y);
+      await page.mouse.move(x, y);
+      return page.evaluate(() => canvas.controls.ruler.active);
+    })
+    .toBe(true);
   await page.mouse.move(points.end.x, points.end.y, { steps: 3 });
 }

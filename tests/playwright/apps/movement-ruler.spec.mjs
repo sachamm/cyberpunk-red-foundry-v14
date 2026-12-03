@@ -109,9 +109,36 @@ for (const moveScore of [3, 7, 10]) {
               const mouse = canvas.tokens.get(id).mouseInteractionManager;
               return mouse.state === mouse.states.GRABBED;
             }, tokenId);
-            await page.mouse.move(points.start.x + 20, points.start.y, {
-              steps: 3,
-            });
+            // Start the drag inside the token's hit area before moving away.
+            // Otherwise a throttled first move can leave the hit area while
+            // still GRABBED, which makes Foundry cancel the interaction.
+            await expect
+              .poll(async () => {
+                const state = await page.evaluate((id) => {
+                  const mouse = canvas.tokens.get(id).mouseInteractionManager;
+                  return {
+                    state: mouse.state,
+                    grabbed: mouse.states.GRABBED,
+                    dragging: mouse.states.DRAG,
+                  };
+                }, tokenId);
+                if (state.state === state.dragging) return true;
+                if (state.state !== state.grabbed) {
+                  await page.mouse.up();
+                  await page.mouse.move(points.start.x, points.start.y);
+                  await page.mouse.click(points.start.x, points.start.y, {
+                    delay: 300,
+                  });
+                  await page.mouse.down();
+                }
+                await page.mouse.move(points.start.x + 11, points.start.y);
+                await page.mouse.move(points.start.x + 12, points.start.y);
+                return page.evaluate((id) => {
+                  const mouse = canvas.tokens.get(id).mouseInteractionManager;
+                  return mouse.state === mouse.states.DRAG;
+                }, tokenId);
+              })
+              .toBe(true);
           }
           await page.mouse.move(points.end.x, points.end.y, { steps: 8 });
           await expect
