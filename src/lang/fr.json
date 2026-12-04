@@ -220,6 +220,7 @@
   "CPR.characterSheet.rightPane.effects.source": "Source",
   "CPR.characterSheet.rightPane.effects.title": "Effets",
   "CPR.characterSheet.rightPane.effects.toggle": "Activer/désactiver l'effet",
+  "CPR.characterSheet.rightPane.effects.toggleSection": "Show/Hide This Section",
   "CPR.characterSheet.rightPane.eurobucks.eurobucks": "Eurodollars",
   "CPR.characterSheet.rightPane.eurobucks.eurobucksModify": "Modifier par",
   "CPR.characterSheet.rightPane.eurobucks.eurobucksModifyReason": "Raison",
