@@ -1,5 +1,14 @@
 # Cyberpunk RED LLM Instructions
 
+## Required GitHub task workflow
+
+Before editing, claim the matching GitHub issue with a unique agent/chat owner,
+use a separate task worktree and branch, and keep the issue status current.
+Read and follow [the task workflow](.github/AGENT_WORKFLOW.md), including its
+duplicate check, ownership record, status transitions and integration handoff.
+GitHub issues track current execution status; original backlog files retain
+scope, source references and completion evidence.
+
 This file provides guidance to Agents when working with code in this repository.
 
 ## What this is
@@ -49,8 +58,10 @@ inside Foundry's browser client. There is no standalone runtime code only execut
 
 ## Repos
 
-All our repos are hosted on gitlab.com, to interact with them use either the GitLab MCP or the glab cli tool,
-never attempt to use fetch/webfetch/playwright to interact with GitLab.
+This fork uses `sachamm/cyberpunk-red-foundry-v14` on GitHub for task issues and
+pull requests; follow the GitHub task workflow above. The upstream repositories
+listed below are hosted on GitLab. When interacting with GitLab, use the GitLab
+MCP or the glab CLI rather than fetch/webfetch/playwright.
 
 - **core/system** - This repo. Gitlab project: `cyberpunk-red-team/fvtt-cyberpunk-red-core`
 - **dlc** - The repo we use to distribute official expansions and DLC.
@@ -59,8 +70,8 @@ never attempt to use fetch/webfetch/playwright to interact with GitLab.
   `gulp/` directly. Gitlab project: `cyberpunk-red-team/cprc-build`
 - **cicd** - The shared cicd system used by core/dlc, no vendored, called using gitlab's remote workflows.
   Gitlab project: `cyberpunk-red-team/cprc-cicd`
-- **templates** - The shared issue/mr templates used by the project. Always read these before making a
-  Work Item/Issue or Merge Request, selecting the best template for the work. Gitlab project: `cyberpunk-red-team/templates`
+- **templates** - The shared issue/mr templates used by the project. Read these before making an
+  upstream GitLab Work Item/Issue or Merge Request, selecting the best template for the work. Gitlab project: `cyberpunk-red-team/templates`
 
 ### Discovering local repos
 
