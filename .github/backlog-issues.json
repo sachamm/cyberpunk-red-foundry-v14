@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "issues": [
+    {
+      "id": "9fe1b483bdc41aba7461",
+      "title": "Replace actor and item mixin-name literals with explicit constants or an enum",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 14,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/14",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/actor/cpr-actor.js",
+          "start": 73,
+          "end": 73,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/actor/cpr-actor.js#L73-L73"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/item/cpr-item.js",
+          "start": 154,
+          "end": 154,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/item/cpr-item.js#L154-L154"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "f8883974b9cc86f31cd7",
+      "title": "Investigate repeated actor initialization during creation",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 15,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/15",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/actor/cpr-actor.js",
+          "start": 403,
+          "end": 403,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/actor/cpr-actor.js#L403-L403"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "a2a1bb30a222a670d4e4",
+      "title": "Extract duplicate actor-sheet template helpers",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 16,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/16",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/actor/sheet/cpr-actor-sheet.js",
+          "start": 967,
+          "end": 967,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/actor/sheet/cpr-actor-sheet.js#L967-L967"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/actor/sheet/cpr-actor-sheet.js",
+          "start": 992,
+          "end": 992,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/actor/sheet/cpr-actor-sheet.js#L992-L992"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "a8f0755ba59bd2e641f6",
+      "title": "Remove remaining jQuery dependencies from chat and item-folder hooks",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 17,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/17",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/hooks/chat/add-damage-application.js",
+          "start": 31,
+          "end": 31,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/hooks/chat/add-damage-application.js#L31-L31"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/hooks/chat/add-glyphs.js",
+          "start": 16,
+          "end": 16,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/hooks/chat/add-glyphs.js#L16-L16"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/hooks/chat/hide-blind-rolls.js",
+          "start": 13,
+          "end": 13,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/hooks/chat/hide-blind-rolls.js#L13-L13"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/hooks/foundry/ui/item-folder-upgraded-display.js",
+          "start": 170,
+          "end": 170,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/hooks/foundry/ui/item-folder-upgraded-display.js#L170-L170"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "f94b566ab83b03c246c3",
+      "title": "Review the item update override for owned and unowned items",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 18,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/18",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/item/cpr-item.js",
+          "start": 82,
+          "end": 82,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/item/cpr-item.js#L82-L82"
+        },
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/item/cpr-item.js",
+          "start": 83,
+          "end": 83,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/item/cpr-item.js#L83-L83"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "b40a653e460def1ab215",
+      "title": "Define recursive uninstall behavior across embedded item types",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 19,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/19",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/item/mixins/cpr-container.js",
+          "start": 371,
+          "end": 373,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/item/mixins/cpr-container.js#L371-L373"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "d4b675240d513a79db2d",
+      "title": "Review unused migration application init state",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 20,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/20",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/system/migrate/migration-app.js",
+          "start": 40,
+          "end": 40,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/system/migrate/migration-app.js#L40-L40"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    },
+    {
+      "id": "e1c14b624d44b7a007b5",
+      "title": "Make name-based system utility lookups localization-safe",
+      "repository": "sachamm/cyberpunk-red-foundry-v14",
+      "issue": 21,
+      "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/21",
+      "sources": [
+        {
+          "project": "cyberpunk-foundry",
+          "file": "src/modules/utils/cpr-systemUtils.js",
+          "start": 485,
+          "end": 485,
+          "sha": "a435af3be27ac82c6dc78ab4243dee1c2b3e07dc",
+          "section": "Inline source TODOs",
+          "url": "https://github.com/sachamm/cyberpunk-red-foundry-v14/blob/a435af3be27ac82c6dc78ab4243dee1c2b3e07dc/src/modules/utils/cpr-systemUtils.js#L485-L485"
+        }
+      ],
+      "aliases": [],
+      "unmergedSource": false
+    }
+  ]
+}
