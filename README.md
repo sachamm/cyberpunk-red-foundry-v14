@@ -56,3 +56,7 @@ Contributions can be submitted as [pull requests](https://github.com/sachamm/cyb
 The system code is distributed under [GPL-3.0-only](LICENCE.md), retaining the upstream license. This fork includes modifications for Foundry v14 and legacy-world migration. See [CHANGELOG.md](CHANGELOG.md) for version history and [RELEASING.md](RELEASING.md) for the release process.
 
 Fonts, artwork, game content, and incorporated third-party material retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the bundled `LICENSES/` directory, and [CREDITS.md](CREDITS.md). The GPL code license does not grant rights to RTG's trademarks or game material. Release downloads include corresponding source and license notices.
+
+## GitHub task tracking
+
+Use [the backlog issue index](.github/BACKLOG_ISSUES.md) to find existing work and its original source entries. GitHub issues track ownership and execution status; search open and closed issues before opening a duplicate.
