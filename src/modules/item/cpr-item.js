@@ -1,4 +1,5 @@
 import * as CPRRolls from "../rolls/cpr-rolls.js";
+import CPR from "../system/config.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 
@@ -150,8 +151,7 @@ export default class CPRItem extends Item {
   }
 
   /**
-   * Load all mixins configured in the Item metadata.
-   * TODO: enum this
+   * Load all behavior mixins configured in the item's data model.
    *
    * @public
    */
@@ -160,53 +160,53 @@ export default class CPRItem extends Item {
     const cprItemData = this.system;
     for (let m = 0; m < mixins.length; m += 1) {
       switch (mixins[m]) {
-        case "attackable": {
+        case CPR.mixinNames.ATTACKABLE: {
           Attackable.call(this);
           break;
         }
-        case "effects": {
+        case CPR.mixinNames.EFFECTS: {
           Effects.call(this);
           cprItemData.allowedUsage = this.getAllowedUsage();
           // To Do: we could toggle on/off if there's exactly 1 effect enforced...
           break;
         }
-        case "electronic": {
+        case CPR.mixinNames.ELECTRONIC: {
           Electronic.call(this);
           break;
         }
-        case "equippable": {
+        case CPR.mixinNames.EQUIPPABLE: {
           Equippable.call(this);
           break;
         }
-        case "loadable": {
+        case CPR.mixinNames.LOADABLE: {
           Loadable.call(this);
           break;
         }
-        case "installable": {
+        case CPR.mixinNames.INSTALLABLE: {
           Installable.call(this);
           break;
         }
-        case "container": {
+        case CPR.mixinNames.CONTAINER: {
           Container.call(this);
           break;
         }
-        case "physical": {
+        case CPR.mixinNames.PHYSICAL: {
           Physical.call(this);
           break;
         }
-        case "quality": {
+        case CPR.mixinNames.QUALITY: {
           Quality.call(this);
           break;
         }
-        case "stackable": {
+        case CPR.mixinNames.STACKABLE: {
           Stackable.call(this);
           break;
         }
-        case "upgradable": {
+        case CPR.mixinNames.UPGRADABLE: {
           Upgradable.call(this);
           break;
         }
-        case "valuable": {
+        case CPR.mixinNames.VALUABLE: {
           Valuable.call(this);
           break;
         }

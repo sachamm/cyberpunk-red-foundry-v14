@@ -69,16 +69,15 @@ export default class CPRActor extends Actor {
   }
 
   /**
-   * Load all mixins configured in the Item metadata.
-   * TODO: enum this
+   * Load the actor's behavior mixins.
    *
    * @public
    */
   loadMixins() {
-    const mixins = ["container"];
+    const mixins = [CPR.mixinNames.CONTAINER];
     for (let m = 0; m < mixins.length; m += 1) {
       switch (mixins[m]) {
-        case "container": {
+        case CPR.mixinNames.CONTAINER: {
           Container.call(this);
           break;
         }
