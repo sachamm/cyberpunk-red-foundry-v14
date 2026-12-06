@@ -1,3 +1,5 @@
+import DEV_MODE from "./devMode.js";
+
 /**
  * config.js functions like a header file providing a bunch of constants used all over the code base.
  * In many ways they are like enums.
@@ -882,6 +884,13 @@ CPR.migrationDocTypes = {
   packs: "CPR.migration.docType.packs",
   packDocuments: "CPR.migration.docType.packDocuments",
 };
+
+/**
+ * Module ids to be ignored by migration wizard.
+ */
+CPR.migrationIgnoredModules = [
+  ...(DEV_MODE.migrations.migrateDlcCompendia ? [] : [CPR.dlcModuleId]),
+];
 
 /**
  * Per-item-type filter definitions consumed by the document browser

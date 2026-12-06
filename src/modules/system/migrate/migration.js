@@ -546,13 +546,18 @@ export default class MigrationRunner {
     if (DEV_MODE.migrations.migrateSystemCompendia) sourceTypes.push("system");
 
     // Get a list of packs to migrate based on the above
-    // and modules selected by the user in the app.
+    // and modules selected by the user in the app
+    // minus ignored modules (cyberpunk-red-dlc).
     const { modPackChoiceIds } = this.app;
     const packsToMigrate = compendia.filter(
       (p) =>
-        (packTypes.includes(p.metadata.type) &&
+        !(
+          p.metadata.packageType === "module" &&
+          CPR.migrationIgnoredModules.includes(p.metadata.packageName)
+        ) &&
+        ((packTypes.includes(p.metadata.type) &&
           sourceTypes.includes(p.metadata.packageType)) ||
-        modPackChoiceIds.includes(p.metadata.id),
+          modPackChoiceIds.includes(p.metadata.id)),
     );
 
     return packsToMigrate;

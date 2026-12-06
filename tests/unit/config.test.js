@@ -11,6 +11,10 @@ describe("CPR config invariants", () => {
     expect(CPR.systemId).toBe("cyberpunk-red-core");
   });
 
+  it("migrationIgnoredModules excludes the official DLC module", () => {
+    expect(CPR.migrationIgnoredModules).toContain(CPR.dlcModuleId);
+  });
+
   it("statList holds exactly the ten CPR stats", () => {
     expect(Object.keys(CPR.statList)).toEqual([
       "int",

@@ -16,6 +16,7 @@ const DEV_MODE_DEFAULTS = {
     remigrateAlreadyMigrated: false,
     batchMigrations: true,
     migrateSystemCompendia: false,
+    migrateDlcCompendia: false,
     simulateMigrationError: false,
     app: {
       returnToSetup: true,
