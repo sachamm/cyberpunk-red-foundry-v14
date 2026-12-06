@@ -2,12 +2,13 @@
 
 # Changelog
 
-## Version 0.93
+## Version 0.93.0
 
 ### Action Needed
 
 - The `/red` chat command has been removed. Use the `red` die modifier instead — e.g. `/r 1d10red`
 - `Big Knucks` now use `Melee Weapon` as their skill (not `Brawling`), we have intentionally not updated `Big Knucks` weapons on character/in world to avoid unexpected changes. GMs are advised to discuss the changes with players before manually correcting this error on actor sheets or replacing the item.
+- We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.
 
 #### Weapons & Ammo That Cannot Crit
 
@@ -82,6 +83,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Audiovox should no longer have it's active effect revert back to `Accounting` when added from the compendium to an actor without the \`Play Instrument (Singing) skill
 - Fix program damage row labels on the item sheet showing an unsubstituted {programType} placeholder instead of the damage target (e.g. "Damage to Netrunner")
 - Fix the static humanity loss row label on the cyberware item sheet showing an unsubstituted {loss} placeholder instead of "Static Humanity Loss"
+- Fix worlds with a missing or lost data model version stamp silently skipping all migrations. They now migrate from the 0.92.4 baseline, and the stamp is recorded atomically with a successful migration
 
 ### Changes
 
