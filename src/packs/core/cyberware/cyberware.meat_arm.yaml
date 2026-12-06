@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: a2NCN9BeOSd91e5p
+      - _id: jafPPihVXLEd3G7h
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.CgBrO0lr5fXzvcVY
           coreVersion: "13.351"
-          createdTime: 1795987567050
+          createdTime: 1796583139271
           duplicateSource: null
           exportSource: null
           lastModifiedBy: t4lYqGN28ItNrNAJ
-          modifiedTime: 1795987567050
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: systems/cyberpunk-red-core/icons/compendium/cyberware/meathand.svg
         name: Meat Hand
@@ -137,7 +137,7 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - a2NCN9BeOSd91e5p
+      - jafPPihVXLEd3G7h
     slots: 1
     usedSlots: 0
   isElectronic: false

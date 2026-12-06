@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: k6SRuG85PxVM5fLG
+      - _id: WXHbUA7Lw7h6PNf2
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_upgrades.Item.BC8S1sdK0QGdyHNC
           coreVersion: "13.351"
-          createdTime: 1795987603461
+          createdTime: 1796583123637
           duplicateSource: null
           exportSource: null
           lastModifiedBy: t4lYqGN28ItNrNAJ
-          modifiedTime: 1795987603461
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: systems/cyberpunk-red-core/icons/compendium/upgrades/smartgun_link.svg
         name: Smartgun Link
@@ -186,7 +186,7 @@ system:
       - itemUpgrade
       - ammo
     list:
-      - k6SRuG85PxVM5fLG
+      - WXHbUA7Lw7h6PNf2
     slots: 2
     usedSlots: 2
   isRanged: true

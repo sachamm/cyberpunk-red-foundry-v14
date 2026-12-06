@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: VPvLE0YYJXgECbRW
+      - _id: M65R71EhVdhQLIUr
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.QsssoeIdaueepWxp
           coreVersion: "13.351"
-          createdTime: 1795987567066
+          createdTime: 1796583139285
           duplicateSource: null
           exportSource: null
           lastModifiedBy: t4lYqGN28ItNrNAJ
-          modifiedTime: 1795987567066
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: systems/cyberpunk-red-core/icons/compendium/cyberware/meatfoot.svg
         name: Meat Foot
@@ -137,7 +137,7 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - VPvLE0YYJXgECbRW
+      - M65R71EhVdhQLIUr
     slots: 1
     usedSlots: 0
   isElectronic: false

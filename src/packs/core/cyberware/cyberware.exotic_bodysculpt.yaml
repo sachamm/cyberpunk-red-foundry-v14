@@ -47,7 +47,10 @@ effects:
     transfer: true
     type: base
 flags:
-  cyberpunk-red-core: {}
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/exotic_bodysculpt.svg
 name: Exotic Bodysculpt

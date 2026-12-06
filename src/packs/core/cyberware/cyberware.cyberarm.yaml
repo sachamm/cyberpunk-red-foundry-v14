@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: pCkskCL0OqQkPbsL
+      - _id: Cl4ZUMlIgmd8m9l6
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.SbWFgD5rlVtQoadd
           coreVersion: "13.351"
-          createdTime: 1795987567033
+          createdTime: 1796583139256
           duplicateSource: null
           exportSource: null
           lastModifiedBy: t4lYqGN28ItNrNAJ
-          modifiedTime: 1795987567033
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: >-
           systems/cyberpunk-red-core/icons/compendium/cyberware/exposed_covering.svg
@@ -94,23 +94,23 @@ flags:
           weaponSkill: Archery
           weaponType: assaultRifle
         type: cyberware
-      - _id: aju2MTqv9mq3VI2A
+      - _id: AK25ZNxBV1DUIVcJ
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.BUKAOysOkAkwaRqo
           coreVersion: "13.351"
-          createdTime: 1795987567033
+          createdTime: 1796583139256
           duplicateSource: null
           exportSource: null
           lastModifiedBy: t4lYqGN28ItNrNAJ
-          modifiedTime: 1795987567033
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: >-
           systems/cyberpunk-red-core/icons/compendium/cyberware/standard_hand.svg
@@ -218,8 +218,8 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - pCkskCL0OqQkPbsL
-      - aju2MTqv9mq3VI2A
+      - Cl4ZUMlIgmd8m9l6
+      - AK25ZNxBV1DUIVcJ
     slots: 4
     usedSlots: 0
   isElectronic: true

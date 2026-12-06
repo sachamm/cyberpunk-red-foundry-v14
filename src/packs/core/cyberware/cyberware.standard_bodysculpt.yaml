@@ -2,7 +2,10 @@ _id: sY7vqDUKRB88Lz0t
 _key: "!items!sY7vqDUKRB88Lz0t"
 effects: []
 flags:
-  cyberpunk-red-core: {}
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/standard_bodysculpt.svg
 name: Standard Bodysculpt
