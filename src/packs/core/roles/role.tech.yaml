@@ -8,8 +8,8 @@ flags:
     translated: true
   cyberpunk-red-core:
     _migration:
-      current: 49
-      previous: "38"
+      current: 50
+      previous: "49"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/roles/tech.svg
 name: Tech
