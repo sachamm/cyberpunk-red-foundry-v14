@@ -1,0 +1,166 @@
+.cpr-skill-identity-repair .window-content {
+  padding: 0.75rem;
+}
+
+.cpr-repair-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.cpr-repair-intro,
+.cpr-repair-preservation {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.cpr-repair-banner {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.2rem;
+  font-size: 0.88rem;
+  border: 0.0625rem solid currentcolor;
+}
+
+.cpr-repair-banner--success {
+  color: var(--cpr-color-green);
+}
+
+.cpr-repair-banner--warning {
+  color: var(--cpr-color-red);
+}
+
+.cpr-repair-banner--info {
+  color: var(--cpr-color-blue);
+}
+
+.cpr-repair-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cpr-repair-tabs,
+.cpr-repair-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cpr-repair-tab.is-active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cpr-repair-table-wrap {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  border: 0.0625rem solid var(--cpr-color-light-grey);
+  border-radius: 0.2rem;
+}
+
+.cpr-repair-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.cpr-repair-table th,
+.cpr-repair-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 0.0625rem solid var(--cpr-color-light-grey);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cpr-repair-name,
+.cpr-repair-owner {
+  font-weight: 600;
+}
+
+.cpr-repair-sub,
+.cpr-repair-reason {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.cpr-repair-meta {
+  font-family: monospace;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.cpr-repair-hint {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  font-style: italic;
+}
+
+.cpr-repair-badge {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  border: 0.0625rem solid currentcolor;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cpr-repair-badge--unresolved-core {
+  color: var(--cpr-color-blue);
+}
+
+.cpr-repair-badge--conflict {
+  color: var(--cpr-color-red);
+}
+
+.cpr-repair-badge--custom-or-unknown {
+  color: var(--cpr-color-medium-grey);
+}
+
+.cpr-repair-badge--confirmed,
+.cpr-repair-badge--proven {
+  color: var(--cpr-color-green);
+}
+
+.cpr-repair-select {
+  width: 100%;
+  min-width: 12rem;
+}
+
+.cpr-repair-mapped {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cpr-repair-conflict-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cpr-color-red);
+}
+
+.cpr-repair-empty {
+  padding: 1rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.cpr-repair-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 0.0625rem solid var(--cpr-color-light-grey);
+}
+
+.cpr-repair-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}

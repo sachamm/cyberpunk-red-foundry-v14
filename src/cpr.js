@@ -13,6 +13,7 @@ import CPRTokenRuler from "./modules/canvas/cpr-token-ruler.js";
 
 import CPRItemSheet from "./modules/item/sheet/cpr-item-sheet.js";
 import CPRDocumentBrowser from "./modules/apps/browser/cpr-document-browser.js";
+import CPRSkillIdentityRepair from "./modules/apps/settings/cpr-skill-identity-repair.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
 import CPRMacro from "./modules/utils/cpr-macros.js";
 import SystemUtils from "./modules/utils/cpr-systemUtils.js";
@@ -132,6 +133,7 @@ Hooks.once("init", async () => {
       CPRMookActorSheet,
       CPRItemSheet,
       CPRDocumentBrowser,
+      CPRSkillIdentityRepair,
     },
     macro: CPRMacro,
     api: initalizeAPI(),
