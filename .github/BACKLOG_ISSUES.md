@@ -28,3 +28,9 @@ mark its completed subwork unfinished or grant additional runtime/release author
   reproducible source scopes; do not open one issue per raw data row automatically.
 - Review observations from an unmerged worktree against current code before treating
   them as confirmed defects. Their source commit is recorded in the issue.
+
+## Implementation evidence
+
+- [Mixin-name constants, #14](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/14):
+  [PR #26](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/26) records the
+  implementation, verification and integration evidence for both original TODOs.
