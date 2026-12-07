@@ -364,18 +364,14 @@ const Container = function Container() {
    * Uninstalling a Cyberdeck from a Bodyweight Suit will NOT also uninstall any programs/upgrades
    * from the Cyberdeck.
    *
-   * An exception here is the uninstallation of Cyberware.  Cyberware is always removed recursively
-   * so if you uninstall a CyberArm which has a Cyberdeck in it, all programs and upgrades from the
-   * Cyberdeck are also uninstalled.
-   *
-   * TODO: Determine if we should stop recursiveness on an item type change.  IE, if this
-   *       is a cyberware item, only remove all embedded cyberware items and if something else
-   *       is installed, like a cyberdeck, don't uninstall whatever it has installed.
+   * Explicit recursive removal continues only through containers of the same item type.
+   * A Cyberdeck removed from a CyberArm keeps its own installed programs and upgrades.
+   * Actor roots may begin recursion for any item type; the boundary applies between items.
    * @param {Array} itemList - Array of objects to uninstall
    * @param {Object} [options] - Options which define the behavior of uninstallation.
    * @param {Boolean} [options.recursive = false]  - Boolean stating if the uninstallation should be recursive
    *                                                 in that each item uninstalled should also have it's own
-   *                                                 installed items removed.  This is needed for Cyberware uninstallations.
+   *                                                 same-type installed items removed.
    * @param {Boolean} [options.unloadAmmo = true]  - Boolean stating if ammo should be unloaded as a part of this uninstall action.
    * @returns {Promise} - Promise containing an updated list of objects from updateEmbeddedDocuments()
    */
@@ -405,7 +401,11 @@ const Container = function Container() {
       installedIds.splice(index, 1);
 
       // Handle recursion - Uninstall items installed in items from `uninstallList`.
-      if (options.recursive && containerTypes.includes(item.type)) {
+      if (
+        options.recursive &&
+        containerTypes.includes(item.type) &&
+        (this.documentName === "Actor" || item.type === this.type)
+      ) {
         const recursiveUninstalled = item.getInstalledItems();
         if (recursiveUninstalled.length > 0) {
           uninstallPromises.push(

@@ -34,3 +34,8 @@ mark its completed subwork unfinished or grant additional runtime/release author
 - [Mixin-name constants, #14](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/14):
   [PR #26](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/26) records the
   implementation, verification and integration evidence for both original TODOs.
+- [Recursive uninstall boundary, #19](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/19):
+  [Sacha's decision](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/19#issuecomment-7476318361)
+  preserves a different-type container's contents.
+  [PR #29](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/29) records the
+  implementation and verification; the linked issue retains integration status.
