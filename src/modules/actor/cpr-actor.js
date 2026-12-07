@@ -399,7 +399,9 @@ export default class CPRActor extends Actor {
    * This is where derived stats are calculated, Note, one can tailor the behavior
    * depending on which sheet (aka "app") is associated with the actor.
    *
-   * TODO: this is called 3 times when creating an actor... why?
+   * Foundry prepares draft and persisted documents, including the default-image
+   * preCreate updateSource and create()'s core-cyberware update. Recalculate on
+   * every prepareData pass so later stat and effect changes remain current.
    *
    * @private
    */
