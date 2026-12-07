@@ -23,7 +23,9 @@ test("migration 52 persists proven owned identities while preserving ambiguous r
   // The existing actor is a disposable native document, never a campaign export.
   const fixture = await page.evaluate((id) => {
     const data = game.actors.get(id).toObject();
-    data.flags[game.system.id]._migration.current = 51;
+    data.flags ??= {};
+    data.flags[game.system.id] ??= {};
+    data.flags[game.system.id]._migration = { current: 51 };
     for (const item of data.items) {
       item.flags ??= {};
       item.flags[game.system.id] ??= {};
