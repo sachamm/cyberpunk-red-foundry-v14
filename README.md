@@ -14,6 +14,12 @@ This system supports Foundry v14 only. It shares its ancestry and system ID with
 
 Use a separate Foundry data folder and back up any existing worlds before testing migrations. The system ID is `cyberpunk-red-core`, so installing it replaces any existing system with that ID in the same data folder. Migrated worlds must not be opened with an older system or Foundry version.
 
+### Foundry core-update compatibility preview
+
+Because this fork keeps the `cyberpunk-red-core` system ID so existing worlds, compendiums, and third-party modules continue to work, Foundry's **Update Software → Preview Compatibility** dialog looks up `cyberpunk-red-core` in the official Foundry package catalog rather than reading this fork's GitHub manifest. As a result, Foundry's core-update preview may flag the system as incompatible using the upstream catalog's older version metadata even when this fork is installed.
+
+Normal system updates in Foundry (**Game Systems → Update**) still read the installed GitHub manifest URL directly. Before updating Foundry core, check this repository's [GitHub releases](https://github.com/sachamm/cyberpunk-red-foundry-v14/releases) and back up your worlds rather than relying on the upstream catalog entry in Foundry's compatibility preview.
+
 ## Installing
 
 Use this manifest URL for the public release channel:
