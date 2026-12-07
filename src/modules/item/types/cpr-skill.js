@@ -40,11 +40,10 @@ export default class CPRSkillItem extends CPRItem {
       (m) => !m.isSituational || (m.isSituational && m.onByDefault),
     );
 
-    const skillMods = CPRMod.getRelevantMods(filteredMods, [
-      SystemUtils.slugify(skillName),
-      `${SystemUtils.slugify(skillName)}Hearing`,
-      `${SystemUtils.slugify(skillName)}Sight`,
-    ]);
+    const skillMods = CPRMod.getRelevantMods(
+      filteredMods,
+      SystemUtils.GetSkillModifierKeys(this, actor.itemTypes.skill),
+    );
 
     const allActionsMods = CPRMod.getRelevantMods(filteredMods, [
       "allActions",
@@ -67,6 +66,7 @@ export default class CPRSkillItem extends CPRItem {
       skillName,
       skillLevel,
     );
+    cprRoll.skillId = this.id;
     cprRoll.addMod([
       {
         value: actor.getArmorPenaltyMods(statName),

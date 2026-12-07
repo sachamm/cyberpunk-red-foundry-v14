@@ -71,6 +71,7 @@ export default class CPRMacro {
     }
 
     let cprRoll = item.createRoll(rollType, actor, extraData);
+    if (!cprRoll) return;
     const event = {};
     event.ctrlKey = false;
     event.type = "macro";

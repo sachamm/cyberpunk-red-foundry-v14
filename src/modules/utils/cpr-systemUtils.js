@@ -1,9 +1,82 @@
 import LOGGER from "./cpr-logger.js";
+import { CORE_SKILLS, coreSkillId } from "./skill-identity.js";
 
 /**
  * CPR-C utilities that are meant to have broad application across the whole system module.
  */
 export default class CPRSystemUtils {
+  /** Canonical key for a proven built-in; custom/name-only records keep their keys. */
+  static GetSkillKey(skill) {
+    return CORE_SKILLS[coreSkillId(skill)]?.key ?? this.slugify(skill.name);
+  }
+
+  /** Compatible aliases, withholding ambiguous aliases instead of overwriting custom skills. */
+  static GetSkillKeys(skill, skills = []) {
+    const display = this.slugify(skill.name);
+    const canonical = this.GetSkillKey(skill);
+    return [...new Set([display, canonical])].filter(
+      (key) =>
+        !skills.some(
+          (other) =>
+            other !== skill &&
+            (this.slugify(other.name) === key ||
+              (key !== display && this.GetSkillKey(other) === key)),
+        ),
+    );
+  }
+
+  /** Resolve only unique names/aliases. A selected document should be carried through rolls. */
+  static FindSkill(skills, name) {
+    const exact = skills.filter((skill) => skill.name === name);
+    if (exact.length) return exact.length === 1 ? exact[0] : undefined;
+    const matches = skills.filter((skill) =>
+      this.GetSkillKeys(skill, skills).includes(this.slugify(name)),
+    );
+    return matches.length === 1 ? matches[0] : undefined;
+  }
+
+  /** Filter original changes once with this set; aliases never duplicate effect changes. */
+  static GetSkillModifierKeys(skill, skills = []) {
+    return this.GetSkillKeys(skill, skills).flatMap((key) =>
+      [key, `${key}Hearing`, `${key}Sight`].filter(
+        (variant) =>
+          variant === key ||
+          !skills.some(
+            (other) =>
+              other !== skill &&
+              this.GetSkillKeys(other, skills).includes(variant),
+          ),
+      ),
+    );
+  }
+
+  static GetNamedSkillModifierKeys(name, actor, id) {
+    const skills = actor?.itemTypes?.skill ?? [];
+    const skill = id
+      ? skills.find((s) => s.id === id)
+      : this.FindSkill(skills, name);
+    if (skill) return this.GetSkillModifierKeys(skill, skills);
+    const key = this.slugify(name);
+    if (
+      id ||
+      skills.some(
+        (s) => this.slugify(s.name) === key || this.GetSkillKey(s) === key,
+      )
+    )
+      return [];
+    // Role-ability callers also use legacy name keys. Preserve those only when no
+    // skill claims the requested alias; an ambiguous skill must never fall through.
+    return [key, `${key}Hearing`, `${key}Sight`];
+  }
+
+  /** Native bonus values retain Foundry's non-add change modes in the mook editor. */
+  static GetSkillBonus(skill, actor) {
+    return this.GetSkillKeys(skill, actor.itemTypes.skill).reduce(
+      (sum, key) => sum + (actor.bonuses[key] ?? 0),
+      0,
+    );
+  }
+
   /* COMPENDIA AND FOLDER UTILS */
 
   static GetCompendiaByType(ptype, ctype = null) {
@@ -188,7 +261,8 @@ export default class CPRSystemUtils {
     const martialArtSkills = new Set(
       actorData.itemTypes.skill.reduce((acc, item) => {
         if (item.system.skillType === "martialArt") {
-          acc.push(this.slugify(item.name));
+          const keys = this.GetSkillKeys(item, actorData.itemTypes.skill);
+          if (keys.length) acc.push(keys.at(-1));
         }
         return acc;
       }, []),
@@ -210,14 +284,15 @@ export default class CPRSystemUtils {
     const defaultAttackSkills = new Set(
       actorData.itemTypes.skill.reduce((acc, item) => {
         const itemCategory = item.system.category;
-        const itemName = this.slugify(item.name);
+        const itemName = this.GetSkillKey(item);
         const weaponSkills = ["rangedweaponSkills", "fightingSkills"];
         const excludeSkills = ["evasion"];
         if (
           weaponSkills.includes(itemCategory) &&
           !excludeSkills.includes(itemName)
         ) {
-          acc.push(itemName);
+          const keys = this.GetSkillKeys(item, actorData.itemTypes.skill);
+          if (keys.length) acc.push(keys.at(-1));
         }
         return acc;
       }, []),
@@ -482,7 +557,8 @@ export default class CPRSystemUtils {
    *       have CI that checks all translation strings are used, so to avoid making that fail, please
    *       keep the examples here.
    *
-   * TODO: not sure returning something based on the name will work with localization
+   * Public legacy name-to-key behavior is preserved. Document-aware skill lookups use
+   * GetSkillKeys and proven source identity instead; see GitHub issue #21.
    *
    * @returns {String}
    */

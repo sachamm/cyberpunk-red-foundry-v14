@@ -18,7 +18,7 @@ import MigrationError from "./migration-error.js";
  */
 export default class MigrationRunner {
   /** The latest data model version we want to migrate to. */
-  static #LATEST_VERSION = 51;
+  static #LATEST_VERSION = 52;
 
   /**
    * The minimum data model version we allow users to migrate from.
@@ -295,6 +295,8 @@ export default class MigrationRunner {
       // migrate packs
       await app.setCurrentPhase("migrateCompendia");
       await this.migrateCompendia();
+      // Optional aggregate reports describe preserved unresolved data, not migration failures.
+      for (const migration of this.migrationInstances) migration.report?.();
     } catch (error) {
       if (!this.error) {
         this.error = new MigrationError(

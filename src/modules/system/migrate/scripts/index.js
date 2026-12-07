@@ -26,3 +26,4 @@ export { default as CorrectIconSpelling } from "./048-correct-icon-spelling.js";
 export { default as ClothingUpgradeEffects } from "./049-clothing-upgrade-effects.js";
 export { default as ReconfigureTechMakerAbilities } from "./050-reconfigure-tech-maker-abilities.js";
 export { default as BundleDlcReferences } from "./051-bundle-dlc-references.js";
+export { default as CoreSkillIdentity } from "./052-core-skill-identity.js";

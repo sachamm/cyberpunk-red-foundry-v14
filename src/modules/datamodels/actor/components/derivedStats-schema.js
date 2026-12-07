@@ -120,9 +120,13 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
       // a translation, or it doesn't have a translation in lang/*.json
       if (SystemUtils.slugify(translatedSkill) !== skillSlug) {
         const skillItem = actorData.items.find(
-          (item) => SystemUtils.slugify(item.name) === skillSlug,
+          (item) =>
+            item.type === "skill" &&
+            SystemUtils.GetSkillKeys(item, actorData.itemTypes.skill).includes(
+              skillSlug,
+            ),
         );
-        return skillItem.name;
+        return skillItem?.name ?? translatedSkill;
       }
       return translatedSkill;
     };

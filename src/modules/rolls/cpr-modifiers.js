@@ -117,12 +117,13 @@ export default class CPRMod {
         prototypeChain.includes("CPRRoleRoll")) &&
       !prototypeChain.includes("CPRInterfaceRoll")
     ) {
-      const skillMods = allSituationalMods.filter((m) =>
-        [
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}`,
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}Hearing`,
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}Sight`,
-        ].includes(m.key),
+      const skillMods = CPRMod.getRelevantMods(
+        allSituationalMods,
+        SystemUtils.GetNamedSkillModifierKeys(
+          rollData.skillName,
+          actor,
+          rollData.skillId,
+        ),
       );
       filteredMods = filteredMods.concat(skillMods);
 

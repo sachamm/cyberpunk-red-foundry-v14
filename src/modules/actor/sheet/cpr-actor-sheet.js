@@ -641,6 +641,8 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
       default:
     }
 
+    // Missing/ambiguous skill identity must stop before dialogs, rolls or ammo use.
+    if (!cprRoll) return;
     // note: for aimed shots this is where location is set
     const keepRolling = await cprRoll.handleRollDialog(event, this.actor, item);
     if (!keepRolling) {

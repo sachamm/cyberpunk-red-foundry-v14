@@ -61,15 +61,16 @@ const Attackable = function Attackable() {
     const cprWeaponData = this.system;
     const weaponName = this.name;
     const { weaponType } = cprWeaponData;
-    let skillItem = actor.items.find(
-      (i) => i.name === cprWeaponData.weaponSkill,
+    let skillItem = SystemUtils.FindSkill(
+      actor.itemTypes.skill,
+      cprWeaponData.weaponSkill,
     );
 
     if (
       type === CPRRolls.rollTypes.SUPPRESSIVE ||
       type === CPRRolls.rollTypes.AUTOFIRE
     ) {
-      skillItem = actor.items.find((i) => i.name === "Autofire");
+      skillItem = SystemUtils.FindSkill(actor.itemTypes.skill, "Autofire");
       if (!cprWeaponData.fireModes.suppressiveFire) {
         if (
           cprWeaponData.weaponType !== "smg" &&
@@ -79,6 +80,10 @@ const Attackable = function Attackable() {
           Rules.lawyer(false, "CPR.messages.weaponDoesntSupportAltMode");
         }
       }
+    }
+    if (!skillItem) {
+      SystemUtils.DisplayMessage("error", "CPR.noskillbythatname");
+      return null;
     }
     const skillName = skillItem.name;
     const skillValue = actor.getSkillLevel(skillName);
@@ -121,11 +126,10 @@ const Attackable = function Attackable() {
       (m) => !m.isSituational || (m.isSituational && m.onByDefault),
     );
 
-    const skillMods = CPRMod.getRelevantMods(filteredMods, [
-      SystemUtils.slugify(skillName),
-      `${SystemUtils.slugify(skillName)}Hearing`,
-      `${SystemUtils.slugify(skillName)}Sight`,
-    ]);
+    const skillMods = CPRMod.getRelevantMods(
+      filteredMods,
+      SystemUtils.GetSkillModifierKeys(skillItem, actor.itemTypes.skill),
+    );
 
     const attackMods = CPRMod.getRelevantMods(filteredMods, "universalAttack");
     const aimedShotMods = CPRMod.getRelevantMods(filteredMods, "aimedShot");
@@ -221,6 +225,7 @@ const Attackable = function Attackable() {
         ),
       },
     ]);
+    cprRoll.skillId = skillItem.id;
     cprRoll.addMod(skillMods);
     cprRoll.addMod(attackMods);
     cprRoll.addMod(roleMods);

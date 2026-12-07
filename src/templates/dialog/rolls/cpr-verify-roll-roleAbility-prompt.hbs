@@ -22,9 +22,9 @@
               {{localize "CPR.itemSheet.role.chooseSkill"}}:
             </div>
             <div class="dialog-item-input text-nowrap">
-              <select class="skill-list-select" name="skillName">
+              <select class="skill-list-select" name="skillId">
                 {{#each (cprSortCoreSkills rollData.skillList) as |skill| }}
-                  <option value="{{skill.name}}" {{#if (cprCompare ../rollData.skillName "===" skill.name) }}selected{{/if }}>{{localize (cprGetLocalizedlNameKey skill.name "skill") }}
+                  <option value="{{skill.id}}" {{#if (cprCompare ../rollData.skillId "===" skill.id) }}selected{{/if }}>{{localize (cprGetLocalizedlNameKey skill) }}
                   </option>
                 {{/each}}
               </select>
