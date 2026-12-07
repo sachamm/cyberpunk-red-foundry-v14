@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+- Stop explicit recursive uninstallation at item-type boundaries, preserving a Cyberdeck's installed programs and upgrades when removing it from cyberware (#19).
+
 ## Version 1.0.0
 
 ### Distribution
