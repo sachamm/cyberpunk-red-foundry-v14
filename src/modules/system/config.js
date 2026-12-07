@@ -10,6 +10,22 @@ CPR.systemId = "cyberpunk-red-core";
 // The official DLC module id, referenced when excluding its packs etc.
 CPR.dlcModuleId = "cyberpunk-red-dlc";
 
+// Behavior mixin identifiers match the names exposed by the data models.
+CPR.mixinNames = Object.freeze({
+  ATTACKABLE: "attackable",
+  EFFECTS: "effects",
+  ELECTRONIC: "electronic",
+  EQUIPPABLE: "equippable",
+  LOADABLE: "loadable",
+  INSTALLABLE: "installable",
+  CONTAINER: "container",
+  PHYSICAL: "physical",
+  QUALITY: "quality",
+  STACKABLE: "stackable",
+  UPGRADABLE: "upgradable",
+  VALUABLE: "valuable",
+});
+
 // Sorted as shown on char sheet (with resources pushed to bottom)
 CPR.statList = {
   int: "CPR.global.stats.int",
