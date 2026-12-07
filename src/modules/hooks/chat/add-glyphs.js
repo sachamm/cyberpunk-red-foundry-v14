@@ -7,15 +7,14 @@ const AddGlyphs = () => {
    * @public
    * @memberof hookEvents
    * @param {ChatMessageData} (unused) - an instance of the ChatMessageData object
-   * @param {object} html              - the HTML DOM of the chat card
+   * @param {HTMLElement} html         - the HTML DOM of the chat card
    * @param {string} msg               - our simulation of the ChatData object
    *                                     that provides options and flags about
    *                                     the chat message
    */
   Hooks.on("renderChatMessageHTML", async (_, html, msg) => {
-    const $html = $(html); // TODO: Remove JQuery.
-    CPRChat.chatListeners($html);
-    CPRChat.addMessageTags($html, msg);
+    CPRChat.chatListeners(html);
+    CPRChat.addMessageTags(html, msg);
   });
 };
 

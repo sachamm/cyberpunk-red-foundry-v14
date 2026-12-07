@@ -59,7 +59,7 @@ function recursiveHTML(parentItem, topLevelId, level = 0) {
  * other items
  *
  * @private
- * @param {jQuery} element - the element which represents an item with items installed into it.
+ * @param {HTMLElement} element - the element which represents an item with items installed into it.
  * @returns {String} - HTML of the element's install tree
  */
 function _prepareSubList(element) {
@@ -96,7 +96,7 @@ function _prepareSubList(element) {
  * install tree is displayed.
  *
  * @private
- * @param {jQuery} element - the element which represents an item with items installed into it.
+ * @param {HTMLElement} element - the element which represents an item with items installed into it.
  * @returns {String} - HTML for the chevron button.
  */
 function _prepareChevron(element) {
@@ -140,24 +140,29 @@ function _toggleInstalledVisibility(event) {
   }
 
   // Step 3: Identify the HTML elements in the sub-list involved in the toggling.
-  const installedRow = $(event.currentTarget.closest(".directory-list")).find(
-    `div[data-items-wrapper-for-parent="${itemId}"]`,
-  );
+  const installedRow = event.currentTarget
+    .closest(".directory-list")
+    ?.querySelector(`div[data-items-wrapper-for-parent="${itemId}"]`);
+  if (!installedRow) return;
 
-  installedRow.toggleClass("item-hidden");
+  installedRow.classList.toggle("item-hidden");
 
   // Wait for the expand/collapse animation to complete before updating the installFlags (because it re-renders the handlebars)
-  installedRow.one("transitionend", async () => {
-    // A per-user flag that stores whether or not to show the nested list on a particular contaier item.
-    const showInstallFlag = game.user.getFlag(
-      game.system.id,
-      "showInstalledList",
-    );
-    const showNested = showInstallFlag?.[itemId];
-    const flagUpdate = { [itemId]: !showNested };
-    // Update the showInstallFlags.
-    await game.user.setFlag(game.system.id, "showInstalledList", flagUpdate);
-  });
+  installedRow.addEventListener(
+    "transitionend",
+    async () => {
+      // A per-user flag that stores whether or not to show the nested list on a particular contaier item.
+      const showInstallFlag = game.user.getFlag(
+        game.system.id,
+        "showInstalledList",
+      );
+      const showNested = showInstallFlag?.[itemId];
+      const flagUpdate = { [itemId]: !showNested };
+      // Update the showInstallFlags.
+      await game.user.setFlag(game.system.id, "showInstalledList", flagUpdate);
+    },
+    { once: true },
+  );
 }
 
 /**
@@ -167,43 +172,50 @@ function _toggleInstalledVisibility(event) {
  */
 const renderItemDirHooks = () => {
   Hooks.on("renderItemDirectory", (_, html) => {
-    const $html = $(html); // TODO: Remove JQuery.
-    const itemElements = $html.find("li.item");
+    const itemElements = Array.from(html.querySelectorAll("li.item"));
 
-    const hiddenElements = itemElements.filter((__, element) => {
+    for (const element of itemElements) {
       const item = game.items.get(element.dataset.entryId);
-      return item.system.isInstalled;
-    });
-    hiddenElements.toggleClass("directory-item-hidden");
+      if (item.system.isInstalled) {
+        element.classList.toggle("directory-item-hidden");
+      }
+    }
 
     // Get elements that represent items which have other items installed in them.
-    const itemsWithInstalledElements = itemElements.filter((__, element) => {
+    const itemsWithInstalledElements = itemElements.filter((element) => {
       const item = game.items.get(element.dataset.entryId);
       return item.system.hasInstalled;
     });
 
     // Append the list to each element that represents an item with installed items.
-    for (const element of Array.from(itemsWithInstalledElements)) {
+    for (const element of itemsWithInstalledElements) {
       // Prepare the chevron icon (whether or not it should be in the open or closed position).
       const chevronIcon = _prepareChevron(element);
       // Append the chevron icon to the parent item.
-      $(element).append(chevronIcon);
+      element.insertAdjacentHTML("beforeend", chevronIcon);
 
       // Prepare the html for the install tree.
       const installedListHTML = _prepareSubList(element);
       // Append the installed list to every parent element.
-      $(element).after(installedListHTML);
+      element.insertAdjacentHTML("afterend", installedListHTML);
     }
 
     // Give each item in the sublist an event listener for viewing sheets.
-    $html
-      .find(".sub-list")
-      .on("click", ".item-view", (event) => _renderViewOnlyItemSheet(event));
+    for (const subList of html.querySelectorAll(".sub-list")) {
+      SystemUtils.OnDelegated(subList, "click", ".item-view", (event) =>
+        _renderViewOnlyItemSheet(event),
+      );
+    }
 
     // Give each button an event listener for toggling display of the install tree.
-    itemElements.on("click", ".toggle-install-list-button", (event) => {
-      _toggleInstalledVisibility(event);
-    });
+    for (const element of itemElements) {
+      SystemUtils.OnDelegated(
+        element,
+        "click",
+        ".toggle-install-list-button",
+        (event) => _toggleInstalledVisibility(event),
+      );
+    }
   });
 };
 

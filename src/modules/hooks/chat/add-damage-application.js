@@ -28,10 +28,9 @@ const AddDamageApplication = () => {
       .find((die) => die?.options?.cprDamage === true);
     if (!dmgDie) return;
 
-    const html = $(htmlElement); // TODO: Remove JQuery.
     // Skip messages that already carry an apply-damage button — i.e. the bespoke weapon/program damage
     // card, whose roll also carries the `dmg` marker. Only the bare native roll needs one injected.
-    if (html.find('[data-action="applyDamage"]').length) return;
+    if (htmlElement.querySelector('[data-action="applyDamage"]')) return;
 
     const roll = message.rolls.find((r) =>
       (r.dice ?? []).some((die) => die?.options?.cprDamage === true),
@@ -55,8 +54,8 @@ const AddDamageApplication = () => {
     // scope=global → apply to the clicking user's selected/targeted tokens, resolved at click time by
     // CPRChat.damageApplication. location=body / lethal=true are the RAW defaults for an unqualified roll;
     // ablation defaults to 1 (RAW, overridable with `abN`); ammo data is absent (a bare roll has no ammo).
-    const block = $(
-      `<div class="cpr-native-damage">
+    const template = document.createElement("template");
+    template.innerHTML = `<div class="cpr-native-damage">
         <a class="clickable" data-action="applyDamage" data-scope="global"
            data-total-damage="${roll.total}" data-bonus-damage="${bonusDamage}"
            data-damage-location="body" data-damage-lethal="true" data-ablation="${ablation}">
@@ -64,11 +63,10 @@ const AddDamageApplication = () => {
           <span>${SystemUtils.Localize("CPR.global.generic.damage")}</span>
         </a>
         ${critLabel}
-      </div>`,
-    );
+      </div>`;
 
-    const content = html.find(".message-content");
-    (content.length ? content : html).append(block);
+    const content = htmlElement.querySelector(".message-content");
+    (content ?? htmlElement).append(template.content);
   });
 };
 
