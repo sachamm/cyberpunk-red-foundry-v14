@@ -1,9 +1,37 @@
 import LOGGER from "./cpr-logger.js";
+import SystemUtils from "./cpr-systemUtils.js";
 
 /**
  * CPR-C utilities that are used in sheets
  */
 export default class CPRSheetUtils {
+  /**
+   * Get the item id from the `data-item-id` attribute of a clicked sheet link, or of its
+   * enclosing `.item` element.
+   *
+   * @static
+   * @param {Object} event - the event object to inspect
+   * @returns {String|undefined} - the string Id of the item
+   */
+  static getItemId(event) {
+    return SystemUtils.GetEventDatum(event, "data-item-id");
+  }
+
+  /**
+   * Often clickable elements in a sheet reference a complex object on the actor or item.
+   * When a property deep in the object needs to be retrieved, a "property-string" is provided
+   * for use with the object. This method retrieves that property-string from the
+   * `data-item-prop` attribute of the link. It is often paired with getItemId, since getting
+   * the object is the first step to getting the property we want.
+   *
+   * @static
+   * @param {Object} event - the event object to inspect
+   * @returns {String|undefined} - the property string
+   */
+  static getObjProp(event) {
+    return SystemUtils.GetEventDatum(event, "data-item-prop");
+  }
+
   /**
    * Dynamically adjusts the width of all elements with the specified class
    * within the provided HTML context. It ensures that all elements have a

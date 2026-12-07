@@ -47,3 +47,12 @@ mark its completed subwork unfinished or grant additional runtime/release author
   preserves a different-type container's contents.
   [PR #29](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/29) records the
   implementation and verification; the linked issue retains integration status.
+- [Actor-sheet item id/prop helpers, #16](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/16):
+  [PR #28](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/28) moves both
+  original helpers into `CPRSheetUtils`; the linked issue retains integration status.
+- [jQuery in chat and item-folder hooks, #17](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/17):
+  [PR #28](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/28) replaces all
+  four original jQuery uses with native DOM delegation and records its verification.
+- [Migration app init phase, #20](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/20):
+  [PR #28](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/28) keeps the phase,
+  which the initial-phase getters require, and documents why in place of the TODO.

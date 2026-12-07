@@ -806,6 +806,53 @@ export default class CPRSystemUtils {
   /* Everything else */
 
   /**
+   * Build the event object that delegated click handlers expect from a native click event.
+   *
+   * jQuery's delegated `.on("click", selector, handler)` set `currentTarget` to the element that
+   * matched the selector, and GetEventDatum reads data attributes from it. A native Event's
+   * `currentTarget` is the element the listener is on and is read-only, so the fields handlers
+   * use are copied onto a plain object with `currentTarget` set to the matched element.
+   *
+   * @static
+   * @param {Event} domEvent - the native event
+   * @param {HTMLElement} target - the element matched by the delegation selector
+   * @returns {Object}
+   */
+  static DelegatedEvent(domEvent, target) {
+    return {
+      type: domEvent.type,
+      currentTarget: target,
+      target: domEvent.target,
+      ctrlKey: domEvent.ctrlKey,
+      metaKey: domEvent.metaKey,
+      shiftKey: domEvent.shiftKey,
+      altKey: domEvent.altKey,
+      originalEvent: domEvent,
+      preventDefault: () => domEvent.preventDefault(),
+      stopPropagation: () => domEvent.stopPropagation(),
+    };
+  }
+
+  /**
+   * Listen for `eventType` on `root` and call `handler` for events that start inside an element
+   * matching `selector`, as jQuery's `.on(eventType, selector, handler)` did. The handler gets
+   * the event from DelegatedEvent, so `currentTarget` is the matched element.
+   *
+   * @static
+   * @param {HTMLElement} root - the element to listen on
+   * @param {String} eventType - e.g. "click"
+   * @param {String} selector - CSS selector of the elements to delegate to
+   * @param {Function} handler - called with the delegated event
+   */
+  static OnDelegated(root, eventType, selector, handler) {
+    root.addEventListener(eventType, (domEvent) => {
+      const target = domEvent.target?.closest?.(selector);
+      if (!target || !root.contains(target)) return;
+      handler(CPRSystemUtils.DelegatedEvent(domEvent, target));
+    });
+  }
+
+  /**
    * Inspect an event object for passed-in field specific to the target (link) that was clicked.
    * This code will initially look at the current target, and if the field is not found, it will
    * climb up the parents of the target until one is found, or print an error and return undefined.
