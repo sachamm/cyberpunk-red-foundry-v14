@@ -2,6 +2,7 @@ import * as CPRRolls from "../rolls/cpr-rolls.js";
 import CPR from "../system/config.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
+import { coreSkillId } from "../utils/skill-identity.js";
 
 // Item mixins
 import Attackable from "./mixins/cpr-attackable.js";
@@ -249,6 +250,17 @@ export default class CPRItem extends Item {
    */
   toCompendium(pack, options) {
     const data = super.toCompendium(pack, options);
+    // Foundry clears compendiumSource at export. Preserve proof from the original
+    // document on the serialized copy, including direct core-pack copies. Explicit
+    // clearFlags still means clear flags; never infer identity from display names.
+    const identity = coreSkillId(this);
+    if (identity && !options?.clearFlags) {
+      data.flags = foundry.utils.duplicate(data.flags ?? {});
+      data.flags[game.system.id] = {
+        ...data.flags[game.system.id],
+        coreSkillId: identity,
+      };
+    }
 
     const containerTypes = SystemUtils.getDocTypesFromMixin("container");
     // Return data if this is not a container object.
