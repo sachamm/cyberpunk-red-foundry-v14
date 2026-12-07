@@ -31,6 +31,10 @@ mark its completed subwork unfinished or grant additional runtime/release author
 
 ## Implementation evidence
 
+- [World/owned item updates, #18](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/18):
+  [PR #31](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/31) records the
+  shared direct-update path and the nested-usage fix, with native regressions for
+  world and actor-owned effects; the linked issue retains integration status.
 - [Repeated actor preparation, #15](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/15):
   [Native lifecycle observations](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/15#issuecomment-7476759821)
   distinguish draft, pre-create, persisted-document and installed-core-item
