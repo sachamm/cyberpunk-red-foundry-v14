@@ -37,7 +37,10 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
   static PHASES = {
     // This following phases are the standard flow of migrations,
     // from initialization to success.
-    init: {}, // TODO: Delete this?
+    // The app's starting phase (see #currentPhase). It needs an entry here because the phase getters
+    // (buttons, currentStatus, …) look up PHASES[currentPhase] before the first phase change. It has no
+    // buttons, status or message, so nothing is shown until the app moves on to userConfirm.
+    init: {},
     userConfirm: {
       statusChange: true,
       addMessage: true,

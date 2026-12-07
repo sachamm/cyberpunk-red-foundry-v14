@@ -6,18 +6,18 @@ const HideBlindRolls = () => {
    * @public
    * @memberof hookEvents
    * @param {ChatMessageData} (unused) - an instance of the ChatMessageData object
-   * @param {object} html              - the HTML DOM of the chat card
+   * @param {HTMLElement} html         - the HTML DOM of the chat card
    * @param {string} msg (unused)      - our simulation of the ChatData object
    */
   Hooks.on("renderChatMessageHTML", async (_, html) => {
-    const $html = $(html); // TODO: Remove JQuery.
     // Do not display "Blind" chat cards to non-gm
     // Foundry doesn't support blind chat messages so this is how we get around
     // that.
-    if ($html.hasClass("blind") && !game.user.isGM) {
+    if (html.classList.contains("blind") && !game.user.isGM) {
       // Remove header so Foundry does not attempt to update its timestamp
-      $html.find(".message-header").remove();
-      $html.html("").css("display", "none");
+      html.querySelector(".message-header")?.remove();
+      html.replaceChildren();
+      html.style.display = "none";
     }
   });
 };

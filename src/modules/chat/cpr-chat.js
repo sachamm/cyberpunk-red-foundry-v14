@@ -226,173 +226,177 @@ export default class CPRChat {
    *
    * @async
    * @static
-   * @param {*} html - html DOM
+   * @param {HTMLElement} html - the chat message element
    */
   static async chatListeners(html) {
-    html.on("click", ".clickable", async (event) => {
-      const clickAction = SystemUtils.GetEventDatum(event, "data-action");
+    // Delegate from the message element, as jQuery's `.on("click", ".clickable")` did, so that
+    // `.clickable` elements injected by later render hooks (e.g. add-damage-application) also work.
+    SystemUtils.OnDelegated(html, "click", ".clickable", (event) =>
+      CPRChat.#onClickable(html, event),
+    );
+  }
 
-      switch (clickAction) {
-        case "toggleVisibility": {
-          const elementName = SystemUtils.GetEventDatum(
-            event,
-            "data-visible-element",
+  /**
+   * Handle a click on a `.clickable` element of a chat message.
+   *
+   * @param {HTMLElement} html - the chat message element
+   * @param {Object} event - the delegated event (see SystemUtils.DelegatedEvent)
+   */
+  static async #onClickable(html, event) {
+    const clickAction = SystemUtils.GetEventDatum(event, "data-action");
+
+    switch (clickAction) {
+      case "toggleVisibility": {
+        const elementName = SystemUtils.GetEventDatum(
+          event,
+          "data-visible-element",
+        );
+        html
+          .querySelectorAll(`.${elementName}`)
+          .forEach((element) => element.classList.toggle("hide"));
+        break;
+      }
+      case "rollDamage": {
+        // This will let us click a damage link off of the attack card
+        const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
+        const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
+        const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
+        const location = SystemUtils.GetEventDatum(
+          event,
+          "data-damage-location",
+        );
+        const attackType = SystemUtils.GetEventDatum(event, "data-attack-type");
+        const actor = Object.keys(game.actors.tokens).includes(tokenId)
+          ? game.actors.tokens[tokenId]
+          : game.actors.find((a) => a.id === actorId);
+        const item = actor ? actor.items.find((i) => i.id === itemId) : null;
+        const displayName = actor === null ? "ERROR" : actor.name;
+        if (!item) {
+          SystemUtils.DisplayMessage(
+            "warn",
+            `[${displayName}] ${SystemUtils.Localize(
+              "CPR.actormissingitem",
+            )} ${itemId}`,
           );
-          $(html).find(`.${elementName}`).toggleClass("hide");
-          break;
+          return;
         }
-        case "rollDamage": {
-          // This will let us click a damage link off of the attack card
-          const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
-          const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-          const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
-          const location = SystemUtils.GetEventDatum(
-            event,
-            "data-damage-location",
-          );
-          const attackType = SystemUtils.GetEventDatum(
-            event,
-            "data-attack-type",
-          );
-          const actor = Object.keys(game.actors.tokens).includes(tokenId)
-            ? game.actors.tokens[tokenId]
-            : game.actors.find((a) => a.id === actorId);
-          const item = actor ? actor.items.find((i) => i.id === itemId) : null;
-          const displayName = actor === null ? "ERROR" : actor.name;
-          if (!item) {
+
+        // If item isn't a cyberdeck, rollType is for regular damage. If item is a cyberdeck,
+        // we will roll damage through the cpr-cyberdeck.js (either through createCyberdeckRoll or createInterfaceRoll)
+        let rollType =
+          item.type !== "cyberdeck" ? "damage" : "cyberdeckProgram";
+        let cprRoll;
+        if (item.type !== "cyberdeck") {
+          cprRoll = item.createRoll(rollType, actor, {
+            damageType: attackType,
+          });
+        } else {
+          const programId = SystemUtils.GetEventDatum(event, "data-program-id");
+          // Warn if no damage is configured.
+          const program = actor.getOwnedItem(programId);
+          if (
+            programId !== "zap" &&
+            typeof program === "object" &&
+            !program.system?.damage.standard &&
+            !program.system?.damage.blackIce
+          ) {
             SystemUtils.DisplayMessage(
               "warn",
-              `[${displayName}] ${SystemUtils.Localize(
-                "CPR.actormissingitem",
-              )} ${itemId}`,
+              SystemUtils.Localize("CPR.chat.rollDamage.warningProgramDmg"),
             );
             return;
           }
-
-          // If item isn't a cyberdeck, rollType is for regular damage. If item is a cyberdeck,
-          // we will roll damage through the cpr-cyberdeck.js (either through createCyberdeckRoll or createInterfaceRoll)
-          let rollType =
-            item.type !== "cyberdeck" ? "damage" : "cyberdeckProgram";
-          let cprRoll;
-          if (item.type !== "cyberdeck") {
-            cprRoll = item.createRoll(rollType, actor, {
-              damageType: attackType,
-            });
-          } else {
-            const programId = SystemUtils.GetEventDatum(
-              event,
-              "data-program-id",
-            );
-            // Warn if no damage is configured.
-            const program = actor.getOwnedItem(programId);
-            if (
-              programId !== "zap" &&
-              typeof program === "object" &&
-              !program.system?.damage.standard &&
-              !program.system?.damage.blackIce
-            ) {
-              SystemUtils.DisplayMessage(
-                "warn",
-                SystemUtils.Localize("CPR.chat.rollDamage.warningProgramDmg"),
-              );
-              return;
-            }
-            rollType = programId === "zap" ? "interfaceAbility" : rollType; // reassign rollType to "interfaceAbility" if this is a Zap roll.
-            const netRoleItem = actor.itemTypes.role.find(
-              (r) => r.id === actor.system.roleInfo.activeNetRole,
-            );
-            cprRoll = item.createRoll(rollType, actor, {
-              cyberdeckId: itemId,
-              interfaceAbility: "zap",
-              programId,
-              executionType: "damage",
-              netRoleItem,
-            });
-          }
-
-          if (location) {
-            cprRoll.location = location;
-          }
-
-          const keepRolling = await cprRoll.handleRollDialog(
-            event,
-            actor,
-            item,
+          rollType = programId === "zap" ? "interfaceAbility" : rollType; // reassign rollType to "interfaceAbility" if this is a Zap roll.
+          const netRoleItem = actor.itemTypes.role.find(
+            (r) => r.id === actor.system.roleInfo.activeNetRole,
           );
-          if (!keepRolling) {
-            return;
-          }
-
-          cprRoll = await item.confirmRoll(cprRoll);
-          await cprRoll.roll();
-
-          const targetedTokens =
-            SystemUtils.getUserTargetedOrSelected("targeted"); // get user targeted tokens for output to chat
-          cprRoll.entityData = {
-            actor: actorId,
-            token: tokenId,
-            item: itemId,
-            tokens: targetedTokens,
-          };
-          CPRChat.RenderRollCard(cprRoll);
-          break;
-        }
-        case "itemEdit": {
-          const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-          const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
-          const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
-          const actor = Object.keys(game.actors.tokens).includes(tokenId)
-            ? game.actors.tokens[tokenId]
-            : game.actors.find((a) => a.id === actorId);
-          const item = actor.items.find((i) => i._id === itemId);
-          item.sheet.render(true, { editable: false });
-          break;
+          cprRoll = item.createRoll(rollType, actor, {
+            cyberdeckId: itemId,
+            interfaceAbility: "zap",
+            programId,
+            executionType: "damage",
+            netRoleItem,
+          });
         }
 
-        // Gets injury item ID and compendium value, searches compendium pack for value and renders an item card
-        case "displayInjury": {
-          const injuryName = SystemUtils.GetEventDatum(event, "data-item-name");
-          const injuryComp = SystemUtils.GetEventDatum(event, "data-item-comp");
-          const injury = await SystemUtils.GetCompendiumDoc(
-            injuryComp,
-            injuryName,
-          );
-          injury.sheet.render(true, { editable: false });
-          break;
+        if (location) {
+          cprRoll.location = location;
         }
 
-        case "applyDamage": {
-          this.damageApplication(event);
-          break;
+        const keepRolling = await cprRoll.handleRollDialog(event, actor, item);
+        if (!keepRolling) {
+          return;
         }
 
-        case "reverseDamage": {
-          const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
-          const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
-          const hpReduction = parseInt(
-            SystemUtils.GetEventDatum(event, "data-hp-reduction"),
-            10,
-          );
-          const location = SystemUtils.GetEventDatum(event, "data-location");
-          const ablation = parseInt(
-            SystemUtils.GetEventDatum(event, "data-ablation"),
-            10,
-          );
-          const shieldAblation = parseInt(
-            SystemUtils.GetEventDatum(event, "data-shield-ablation"),
-            10,
-          );
-          const actor = Object.keys(game.actors.tokens).includes(tokenId)
-            ? game.actors.tokens[tokenId]
-            : game.actors.find((a) => a.id === actorId);
-          actor._reverseDamage(hpReduction, location, ablation, shieldAblation);
-          break;
-        }
-        default: {
-          LOGGER.warn(`No action defined for ${clickAction}`);
-        }
+        cprRoll = await item.confirmRoll(cprRoll);
+        await cprRoll.roll();
+
+        const targetedTokens =
+          SystemUtils.getUserTargetedOrSelected("targeted"); // get user targeted tokens for output to chat
+        cprRoll.entityData = {
+          actor: actorId,
+          token: tokenId,
+          item: itemId,
+          tokens: targetedTokens,
+        };
+        CPRChat.RenderRollCard(cprRoll);
+        break;
       }
-    });
+      case "itemEdit": {
+        const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
+        const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
+        const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
+        const actor = Object.keys(game.actors.tokens).includes(tokenId)
+          ? game.actors.tokens[tokenId]
+          : game.actors.find((a) => a.id === actorId);
+        const item = actor.items.find((i) => i._id === itemId);
+        item.sheet.render(true, { editable: false });
+        break;
+      }
+
+      // Gets injury item ID and compendium value, searches compendium pack for value and renders an item card
+      case "displayInjury": {
+        const injuryName = SystemUtils.GetEventDatum(event, "data-item-name");
+        const injuryComp = SystemUtils.GetEventDatum(event, "data-item-comp");
+        const injury = await SystemUtils.GetCompendiumDoc(
+          injuryComp,
+          injuryName,
+        );
+        injury.sheet.render(true, { editable: false });
+        break;
+      }
+
+      case "applyDamage": {
+        this.damageApplication(event);
+        break;
+      }
+
+      case "reverseDamage": {
+        const actorId = SystemUtils.GetEventDatum(event, "data-actor-id");
+        const tokenId = SystemUtils.GetEventDatum(event, "data-token-id");
+        const hpReduction = parseInt(
+          SystemUtils.GetEventDatum(event, "data-hp-reduction"),
+          10,
+        );
+        const location = SystemUtils.GetEventDatum(event, "data-location");
+        const ablation = parseInt(
+          SystemUtils.GetEventDatum(event, "data-ablation"),
+          10,
+        );
+        const shieldAblation = parseInt(
+          SystemUtils.GetEventDatum(event, "data-shield-ablation"),
+          10,
+        );
+        const actor = Object.keys(game.actors.tokens).includes(tokenId)
+          ? game.actors.tokens[tokenId]
+          : game.actors.find((a) => a.id === actorId);
+        actor._reverseDamage(hpReduction, location, ablation, shieldAblation);
+        break;
+      }
+      default: {
+        LOGGER.warn(`No action defined for ${clickAction}`);
+      }
+    }
   }
 
   /**
@@ -403,11 +407,11 @@ export default class CPRChat {
    * There is a minor design flaw here too. This code cannot tell if the messageData is a roll
    * because CPR never sets roll information to chat messages. This is due to our Dice So Nice integration.
    *
-   * @param {*} html - html DOM
+   * @param {HTMLElement} html - the chat message element
    * @param {*} messageData - an object with a bunch of chat message data (see ChatDataSetup above)
    */
   static addMessageTags(html, messageData) {
-    const timestampTag = html.find(".message-timestamp");
+    const timestampTag = html.querySelector(".message-timestamp");
     const whisperTargets = messageData.message.whisper;
     const isBlind = messageData.message.blind || false;
     const isWhisper = whisperTargets?.length > 0 || false;
@@ -415,20 +419,16 @@ export default class CPRChat {
       isWhisper &&
       whisperTargets.length === 1 &&
       whisperTargets[0] === messageData.message.author;
-    const indicatorElement = $("<span>");
-    indicatorElement.addClass("chat-mode-indicator");
-
+    let modeKey = null;
+    if (isBlind) modeKey = "CPR.chat.blind";
+    else if (isSelf) modeKey = "CPR.chat.self";
+    else if (isWhisper) modeKey = "CPR.chat.whisper";
     // Inject tag to the left of the timestamp
-    if (isBlind) {
-      indicatorElement.text(SystemUtils.Localize("CPR.chat.blind"));
-      timestampTag.before(indicatorElement);
-    } else if (isSelf) {
-      indicatorElement.text(SystemUtils.Localize("CPR.chat.self"));
-      timestampTag.before(indicatorElement);
-    } else if (isWhisper) {
-      indicatorElement.text(SystemUtils.Localize("CPR.chat.whisper"));
-      timestampTag.before(indicatorElement);
-    }
+    if (!modeKey || !timestampTag) return;
+    const indicatorElement = document.createElement("span");
+    indicatorElement.classList.add("chat-mode-indicator");
+    indicatorElement.textContent = SystemUtils.Localize(modeKey);
+    timestampTag.before(indicatorElement);
   }
 
   /**
