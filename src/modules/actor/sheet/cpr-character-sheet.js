@@ -2,6 +2,7 @@ import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
 import Rules from "../../utils/cpr-rules.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
+import CPRSheetUtils from "../../utils/SheetUtils.js";
 import { cprFormPrompt } from "../../dialog/cpr-dialog.js";
 
 const { Tabs } = foundry.applications.ux;
@@ -163,8 +164,8 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {} event - object with details of the event
    */
   _cycleEquipState(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
-    const prop = CPRActorSheet._getObjProp(event);
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
+    const prop = CPRSheetUtils.getObjProp(event);
     let newValue;
     switch (item.system.equipped) {
       case "owned": {
@@ -241,7 +242,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   _repairArmor(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     const upgradeData = item.getTotalUpgradeValues("shieldHp");
     const currentArmorBodyValue = item.system.bodyLocation.sp;
     const currentArmorHeadValue = item.system.headLocation.sp;
@@ -249,7 +250,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       upgradeData.type === "override"
         ? upgradeData.value
         : item.system.shieldHitPoints.max + upgradeData.value;
-    // XXX: cannot use _getObjProp since we need to update 2 props
+    // XXX: cannot use CPRSheetUtils.getObjProp since we need to update 2 props
     this._updateOwnedItemProp(item, "system.headLocation.ablation", 0);
     this._updateOwnedItemProp(item, "system.bodyLocation.ablation", 0);
     this._updateOwnedItemProp(
@@ -259,7 +260,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     );
     // Update actor external data when armor is repaired:
     if (
-      CPRActorSheet._getItemId(event) ===
+      CPRSheetUtils.getItemId(event) ===
       this.actor.system.externalData.currentArmorBody.id
     ) {
       this.actor.update({
@@ -267,7 +268,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       });
     }
     if (
-      CPRActorSheet._getItemId(event) ===
+      CPRSheetUtils.getItemId(event) ===
       this.actor.system.externalData.currentArmorHead.id
     ) {
       this.actor.update({
@@ -275,7 +276,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       });
     }
     if (
-      CPRActorSheet._getItemId(event) ===
+      CPRSheetUtils.getItemId(event) ===
       this.actor.system.externalData.currentArmorShield.id
     ) {
       this.actor.update({
@@ -294,7 +295,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   async _installUninstallCyberwareAction(event) {
-    const itemId = CPRActorSheet._getItemId(event);
+    const itemId = CPRSheetUtils.getItemId(event);
     const item = this.actor.getOwnedItem(itemId);
     if (item.system.isInstalled) {
       const foundationalId = SystemUtils.GetEventDatum(
@@ -389,7 +390,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   async _updateSkill(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     await item.setSkillLevel(parseInt(event.target.value, 10));
   }
 
@@ -401,7 +402,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   _updateWeaponAmmo(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     const updateType = SystemUtils.GetEventDatum(event, "data-item-prop");
     if (updateType === "system.magazine.value") {
       if (!Number.isNaN(parseInt(event.target.value, 10))) {
@@ -423,7 +424,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   _updateAmount(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     if (!Number.isNaN(parseInt(event.target.value, 10))) {
       item.setItemAmount(event.target.value);
     } else {
@@ -443,7 +444,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @param {*} event - object with details of the event
    */
   async _updateRoleAbility(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     const cprItemData = foundry.utils.duplicate(item.system);
     const subskill = SystemUtils.GetEventDatum(event, "data-subskill-name");
     const value = parseInt(event.target.value, 10);

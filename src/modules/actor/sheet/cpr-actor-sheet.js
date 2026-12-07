@@ -540,7 +540,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
         break;
       }
       case CPRRolls.rollTypes.ROLEABILITY: {
-        const itemId = CPRActorSheet._getItemId(event);
+        const itemId = CPRSheetUtils.getItemId(event);
         const rollSubType = SystemUtils.GetEventDatum(
           event,
           "data-roll-subtype",
@@ -555,13 +555,13 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
         break;
       }
       case CPRRolls.rollTypes.SKILL: {
-        const itemId = CPRActorSheet._getItemId(event);
+        const itemId = CPRSheetUtils.getItemId(event);
         item = this.actor.getOwnedItem(itemId);
         cprRoll = item.createRoll(rollType, this.actor);
         break;
       }
       case CPRRolls.rollTypes.DAMAGE: {
-        const itemId = CPRActorSheet._getItemId(event);
+        const itemId = CPRSheetUtils.getItemId(event);
         item = this.actor.getOwnedItem(itemId);
         const damageType = this._getFireCheckbox(event);
         cprRoll = item.createRoll(rollType, this.actor, { damageType });
@@ -573,7 +573,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
         break;
       }
       case CPRRolls.rollTypes.ATTACK: {
-        const itemId = CPRActorSheet._getItemId(event);
+        const itemId = CPRSheetUtils.getItemId(event);
         item = this.actor.getOwnedItem(itemId);
         rollType = this._getFireCheckbox(event);
         cprRoll = item.createRoll(rollType, this.actor);
@@ -754,7 +754,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
    * @param {event} event - object capturing event data (what was clicked and where?)
    */
   async _itemAction(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    const item = this.actor.getOwnedItem(CPRSheetUtils.getItemId(event));
     const actionType = SystemUtils.GetEventDatum(event, "data-action-type");
     if (item) {
       switch (actionType) {
@@ -931,7 +931,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
    * @param {Object} event - object capturing event data (what was clicked and where?)
    */
   _renderItemCard(event) {
-    const itemId = CPRActorSheet._getItemId(event);
+    const itemId = CPRSheetUtils.getItemId(event);
     const item = this.actor.getOwnedItem(itemId);
     if (event.ctrlKey || event.metaKey) {
       CPRChat.RenderItemCard(item);
@@ -951,7 +951,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
    * @param {Object} event - object capturing event data (what was clicked and where?)
    */
   _renderReadOnlyItemCard(event) {
-    const itemId = CPRActorSheet._getItemId(event);
+    const itemId = CPRSheetUtils.getItemId(event);
     const item = this.actor.getOwnedItem(itemId);
     if (event.ctrlKey || event.metaKey) {
       CPRChat.RenderItemCard(item);
@@ -960,44 +960,6 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
     if (!event.shiftKey) {
       item.sheet.render(true, { editable: false });
     }
-  }
-
-  /**
-   * Get an itemId if specified as an attribute of a clicked link.
-   * TODO: this may belong in a cpr-templateutils.js library
-   *
-   * @private
-   * @static
-   * @param {Object} event - the event object to inspect
-   * @returns {String} - the string Id of the item
-   */
-  static _getItemId(event) {
-    let id = SystemUtils.GetEventDatum(event, "data-item-id");
-    if (typeof id === "undefined") {
-      LOGGER.debug(
-        "Could not find itemId in parent elements, trying currentTarget",
-      );
-      id = SystemUtils.GetEventDatum(event, "data-item-id");
-    }
-    return id;
-  }
-
-  /**
-   * Often clickable elements in a sheet reference a complex object on the actor or item.
-   * When a property deep in the object needs to be retrieved, a "property-string" is provided
-   * for use with the object. This method retrieve that property-string from an attribute in
-   * the link. Therefore this method is often pared with _getItemId since it is the first step
-   * to getting the object with the property we want.
-   *
-   * TODO: this may belong in a cpr-templateutils.js library
-   *
-   * @private
-   * @static
-   * @param {Object} event - the event object to inspect
-   * @returns {String} - the property string
-   */
-  static _getObjProp(event) {
-    return SystemUtils.GetEventDatum(event, "data-item-prop");
   }
 
   /**

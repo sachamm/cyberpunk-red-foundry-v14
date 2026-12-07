@@ -1,6 +1,7 @@
 import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
+import CPRSheetUtils from "../../utils/SheetUtils.js";
 import CPRChat from "../../chat/cpr-chat.js";
 import CPRItem from "../../item/cpr-item.js";
 import { cprConfirm, cprFormPrompt } from "../../dialog/cpr-dialog.js";
@@ -154,7 +155,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
    * @param {Object} event - object capturing event data (what was clicked and where?)
    */
   _renderItemCard(event) {
-    const itemId = CPRActorSheet._getItemId(event);
+    const itemId = CPRSheetUtils.getItemId(event);
     const item = this.actor.items.find((i) => i._id === itemId);
     if (event.ctrlKey || event.metaKey) {
       CPRChat.RenderItemCard(item);
