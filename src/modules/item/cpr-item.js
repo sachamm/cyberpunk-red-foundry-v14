@@ -80,10 +80,10 @@ export default class CPRItem extends Item {
   }
 
   /**
-   * TODO: figure out what to do with this, hopefully not needed
-   * TODO: this should figure out owned vs. not owned items too
+   * Apply system-specific rules to direct world and actor-owned item updates.
+   * Foundry handles the parent document when super.update persists the changes.
    * @override
-   * @param {Item} data - details/changes for the Item itself
+   * @param {Object} data - details/changes for the Item itself
    * @param {Object} options options (from Foundry) to the Item update process
    */
   update(data, options = {}) {
@@ -108,7 +108,7 @@ export default class CPRItem extends Item {
     // If an AE has a usage !== "toggled", then any active effects should not be disabled
     // (ie: Always On, Installed, etc) otherwise the disabled flag takes precedence when
     // determining if the effect is suppressed or not
-    const usage = data["system.usage"];
+    const usage = data["system.usage"] ?? data.system?.usage;
     if (usage && usage !== this.system.usage) {
       if (usage !== "toggled" && usage !== "snorted") {
         this.effects.forEach((e) => {
