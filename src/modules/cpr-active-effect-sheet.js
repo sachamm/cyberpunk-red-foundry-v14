@@ -311,17 +311,16 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
    */
   static getSkillOptionConfigs(effect) {
     const skillMap = { ...CPR.activeEffectKeys.skill };
-    const skillList = [...game.items.filter((i) => i.type === "skill")];
+    let skillList = [...game.items.filter((i) => i.type === "skill")];
     if (effect.parent.documentName === "Item" && effect.parent.isOwned) {
-      skillList.push(
-        ...effect.parent.parent.items.filter((i) => i.type === "skill"),
-      );
+      skillList = effect.parent.parent.itemTypes.skill;
     } else if (effect.parent.documentName === "Actor") {
-      skillList.push(...effect.parent.items.filter((i) => i.type === "skill"));
+      skillList = effect.parent.itemTypes.skill;
     }
 
     for (const skill of skillList) {
-      skillMap["bonuses.".concat(SystemUtils.slugify(skill.name))] = skill.name;
+      for (const key of SystemUtils.GetSkillKeys(skill, skillList))
+        skillMap[`bonuses.${key}`] = skill.name;
     }
 
     const skillOptionConfigs = Object.entries(skillMap).map(([key, value]) => {

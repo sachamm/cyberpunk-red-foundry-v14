@@ -12,6 +12,7 @@ import CPRMod from "../rolls/cpr-modifiers.js";
 import { cprConfirm, cprFormPrompt } from "../dialog/cpr-dialog.js";
 import Container, { ContainerUtils } from "../item/mixins/cpr-container.js";
 import { planInstalledItemDeletion } from "../item/installed-item-deletion.js";
+import { coreSkillId } from "../utils/skill-identity.js";
 
 /**
  * CPRActor contains common code between mooks and characters (NPCs and players).
@@ -58,6 +59,17 @@ export default class CPRActor extends Actor {
         type: item.type,
         system: updatedSystem,
       };
+      const identity = coreSkillId(item);
+      if (identity) {
+        cprItem.flags = {
+          [game.system.id]: { coreSkillId: identity },
+        };
+        if (item.flags?.babele?.originalName) {
+          cprItem.flags.babele = {
+            originalName: item.flags.babele.originalName,
+          };
+        }
+      }
       createData.items.push(cprItem);
     });
 
@@ -121,7 +133,8 @@ export default class CPRActor extends Actor {
     this.bonuses = {};
     const skills = this.items.filter((i) => i.type === "skill");
     skills.forEach((skill) => {
-      this.bonuses[SystemUtils.slugify(skill.name)] = 0;
+      for (const key of SystemUtils.GetSkillKeys(skill, skills))
+        this.bonuses[key] = 0;
     });
     const roles = this.items.filter((i) => i.type === "role");
     roles.forEach((role) => {
@@ -693,12 +706,8 @@ export default class CPRActor extends Actor {
    * @returns {Number} - skill level or 0 if not found
    */
   getSkillLevel(skillName) {
-    const skillList = this.itemTypes.skill.filter((s) => s.name === skillName);
-    if (skillList.length > 0) {
-      const relevantSkill = skillList[0];
-      return parseInt(relevantSkill.system.level, 10);
-    }
-    return 0;
+    const skill = SystemUtils.FindSkill(this.itemTypes.skill, skillName);
+    return skill ? parseInt(skill.system.level, 10) : 0;
   }
 
   /**

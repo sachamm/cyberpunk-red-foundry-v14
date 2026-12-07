@@ -31,6 +31,10 @@ mark its completed subwork unfinished or grant additional runtime/release author
 
 ## Implementation evidence
 
+- [Localization-safe skill identity, #21](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/21):
+  [Approved identity and proven-record backfill](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/21#issuecomment-7487631869)
+  preserves names, IDs and stored keys. Metadata-free/ambiguous historical skills
+  remain unchanged; the issue retains those residual acceptance gates.
 - [World/owned item updates, #18](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/18):
   [PR #31](https://github.com/sachamm/cyberpunk-red-foundry-v14/pull/31) records the
   shared direct-update path and the nested-usage fix, with native regressions for

@@ -509,9 +509,7 @@ export default function registerHandlebarsHelpers() {
   Handlebars.registerHelper("cprGetSkillToolTipKey", (skillObj) => {
     let tooltip = skillObj.system.description.value;
     if (tooltip === "" && skillObj.system.core) {
-      const tooltipKey = `CPR.global.itemType.skill.${SystemUtils.slugify(
-        skillObj.name,
-      )}ToolTip`;
+      const tooltipKey = `CPR.global.itemType.skill.${SystemUtils.GetSkillKey(skillObj)}ToolTip`;
       tooltip = SystemUtils.Localize(tooltipKey);
     }
     return tooltip || skillObj.name;
@@ -532,9 +530,7 @@ export default function registerHandlebarsHelpers() {
       switch (objectType) {
         case "skill": {
           // "CPR.global.itemType.skill.cybertech"
-          localizedKey = `CPR.global.itemType.skill.${SystemUtils.slugify(
-            name,
-          )}`;
+          localizedKey = `CPR.global.itemType.skill.${SystemUtils.slugify(name)}`;
           break;
         }
         case "role": {
@@ -901,17 +897,15 @@ export default function registerHandlebarsHelpers() {
     }
     if (cat === "skill") {
       const skillMap = { ...CPR.activeEffectKeys.skill };
-      const skillList = [...game.items.filter((i) => i.type === "skill")];
+      let skillList = [...game.items.filter((i) => i.type === "skill")];
       if (sourceDoc.documentName === "Item" && sourceDoc.isOwned) {
-        skillList.push(
-          ...sourceDoc.parent.items.filter((i) => i.type === "skill"),
-        );
+        skillList = sourceDoc.parent.itemTypes.skill;
       } else if (sourceDoc.documentName === "Actor") {
-        skillList.push(...sourceDoc.items.filter((i) => i.type === "skill"));
+        skillList = sourceDoc.itemTypes.skill;
       }
       for (const skill of skillList) {
-        skillMap["bonuses.".concat(SystemUtils.slugify(skill.name))] =
-          skill.name;
+        for (const key of SystemUtils.GetSkillKeys(skill, skillList))
+          skillMap[`bonuses.${key}`] = skill.name;
       }
       return SystemUtils.Localize(skillMap[key]);
     }
@@ -933,14 +927,13 @@ export default function registerHandlebarsHelpers() {
   Handlebars.registerHelper(
     "cprGetSkillModInfo",
     (skillName, actor, infoType, options) => {
-      const skillSlug = SystemUtils.slugify(skillName);
+      const skillKeys =
+        typeof skillName === "string"
+          ? SystemUtils.GetNamedSkillModifierKeys(skillName, actor)
+          : SystemUtils.GetSkillModifierKeys(skillName, actor.itemTypes.skill);
       const effects = Array.from(actor.allApplicableEffects()); // Active effects on the actor.
       const allMods = CPRMod.getAllModifiers(effects); // Effects list converted into CPRMods.
-      let relevantMods = CPRMod.getRelevantMods(allMods, [
-        skillSlug,
-        `${skillSlug}Hearing`,
-        `${skillSlug}Sight`,
-      ]);
+      let relevantMods = CPRMod.getRelevantMods(allMods, skillKeys);
       const hasSituational = relevantMods.some((m) => m.isSituational);
       if (!options.hash.keepSituational) {
         relevantMods = relevantMods.filter((m) => !m.isSituational);

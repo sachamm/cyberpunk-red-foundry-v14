@@ -306,25 +306,21 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 export class CPRRoleRollDialog extends CPRRollDialog {
   /** @override */
   async _prepareContext() {
-    const data = await super._prepareContext();
-
     const skillIsVarying =
       this.item.system.skill === "varying" ||
       this.item.system.abilities.find((a) => a.name === this.rollData.roleName)
         ?.skill === "varying";
-
-    if (skillIsVarying) {
-      data.isVarying = true;
-      if (this.rollData.skillName === "varying") {
-        const firstSkill = this.rollData.skillList.sort((a, b) =>
-          a.name > b.name ? 1 : -1,
-        )[0];
-        data.rollData.skillName = firstSkill.name;
-        data.rollData.skillValue = firstSkill.system.level;
-        data.rollData.statName = firstSkill.system.stat;
-        data.rollData.statValue = this.actor.getStat(this.rollData.statName);
+    if (skillIsVarying && this.rollData.skillName === "varying") {
+      const first = [...this.rollData.skillList].sort((a, b) =>
+        a.name.localeCompare(b.name),
+      )[0];
+      if (first) {
+        this.filteredMods = [];
+        this._updateSkillValue({ currentTarget: { value: first.id } }, false);
       }
     }
+    const data = await super._prepareContext();
+    if (skillIsVarying) data.isVarying = true;
     return data;
   }
 
@@ -344,40 +340,31 @@ export class CPRRoleRollDialog extends CPRRollDialog {
    * @private
    * @param {Event} event
    */
-  _updateSkillValue(event) {
+  _updateSkillValue(event, render = true) {
     const skill = this.rollData.skillList.find(
-      (s) => s.name === event.currentTarget.value,
+      (s) => s.id === event.currentTarget.value,
     );
 
+    if (!skill) return;
     this.rollData.skillValue = skill.system.level;
     this.rollData.statName = skill.system.stat;
     this.rollData.statValue = this.actor.getStat(this.rollData.statName);
 
     const effects = Array.from(this.actor.allApplicableEffects());
     const allMods = CPRMod.getAllModifiers(effects);
-    const newSkillMods = CPRMod.getRelevantMods(allMods, [
-      SystemUtils.slugify(event.currentTarget.value),
-      `${SystemUtils.slugify(event.currentTarget.value)}Hearing`,
-      `${SystemUtils.slugify(event.currentTarget.value)}Sight`,
-    ]);
-    const previousSkillMods = CPRMod.getRelevantMods(allMods, [
-      SystemUtils.slugify(this.rollData.skillName),
-      `${SystemUtils.slugify(this.rollData.skillName)}Hearing`,
-      `${SystemUtils.slugify(this.rollData.skillName)}Sight`,
-    ]);
-
-    if (newSkillMods) {
-      newSkillMods.forEach((m) => {
-        if (!m.isSituational) {
-          this.rollData.addMod([m]);
-        } else if (m.isSituational && m.onByDefault) {
-          this.rollData.addMod([m]);
-          this.filteredMods.push(m);
-        } else {
-          this.filteredMods.push(m);
-        }
-      });
-    }
+    const newSkillMods = CPRMod.getRelevantMods(
+      allMods,
+      SystemUtils.GetSkillModifierKeys(skill, this.actor.itemTypes.skill),
+    );
+    const previousSkillMods = CPRMod.getRelevantMods(
+      allMods,
+      SystemUtils.GetNamedSkillModifierKeys(
+        this.rollData.skillName,
+        this.actor,
+        this.rollData.skillId,
+      ),
+    );
+    this.rollData.skillId = skill.id;
 
     if (previousSkillMods) {
       previousSkillMods.forEach((previousMod) => {
@@ -392,6 +379,20 @@ export class CPRRoleRollDialog extends CPRRollDialog {
         }
       });
     }
-    this.render();
+    if (newSkillMods) {
+      newSkillMods.forEach((m) => {
+        if (!m.isSituational) {
+          this.rollData.addMod([m]);
+        } else if (m.isSituational && m.onByDefault) {
+          this.rollData.addMod([m]);
+          this.filteredMods.push(m);
+        } else {
+          this.filteredMods.push(m);
+        }
+      });
+    }
+
+    this.rollData.skillName = skill.name;
+    if (render) this.render();
   }
 }

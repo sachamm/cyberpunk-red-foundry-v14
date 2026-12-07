@@ -36,8 +36,9 @@ export default class CPRRoleItem extends CPRItem {
       }
       if (cprItemData.skill !== "--" && cprItemData.skill !== "varying") {
         skillName = cprItemData.skill;
-        const skillObject = actor.itemTypes.skill.find(
-          (i) => skillName === i.name,
+        const skillObject = SystemUtils.FindSkill(
+          actor.itemTypes.skill,
+          skillName,
         );
         if (skillObject !== undefined) {
           skillValue = skillObject.system.level;
@@ -71,8 +72,9 @@ export default class CPRRoleItem extends CPRItem {
       }
       if (subRoleAbility.skill !== "--" && subRoleAbility.skill !== "varying") {
         skillName = subRoleAbility.skill.name;
-        const skillObject = actor.itemTypes.skill.find(
-          (i) => skillName === i.name,
+        const skillObject = SystemUtils.FindSkill(
+          actor.itemTypes.skill,
+          skillName,
         );
         if (skillObject !== undefined) {
           skillValue = skillObject.system.level;
@@ -100,11 +102,10 @@ export default class CPRRoleItem extends CPRItem {
       (m) => !m.isSituational || (m.isSituational && m.onByDefault),
     );
 
-    const skillMods = CPRMod.getRelevantMods(filteredMods, [
-      SystemUtils.slugify(skillName),
-      `${SystemUtils.slugify(skillName)}Hearing`,
-      `${SystemUtils.slugify(skillName)}Sight`,
-    ]);
+    const skillMods = CPRMod.getRelevantMods(
+      filteredMods,
+      SystemUtils.GetNamedSkillModifierKeys(skillName, actor),
+    );
     const roleMods = CPRMod.getRelevantMods(
       filteredMods,
       SystemUtils.slugify(roleName),
@@ -126,6 +127,10 @@ export default class CPRRoleItem extends CPRItem {
       statValue,
       skillList,
     );
+    cprRoll.skillId = SystemUtils.FindSkill(
+      actor.itemTypes.skill,
+      skillName,
+    )?.id;
     cprRoll.addMod(skillMods); // add skill bonuses from Active Effects
     cprRoll.addMod(roleMods); // add role bonuses from Active Effects
     cprRoll.addMod(allActionsMods);
@@ -165,13 +170,21 @@ export default class CPRRoleItem extends CPRItem {
     // Key to use for lookup on the role object. Not to be confused with the key for the mod itself.
     const roleBonusKey = isUniversalBonus ? "universalBonuses" : "bonuses";
 
+    const skills = this.actor?.itemTypes.skill ?? [];
+    const skill = isUniversalBonus
+      ? undefined
+      : SystemUtils.FindSkill(skills, bonusName);
+    const skillKeys = skill ? SystemUtils.GetSkillKeys(skill, skills) : [];
+    const matchesBonus = (bonus) => {
+      const name = bonus.name ?? bonus;
+      return (
+        name === bonusName ||
+        (!isUniversalBonus && skillKeys.includes(SystemUtils.slugify(name)))
+      );
+    };
     const roleBonusArray = [];
     // Check whether the main ability has the applicable bonus/universal bonus.
-    if (
-      this.system[roleBonusKey].some(
-        (b) => b.name === bonusName || b === bonusName,
-      )
-    ) {
+    if (this.system[roleBonusKey].some(matchesBonus)) {
       const id = `${this.name}-${key}-${this.id}-main`; // Unique ID
       const value = Math.floor(this.system.rank / this.system.bonusRatio);
       const source = this.system.mainRoleAbility;
@@ -190,9 +203,7 @@ export default class CPRRoleItem extends CPRItem {
     }
     // Check whether each sub ability has the applicable bonus/universal bonus.
     this.system.abilities.forEach((a, index) => {
-      if (
-        a?.[roleBonusKey].some((b) => b.name === bonusName || b === bonusName)
-      ) {
+      if (a?.[roleBonusKey].some(matchesBonus)) {
         const id = `${a.name}-${key}-${this.id}-${index}`;
         const value = Math.floor(a.rank / a.bonusRatio);
         const source = a.name;

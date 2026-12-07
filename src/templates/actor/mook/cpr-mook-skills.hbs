@@ -39,7 +39,7 @@
           ({{~cprEffectModMode "add" (cprMath "sum" skill.system.level (cprGetSkillStat skill ../actor))}})
         {{~/if}}
         {{~#if (cprCompare (cprSystemConfig "mookSheetSkillDisplay") "===" "total") }}
-          ({{~cprEffectModMode "add" (cprMath "sum" skill.system.level (cprGetSkillStat skill ../actor) (cprGetSkillModInfo skill.name ../actor "modTotal"))}})
+          ({{~cprEffectModMode "add" (cprMath "sum" skill.system.level (cprGetSkillStat skill ../actor) (cprGetSkillModInfo skill ../actor "modTotal"))}})
         {{~/if~}}
       </a>
       {{~#unless skill.system.core}}

@@ -127,7 +127,7 @@ export default class CPRMookActorSheet extends CPRActorSheet {
         name: s.name,
         level: s.system.level,
         stat: this.actor.system.stats[s.system.stat].value,
-        mod: this.actor.bonuses[SystemUtils.slugify(s.name)],
+        mod: SystemUtils.GetSkillBonus(s, this.actor),
       };
       skillObj[s.id] = skillRef;
     });
