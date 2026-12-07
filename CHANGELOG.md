@@ -6,6 +6,7 @@
 
 ### Bug Fixes
 
+- Re-enable disabled effects when an item sheet changes usage from toggled to always-on, for both world and actor-owned items (#18).
 - Stop explicit recursive uninstallation at item-type boundaries, preserving a Cyberdeck's installed programs and upgrades when removing it from cyberware (#19).
 
 ## Version 1.0.0
