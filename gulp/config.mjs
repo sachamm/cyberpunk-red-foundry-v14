@@ -651,6 +651,7 @@ class Config {
     }
     return {
       ...manifest,
+      version: this.version,
       url: gitlab.url,
       manifest: gitlab.manifest,
       download: gitlab.download,
