@@ -1,0 +1,294 @@
+<section class="cpr-repair-root">
+  {{#unless isGM}}
+    <p class="cpr-repair-banner cpr-repair-banner--warning">
+      {{localize "CPR.skillIdentityRepair.gmOnly"}}
+    </p>
+  {{else}}
+    <p class="cpr-repair-intro">
+      {{localize "CPR.skillIdentityRepair.intro"}}
+    </p>
+
+    {{#if lastBanner}}
+      <div
+        class="cpr-repair-banner cpr-repair-banner--{{lastBanner.type}}"
+        data-repair-banner="{{lastBanner.type}}"
+      >
+        {{lastBanner.text}}
+      </div>
+    {{/if}}
+
+    {{#if isAuditMode}}
+      <div class="cpr-repair-toolbar">
+        <div class="cpr-repair-tabs">
+          <button
+            type="button"
+            class="cpr-repair-tab {{#if isUnresolvedScope}}is-active{{/if}}"
+            data-action="setScope"
+            data-scope="unresolved"
+          >
+            {{localize "CPR.skillIdentityRepair.tabs.unresolved"}}
+            ({{unresolvedAndConflictCount}})
+          </button>
+          <button
+            type="button"
+            class="cpr-repair-tab {{#if isAllScope}}is-active{{/if}}"
+            data-action="setScope"
+            data-scope="all"
+          >
+            {{localize "CPR.skillIdentityRepair.tabs.all"}}
+            ({{counts.total}})
+          </button>
+          <button
+            type="button"
+            class="cpr-repair-tab {{#if isConfirmedScope}}is-active{{/if}}"
+            data-action="setScope"
+            data-scope="confirmed"
+          >
+            {{localize "CPR.skillIdentityRepair.tabs.confirmed"}}
+            ({{counts.confirmed}})
+          </button>
+        </div>
+
+        <div class="cpr-repair-controls">
+          <input
+            type="search"
+            name="skillRepairSearch"
+            value="{{search}}"
+            placeholder="{{localize 'CPR.skillIdentityRepair.searchPlaceholder'}}"
+          />
+          <button type="button" data-action="refresh">
+            <i class="fa-solid fa-rotate"></i>
+            {{localize "CPR.skillIdentityRepair.actions.refresh"}}
+          </button>
+        </div>
+      </div>
+
+      <div class="cpr-repair-table-wrap">
+        {{#if hasRows}}
+          <table class="cpr-repair-table">
+            <thead>
+              <tr>
+                <th>{{localize "CPR.skillIdentityRepair.columns.owner"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.columns.skill"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.columns.status"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.columns.metadata"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.columns.action"}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each rows as |row|}}
+                <tr
+                  data-record-key="{{row.recordKey}}"
+                  data-item-id="{{row.itemId}}"
+                  data-repair-status="{{row.status}}"
+                >
+                  <td>
+                    <div class="cpr-repair-owner">{{row.ownerName}}</div>
+                    {{#if row.ownerSubtitle}}
+                      <div class="cpr-repair-sub">{{row.ownerSubtitle}}</div>
+                    {{/if}}
+                  </td>
+                  <td>
+                    <div class="cpr-repair-name">{{row.name}}</div>
+                    <div class="cpr-repair-sub">
+                      ID: {{row.itemId}} &middot;
+                      {{localize "CPR.skillIdentityRepair.levelLabel"}}: {{row.metadata.level}}
+                    </div>
+                  </td>
+                  <td>
+                    <span class="cpr-repair-badge cpr-repair-badge--{{row.status}}">
+                      {{row.statusLabel}}
+                    </span>
+                    <div class="cpr-repair-reason">{{row.reasonLabel}}</div>
+                  </td>
+                  <td>
+                    {{#if row.metadataSummary}}
+                      <div class="cpr-repair-meta">{{row.metadataSummary}}</div>
+                    {{else}}
+                      <div class="cpr-repair-sub">
+                        {{localize "CPR.skillIdentityRepair.noMetadata"}}
+                      </div>
+                    {{/if}}
+                    {{#if row.hasSuggestions}}
+                      <div class="cpr-repair-hint">
+                        {{localize "CPR.skillIdentityRepair.searchHint"}}: {{row.suggestionText}}
+                      </div>
+                    {{/if}}
+                  </td>
+                  <td>
+                    {{#if row.repairable}}
+                      <select
+                        class="cpr-repair-select"
+                        data-record-key="{{row.recordKey}}"
+                        aria-label="{{row.name}}"
+                      >
+                        <option value="">
+                          {{localize "CPR.skillIdentityRepair.leaveUnchanged"}}
+                        </option>
+                        {{#each ../choices as |choice|}}
+                          <option
+                            value="{{choice.id}}"
+                            {{#if (eq choice.id row.selectedTarget)}}selected{{/if}}
+                          >
+                            {{choice.label}}
+                          </option>
+                        {{/each}}
+                      </select>
+                    {{else if row.undoable}}
+                      <div class="cpr-repair-mapped">
+                        <strong>{{row.provenName}}</strong>
+                        <button
+                          type="button"
+                          class="cpr-repair-undo-btn"
+                          data-action="undoRecord"
+                          data-record-key="{{row.recordKey}}"
+                        >
+                          <i class="fa-solid fa-rotate-left"></i>
+                          {{localize "CPR.skillIdentityRepair.actions.undo"}}
+                        </button>
+                      </div>
+                    {{else if row.provenName}}
+                      <div class="cpr-repair-mapped">
+                        <span>{{row.provenName}}</span>
+                      </div>
+                    {{else}}
+                      <div class="cpr-repair-conflict-note">
+                        {{localize "CPR.skillIdentityRepair.conflictReviewRequired"}}
+                      </div>
+                    {{/if}}
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{else}}
+          <p class="cpr-repair-empty">
+            {{localize "CPR.skillIdentityRepair.empty"}}
+          </p>
+        {{/if}}
+      </div>
+
+      <footer class="cpr-repair-footer">
+        <div class="cpr-repair-footer-left">
+          {{#if hasUndoable}}
+            <button type="button" data-action="undoAll">
+              <i class="fa-solid fa-rotate-left"></i>
+              {{localize "CPR.skillIdentityRepair.actions.undoAll"}}
+              ({{counts.confirmed}})
+            </button>
+          {{/if}}
+        </div>
+        <div class="cpr-repair-footer-right">
+          <button
+            type="button"
+            class="cpr-repair-primary"
+            data-action="preview"
+            {{#unless canPreview}}disabled{{/unless}}
+          >
+            <i class="fa-solid fa-eye"></i>
+            {{localize "CPR.skillIdentityRepair.actions.preview"}}
+            (<span class="cpr-repair-selected-count">{{selectedCount}}</span>)
+          </button>
+        </div>
+      </footer>
+    {{/if}}
+
+    {{#if isPreviewMode}}
+      <div class="cpr-repair-preview" data-repair-preview="true">
+        <h3>{{localize "CPR.skillIdentityRepair.preview.heading"}}</h3>
+        <p class="cpr-repair-preservation">
+          {{localize "CPR.skillIdentityRepair.preview.preservationNote"}}
+        </p>
+
+        {{#if preview.updates.length}}
+          <table class="cpr-repair-table">
+            <thead>
+              <tr>
+                <th>{{localize "CPR.skillIdentityRepair.columns.owner"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.columns.skill"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.preview.targetColumn"}}</th>
+                <th>{{localize "CPR.skillIdentityRepair.preview.metadataColumn"}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each preview.updates as |entry|}}
+                <tr data-preview-record="{{entry.recordKey}}">
+                  <td>{{entry.ownerName}}</td>
+                  <td>
+                    <div>{{entry.itemName}}</div>
+                    <div class="cpr-repair-sub">ID: {{entry.itemId}}</div>
+                  </td>
+                  <td>
+                    <strong>{{entry.targetName}}</strong>
+                    <div class="cpr-repair-sub">
+                      {{entry.targetKey}} ({{entry.targetId}})
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cpr-repair-meta">
+                      flags.cyberpunk-red-core.coreSkillId = "{{entry.targetId}}"
+                    </div>
+                    <div class="cpr-repair-meta">
+                      flags.cyberpunk-red-core.coreSkillIdentityConfirmation = gm-repair
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{else}}
+          <p class="cpr-repair-empty">
+            {{localize "CPR.skillIdentityRepair.preview.noUpdates"}}
+          </p>
+        {{/if}}
+
+        {{#if preview.rejected.length}}
+          <div class="cpr-repair-rejected">
+            <h4>{{localize "CPR.skillIdentityRepair.preview.rejectedHeading"}}</h4>
+            <ul>
+              {{#each preview.rejected as |rej|}}
+                <li>
+                  <strong>{{rej.record.name}}</strong> ({{rej.recordKey}}):
+                  {{rej.reasonLabel}}
+                </li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if preview.skipped.length}}
+          <div class="cpr-repair-skipped">
+            <h4>{{localize "CPR.skillIdentityRepair.preview.skippedHeading"}}</h4>
+            <ul>
+              {{#each preview.skipped as |skip|}}
+                <li>
+                  <strong>{{skip.record.name}}</strong> ({{skip.recordKey}}):
+                  {{skip.reasonLabel}}
+                </li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        <footer class="cpr-repair-footer">
+          <div class="cpr-repair-footer-left">
+            <button type="button" data-action="cancelPreview">
+              {{localize "CPR.skillIdentityRepair.actions.cancel"}}
+            </button>
+          </div>
+          <div class="cpr-repair-footer-right">
+            <button
+              type="button"
+              class="cpr-repair-primary"
+              data-action="apply"
+              {{#unless preview.canApply}}disabled{{/unless}}
+            >
+              <i class="fa-solid fa-check"></i>
+              {{localize "CPR.skillIdentityRepair.actions.apply"}}
+            </button>
+          </div>
+        </footer>
+      </div>
+    {{/if}}
+  {{/unless}}
+</section>

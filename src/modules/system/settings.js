@@ -7,6 +7,7 @@ import CPRHomebrewSettings from "../apps/cpr-homebrew-settings.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import ModuleMigrationSettings from "../apps/settings/module-migration-settings.js";
+import CPRSkillIdentityRepair from "../apps/settings/cpr-skill-identity-repair.js";
 import { dvHoverDisplay } from "../canvas/cpr-dv-hover.js";
 
 /**
@@ -178,6 +179,16 @@ const registerSystemSettings = () => {
     hint: "CPR.settings.moduleMigrationMenu.hint",
     icon: "fa-solid fa-diagram-next",
     type: ModuleMigrationSettings,
+    restricted: true, // Don't show to non GMs.
+  });
+
+  // Audit and repair historical built-in skill identity metadata (GM-only).
+  game.settings.registerMenu(game.system.id, "skillIdentityRepairMenu", {
+    name: "CPR.settings.skillIdentityRepairMenu.name",
+    label: "CPR.settings.skillIdentityRepairMenu.button",
+    hint: "CPR.settings.skillIdentityRepairMenu.hint",
+    icon: "fa-solid fa-wrench",
+    type: CPRSkillIdentityRepair,
     restricted: true, // Don't show to non GMs.
   });
 

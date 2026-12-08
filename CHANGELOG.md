@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### New Features
+
+- Add a GM-only Historical Skill Identity Repair settings tool (#21) to audit unresolved or custom-looking historical skills, preview explicit per-record built-in mappings, reject conflicting provenance, preserve names/IDs/levels/effects/formula keys, record manual confirmation, and undo repair-added metadata.
+
 ### Bug Fixes
 
 - Preserve proven built-in skill identity across translated display names so legacy and translated effect/formula keys work without double counting (#21). Migration 52 backfills only source-proven identities; ambiguous older records remain unchanged and are reported for review.
