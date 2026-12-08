@@ -83,12 +83,15 @@ function findSearchSuggestions(skill, choices) {
 /**
  * Build a stable unique key for an audited skill record.
  *
- * @param {string} ownerType - "actor" or "world"
- * @param {string|null} ownerId
+ * @param {"actor"|"token"|"world"} ownerType
+ * @param {string|{sceneId: string, tokenId: string}|null} ownerId
  * @param {string} itemId
  * @returns {string}
  */
 export function makeRecordKey(ownerType, ownerId, itemId) {
+  if (ownerType === "token" && ownerId && typeof ownerId === "object") {
+    return `token:${ownerId.sceneId}:${ownerId.tokenId}:${itemId}`;
+  }
   return `${ownerType}:${ownerId ?? "world"}:${itemId}`;
 }
 
@@ -97,10 +100,14 @@ export function makeRecordKey(ownerType, ownerId, itemId) {
  *
  * @param {object} skill
  * @param {object} [options]
- * @param {"actor"|"world"} [options.ownerType="world"]
+ * @param {"actor"|"token"|"world"} [options.ownerType="world"]
  * @param {string|null} [options.ownerId=null]
  * @param {string} [options.ownerName="World"]
  * @param {string|null} [options.ownerDocumentType=null]
+ * @param {string|null} [options.sceneId=null]
+ * @param {string|null} [options.sceneName=null]
+ * @param {string|null} [options.tokenId=null]
+ * @param {string|null} [options.tokenName=null]
  * @param {Array} [options.choices]
  * @param {(key: string) => string} [options.localize]
  * @returns {object|null}
@@ -109,14 +116,25 @@ export function inspectSkillIdentity(skill, options = {}) {
   if (skill?.type !== "skill") return null;
 
   const ownerType = options.ownerType ?? "world";
-  const ownerId = options.ownerId ?? null;
+  const sceneId = options.sceneId ?? null;
+  const sceneName = options.sceneName ?? null;
+  const tokenId = options.tokenId ?? null;
+  const tokenName = options.tokenName ?? null;
+  const ownerId =
+    options.ownerId ??
+    (ownerType === "token" && sceneId && tokenId
+      ? `${sceneId}:${tokenId}`
+      : null);
   const ownerName = options.ownerName ?? "World";
   const ownerDocumentType = options.ownerDocumentType ?? null;
   const choices = options.choices ?? getCoreSkillChoices(options.localize);
 
   const itemId = skill.id ?? skill._id ?? "";
   const itemUuid = skill.uuid ?? null;
-  const recordKey = makeRecordKey(ownerType, ownerId, itemId);
+  const recordKey =
+    ownerType === "token" && sceneId && tokenId
+      ? makeRecordKey(ownerType, { sceneId, tokenId }, itemId)
+      : makeRecordKey(ownerType, ownerId, itemId);
 
   const systemFlags = skill.flags?.[SYSTEM_ID] ?? {};
   const flagCoreSkillId = systemFlags.coreSkillId;
@@ -270,6 +288,10 @@ export function inspectSkillIdentity(skill, options = {}) {
     ownerId,
     ownerName,
     ownerDocumentType,
+    sceneId,
+    sceneName,
+    tokenId,
+    tokenName,
     status,
     reasonCode,
     provenId,
@@ -295,17 +317,19 @@ export function inspectSkillIdentity(skill, options = {}) {
 }
 
 /**
- * Perform a read-only audit of all skill items in actors and world items.
+ * Perform a read-only audit of all skill items in actors, unlinked scene
+ * tokens, and world items.
  *
  * @param {object} worldData
  * @param {Iterable<object>} [worldData.actors=[]]
  * @param {Iterable<object>} [worldData.items=[]]
+ * @param {Iterable<object>} [worldData.scenes=[]]
  * @param {object} [options]
  * @param {(key: string) => string} [options.localize]
  * @returns {{records: Array<object>, counts: object}}
  */
 export function auditWorldSkills(
-  { actors = [], items = [] } = {},
+  { actors = [], items = [], scenes = [] } = {},
   options = {},
 ) {
   const choices = getCoreSkillChoices(options.localize);
@@ -327,6 +351,39 @@ export function auditWorldSkills(
     }
   }
 
+  for (const scene of scenes) {
+    const sceneId = scene?.id ?? scene?._id ?? null;
+    const sceneName = scene?.name ?? "";
+    const tokens = scene?.tokens ?? [];
+    for (const token of tokens) {
+      // Linked tokens share the world directory actor already audited above.
+      if (!token || token.actorLink) continue;
+      const tokenActor = token.actor;
+      if (!tokenActor) continue;
+      const tokenId = token.id ?? token._id ?? null;
+      const tokenName = token.name ?? tokenActor.name ?? "";
+      const ownerName = sceneName ? `${tokenName} (${sceneName})` : tokenName;
+      const tokenSkills =
+        tokenActor?.itemTypes?.skill ??
+        Array.from(tokenActor?.items ?? []).filter(
+          (item) => item?.type === "skill",
+        );
+      for (const skill of tokenSkills) {
+        const record = inspectSkillIdentity(skill, {
+          ownerType: "token",
+          sceneId,
+          sceneName,
+          tokenId,
+          tokenName,
+          ownerName,
+          ownerDocumentType: tokenActor.type ?? null,
+          choices,
+        });
+        if (record) records.push(record);
+      }
+    }
+  }
+
   for (const item of items) {
     if (item?.type !== "skill") continue;
     const record = inspectSkillIdentity(item, {
@@ -343,7 +400,8 @@ export function auditWorldSkills(
     (a, b) =>
       a.ownerName.localeCompare(b.ownerName) ||
       a.name.localeCompare(b.name) ||
-      a.itemId.localeCompare(b.itemId),
+      a.itemId.localeCompare(b.itemId) ||
+      a.recordKey.localeCompare(b.recordKey),
   );
 
   const counts = {
@@ -391,6 +449,10 @@ export function filterAuditRecords(
     if (!query) return true;
     const haystacks = [
       record.ownerName,
+      record.sceneName,
+      record.tokenName,
+      record.sceneId,
+      record.tokenId,
       record.name,
       record.itemId,
       record.provenName,
@@ -485,6 +547,8 @@ export function planSkillIdentityRepairs(
       ownerType: record.ownerType,
       ownerId: record.ownerId,
       ownerName: record.ownerName,
+      sceneId: record.sceneId ?? null,
+      tokenId: record.tokenId ?? null,
       itemId: record.itemId,
       itemName: record.name,
       targetId,
@@ -535,6 +599,8 @@ export function planSkillIdentityUndo(records, recordKeys = []) {
       ownerType: record.ownerType,
       ownerId: record.ownerId,
       ownerName: record.ownerName,
+      sceneId: record.sceneId ?? null,
+      tokenId: record.tokenId ?? null,
       itemId: record.itemId,
       itemName: record.name,
       previousCoreSkillId: record.provenId,
@@ -548,4 +614,69 @@ export function planSkillIdentityUndo(records, recordKeys = []) {
   }
 
   return { updates, rejected };
+}
+
+/**
+ * Group planned repair/undo updates by owning document (world Actor, unlinked
+ * scene Token synthetic actor, or world Items collection) and apply them using
+ * the supplied resolvers. Token updates strictly resolve through scene/token
+ * synthetic actors and never mutate directory actors or other tokens.
+ *
+ * @param {Array<object>} updates
+ * @param {object} [resolvers]
+ * @param {(actorId: string) => object|null|undefined} [resolvers.getActor]
+ * @param {(sceneId: string, tokenId: string) => object|null|undefined} [resolvers.getToken]
+ * @param {(worldUpdates: Array<object>) => Promise<unknown>} [resolvers.updateWorldItems]
+ * @returns {Promise<number>} Number of updated item documents
+ */
+export async function applySkillIdentityUpdates(updates, resolvers = {}) {
+  const actorGroups = new Map();
+  const tokenGroups = new Map();
+  const worldUpdates = [];
+
+  for (const entry of updates) {
+    if (entry.ownerType === "actor") {
+      if (!actorGroups.has(entry.ownerId)) {
+        actorGroups.set(entry.ownerId, []);
+      }
+      actorGroups.get(entry.ownerId).push(entry.updateData);
+    } else if (entry.ownerType === "token") {
+      if (!entry.sceneId || !entry.tokenId) continue;
+      const tokenKey = `${entry.sceneId}:${entry.tokenId}`;
+      if (!tokenGroups.has(tokenKey)) {
+        tokenGroups.set(tokenKey, {
+          sceneId: entry.sceneId,
+          tokenId: entry.tokenId,
+          updates: [],
+        });
+      }
+      tokenGroups.get(tokenKey).updates.push(entry.updateData);
+    } else if (entry.ownerType === "world") {
+      worldUpdates.push(entry.updateData);
+    }
+  }
+
+  let appliedCount = 0;
+  for (const [actorId, actorUpdates] of actorGroups.entries()) {
+    const actor = resolvers.getActor?.(actorId);
+    if (!actor || !actorUpdates.length) continue;
+    await actor.updateEmbeddedDocuments("Item", actorUpdates);
+    appliedCount += actorUpdates.length;
+  }
+
+  for (const group of tokenGroups.values()) {
+    const token = resolvers.getToken?.(group.sceneId, group.tokenId);
+    if (!token || token.actorLink) continue;
+    const tokenActor = token.actor;
+    if (!tokenActor || !tokenActor.isToken || !group.updates.length) continue;
+    await tokenActor.updateEmbeddedDocuments("Item", group.updates);
+    appliedCount += group.updates.length;
+  }
+
+  if (worldUpdates.length && typeof resolvers.updateWorldItems === "function") {
+    await resolvers.updateWorldItems(worldUpdates);
+    appliedCount += worldUpdates.length;
+  }
+
+  return appliedCount;
 }

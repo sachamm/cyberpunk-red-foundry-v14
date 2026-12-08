@@ -1,6 +1,7 @@
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import {
+  applySkillIdentityUpdates,
   auditWorldSkills,
   filterAuditRecords,
   getCoreSkillChoices,
@@ -39,41 +40,20 @@ const REASON_LABELS = {
 };
 
 /**
- * Group planned item updates by owning Actor (or world Items collection) and
- * apply them via Foundry's standard document update APIs.
+ * Group planned item updates by owning world Actor, unlinked scene Token
+ * synthetic actor, or world Items collection and apply them via Foundry's
+ * standard document update APIs.
  *
  * @param {Array<object>} updates
  * @returns {Promise<number>} Number of updated item documents
  */
 async function executeDocumentUpdates(updates) {
-  const actorGroups = new Map();
-  const worldUpdates = [];
-
-  for (const entry of updates) {
-    if (entry.ownerType === "actor") {
-      if (!actorGroups.has(entry.ownerId)) {
-        actorGroups.set(entry.ownerId, []);
-      }
-      actorGroups.get(entry.ownerId).push(entry.updateData);
-    } else if (entry.ownerType === "world") {
-      worldUpdates.push(entry.updateData);
-    }
-  }
-
-  let appliedCount = 0;
-  for (const [actorId, actorUpdates] of actorGroups.entries()) {
-    const actor = game.actors.get(actorId);
-    if (!actor || !actorUpdates.length) continue;
-    await actor.updateEmbeddedDocuments("Item", actorUpdates);
-    appliedCount += actorUpdates.length;
-  }
-
-  if (worldUpdates.length) {
-    await Item.updateDocuments(worldUpdates);
-    appliedCount += worldUpdates.length;
-  }
-
-  return appliedCount;
+  return applySkillIdentityUpdates(updates, {
+    getActor: (actorId) => game.actors.get(actorId),
+    getToken: (sceneId, tokenId) =>
+      game.scenes?.get(sceneId)?.tokens?.get(tokenId),
+    updateWorldItems: (worldUpdates) => Item.updateDocuments(worldUpdates),
+  });
 }
 
 /**
@@ -143,6 +123,7 @@ export default class CPRSkillIdentityRepair extends HandlebarsApplicationMixin(
       {
         actors: game.actors.contents,
         items: game.items.contents,
+        scenes: game.scenes?.contents ?? [],
       },
       {
         localize: (key) => SystemUtils.Localize(key),
@@ -197,8 +178,18 @@ export default class CPRSkillIdentityRepair extends HandlebarsApplicationMixin(
       }
 
       const suggestionText = record.suggestions.map((s) => s.name).join(", ");
+      const tokenOwnerLabel = SystemUtils.Localize(
+        "CPR.skillIdentityRepair.tokenOwner",
+      );
+      let ownerSubtitle = record.ownerDocumentType ?? "";
+      if (record.ownerType === "token") {
+        ownerSubtitle = record.ownerDocumentType
+          ? `${tokenOwnerLabel} · ${record.ownerDocumentType}`
+          : tokenOwnerLabel;
+      }
       return {
         ...record,
+        ownerSubtitle,
         selectedTarget,
         statusLabel: SystemUtils.Localize(
           STATUS_LABELS[record.status] ?? STATUS_LABELS["custom-or-unknown"],
