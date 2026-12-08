@@ -4,13 +4,12 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/gear/glow_paint.svg
 name: Spray Paint
 ownership:
-  L5BVRBGb798QfKk9: 3
   default: 0
 sort: 0
 system:
@@ -37,7 +36,6 @@ system:
     market: 20
   providesHardening: false
   revealed: true
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 353

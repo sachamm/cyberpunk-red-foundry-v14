@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/gear/antismog_breathing_mask.svg
 name: Anti-Smog Breathing Mask
@@ -23,6 +23,7 @@ system:
       <p>Airborne toxin filter.</p>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

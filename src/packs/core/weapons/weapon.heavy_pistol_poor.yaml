@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol_poor.svg
 name: Heavy Pistol (Poor)
@@ -45,6 +45,7 @@ system:
   handsReq: 1
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installedItems:
     allowed: true
     allowedTypes:
@@ -55,7 +56,6 @@ system:
     usedSlots: 0
   isRanged: true
   magazine:
-    ammoData: null
     max: 8
     value: 0
   price:

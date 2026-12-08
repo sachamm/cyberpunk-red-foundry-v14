@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: lfmDBb1QqtUGQaJA
+      - _id: WXHbUA7Lw7h6PNf2
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_upgrades.Item.BC8S1sdK0QGdyHNC
           coreVersion: "13.351"
-          createdTime: 1783963722922
+          createdTime: 1796583123637
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: 62fniNbymaXTm4QO
-          modifiedTime: 1783963722922
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: systems/cyberpunk-red-core/icons/compendium/upgrades/smartgun_link.svg
         name: Smartgun Link
@@ -68,26 +68,15 @@ flags:
           isElectronic: true
           isRanged: false
           magazine:
-            ammoData: null
             max: 0
             value: 0
           modifiers:
-            Wardrobe & Style:
-              isSituational: false
-              onByDefault: false
-              type: modifier
-              value: null
             attackmod:
               isSituational: false
               onByDefault: false
               type: modifier
               value: 1
             bodySp:
-              isSituational: false
-              onByDefault: false
-              type: modifier
-              value: null
-            cool:
               isSituational: false
               onByDefault: false
               type: modifier
@@ -140,9 +129,9 @@ flags:
           revealed: true
           rof: 1
           size: 2
-          source:
-            book: Core
-            page: 344
+          sources:
+            - book: Core
+              page: 344
           type: weapon
           unarmedAutomaticCalculation: true
           usage: toggled
@@ -197,12 +186,11 @@ system:
       - itemUpgrade
       - ammo
     list:
-      - lfmDBb1QqtUGQaJA
+      - WXHbUA7Lw7h6PNf2
     slots: 2
     usedSlots: 2
   isRanged: true
   magazine:
-    ammoData: null
     max: 8
     value: 0
   price:

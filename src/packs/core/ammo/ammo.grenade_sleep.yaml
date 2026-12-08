@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/ammo/grenade_sleep.svg
 name: Grenade (Sleep)
@@ -30,6 +30,7 @@ system:
       </p>
       <blockquote><p>Does not affect inorganic targets.</p></blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

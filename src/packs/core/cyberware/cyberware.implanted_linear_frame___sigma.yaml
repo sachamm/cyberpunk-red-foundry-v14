@@ -50,8 +50,8 @@ effects:
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: >-
   systems/cyberpunk-red-core/icons/compendium/cyberware/implanted_linearframe_sigma.svg
@@ -113,7 +113,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:
@@ -122,7 +121,6 @@ system:
   revealed: true
   rof: 1
   size: 0
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 367

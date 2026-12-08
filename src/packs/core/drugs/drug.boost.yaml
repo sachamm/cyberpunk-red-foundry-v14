@@ -94,8 +94,8 @@ effects:
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/drugs/boost.svg
 name: Boost
@@ -128,6 +128,7 @@ system:
       </ul>
   equipped: owned
   favorite: false
+  ignoredByBrowser: false
   price:
     market: 50
   revealed: true

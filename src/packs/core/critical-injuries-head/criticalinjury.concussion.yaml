@@ -50,8 +50,8 @@ effects:
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/concussion.svg
 name: Concussion
@@ -64,6 +64,7 @@ system:
     value: |
       <p>-2 to every action.</p>
   favorite: false
+  ignoredByBrowser: false
   location: head
   quickFix:
     dvFirstAid: 13

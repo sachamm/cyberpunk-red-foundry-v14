@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: icons/svg/item-bag.svg
 name: Fashionware (7 Option Slots)
@@ -39,6 +39,7 @@ system:
     static: 0
   ignoreArmorPercent: 50
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: true
@@ -53,7 +54,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:

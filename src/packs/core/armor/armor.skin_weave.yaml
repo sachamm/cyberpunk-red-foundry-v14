@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/skin_weave.svg
 name: Skin Weave
@@ -33,6 +33,7 @@ system:
   headLocation:
     ablation: 0
     sp: 7
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:

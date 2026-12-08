@@ -21,6 +21,19 @@ export default {
     environment: "node",
     include: ["tests/unit/**/*.test.js"],
     setupFiles: ["tests/unit/setup.js"],
+    // devMode.js is generated into the build output by gulp (see gulp/build.mjs)
+    // and does not exist in src/, so imports of it from the MigrationRunner
+    // chain cannot resolve in unit tests. Redirect them to a stub.
+    // The pattern must match the whole specifier: with a RegExp find, Vite
+    // only replaces the matched portion, so /devMode\.js$/ would leave the
+    // relative prefix behind and produce an unresolvable hybrid path.
+    alias: [
+      {
+        find: /^.+devMode\.js$/,
+        replacement: new URL("./tests/unit/stubs/dev-mode.js", import.meta.url)
+          .pathname,
+      },
+    ],
     coverage: {
       provider: "v8",
       include: ["src/modules/**/*.js"],

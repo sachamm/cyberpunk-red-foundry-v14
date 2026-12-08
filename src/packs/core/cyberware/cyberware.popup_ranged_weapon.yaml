@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/popup_ranged_weapon.svg
 name: Popup Ranged Weapon
@@ -45,6 +45,7 @@ system:
     static: 7
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: clinic
   installedItems:
     allowed: true
@@ -59,7 +60,6 @@ system:
   isRanged: true
   isWeapon: true
   magazine:
-    ammoData: null
     max: 12
     value: 0
   price:

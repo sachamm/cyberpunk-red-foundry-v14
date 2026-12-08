@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/vehicles/airplane.svg
 name: AV-9 Super Aerodyne
@@ -26,6 +26,7 @@ system:
         <p><strong>Moto Rank Required:</strong> 9</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installedItems:
     allowed: true
     allowedTypes:

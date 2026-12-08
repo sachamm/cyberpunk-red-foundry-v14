@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/ammo/grenade_smoke.svg
 name: Grenade (Smoke)
@@ -26,6 +26,7 @@ system:
         <p>Tasks obscured by smoke have a <strong>-4 penalty</strong>.</p>
       </blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

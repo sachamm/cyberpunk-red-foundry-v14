@@ -1,0 +1,73 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+// The devMode.js import in the MigrationRunner chain is aliased to a stub in
+// vitest.config.js (the real module is generated into the build output by gulp
+// and does not exist in src/).
+import MigrationRunner from "../../src/modules/system/migrate/migration.js";
+
+/**
+ * Test MigrationRunner's migration-class selection against the real script
+ * registry: which scripts run for a given data model stamp. The parse/classify
+ * helpers it builds on are covered in data-model-version.test.js; this pins
+ * the selection boundary itself (strictly-after the from-version) and the
+ * lost-stamp wiring, which otherwise only has end-to-end browser coverage.
+ */
+
+const selectedVersions = (runner) =>
+  runner.filterMigrationClasses().map((Migration) => Migration.version);
+
+// Point the shim's settings stub at a specific dataModelVersion stamp.
+const withStamp = (raw) => {
+  vi.spyOn(game.settings, "get").mockImplementation((_system, key) =>
+    key === "dataModelVersion" ? raw : false,
+  );
+};
+
+describe("MigrationRunner.filterMigrationClasses", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    delete game.actors;
+    delete game.items;
+  });
+
+  it("selects strictly after the stamped version (38 -> 39..52, never 38)", () => {
+    withStamp("38");
+    const versions = selectedVersions(new MigrationRunner());
+    expect(versions).toEqual([
+      39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+    ]);
+    // The sharp boundary: a `>=` regression would silently pull script 038 in.
+    expect(versions).not.toContain(38);
+    expect(versions).toContain(39);
+  });
+
+  it("selects strictly after the minimum supported version (34 -> 35..52)", () => {
+    withStamp("34");
+    const versions = selectedVersions(new MigrationRunner());
+    expect(versions).toEqual([
+      35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+    ]);
+    expect(versions).not.toContain(34);
+    expect(versions).toContain(35);
+  });
+
+  it("selects nothing for a world already at the latest version (52)", () => {
+    withStamp("52");
+    expect(selectedVersions(new MigrationRunner())).toEqual([]);
+  });
+
+  it("migrates a lost-stamp world with content from the assumed floor", () => {
+    // The shim's settings stub returns false (unparseable) by default: a lost
+    // stamp. With content present, classification assumes the floor version.
+    game.actors = { size: 1 };
+    game.items = { size: 1 };
+    const versions = selectedVersions(new MigrationRunner());
+    expect(versions).toEqual([
+      39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+    ]);
+  });
+
+  it("selects nothing for a lost-stamp world without content", () => {
+    expect(selectedVersions(new MigrationRunner())).toEqual([]);
+  });
+});

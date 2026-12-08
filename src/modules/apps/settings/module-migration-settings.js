@@ -62,8 +62,9 @@ export default class ModuleMigrationSettings extends HandlebarsApplicationMixin(
     const modules = {};
     const compendiaTypes = ["Actor", "Item", "Scene"];
 
-    // Gather modules with relevant compendia.
+    // Gather modules with relevant compendia, excluding ignored modules.
     game.modules.forEach((module) => {
+      if (CPR.migrationIgnoredModules.includes(module.id)) return;
       const filteredPacks = module.packs.filter((p) =>
         compendiaTypes.includes(p.type),
       );

@@ -27,6 +27,7 @@
     "test:playwright": "node tools/playwright/bin/run-tests.mjs",
     "playwright:serve": "node tools/playwright/bin/serve.mjs",
     "generate-schemas": "node tools/playwright/bin/generate-schemas.mjs",
+    "build:synthetic-fixture": "node tools/playwright/bin/build-synthetic-world.mjs",
     "playwright:install": "npx playwright install chromium",
     "watch": "npx gulp watch",
     "prepare": "husky",

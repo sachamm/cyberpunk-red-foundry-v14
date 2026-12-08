@@ -15,15 +15,19 @@ const { renderTemplate } = foundry.applications.handlebars;
  * @param {string} message - the (already-localized) message to display; may contain HTML
  * @param {object} [options]
  * @param {string} [options.title] - the (already-localized) window title
+ * @param {object} [options.yes] - optional overrides for the confirm button (e.g. `{ label, icon }`)
+ * @param {object} [options.no] - optional overrides for the cancel button (e.g. `{ label, icon }`)
  * @returns {Promise<boolean>} true if confirmed; false if declined or dismissed
  */
-export async function cprConfirm(message, { title } = {}) {
+export async function cprConfirm(message, { title, yes, no } = {}) {
   const confirmed = await DialogV2.confirm({
     window: {
       title: title ?? SystemUtils.Localize("CPR.global.generic.title"),
     },
     classes: ["cpr", "cpr-dialog"],
     content: `<div class="cpr-dialog-message">${message}</div>`,
+    ...(yes ? { yes } : {}),
+    ...(no ? { no } : {}),
     rejectClose: false,
     modal: true,
   });

@@ -4,26 +4,26 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
     cprInstallTree:
-      - _id: bxa6F7fNvkFKy20y
+      - _id: M65R71EhVdhQLIUr
         _stats:
           compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.QsssoeIdaueepWxp
           coreVersion: "13.351"
-          createdTime: 1785101138109
+          createdTime: 1796583139285
           duplicateSource: null
           exportSource: null
-          lastModifiedBy: aeZ1eHbUQsohUjKc
-          modifiedTime: 1785101138109
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1796583192715
           systemId: cyberpunk-red-core
           systemVersion: DUMMY_VALUE
         effects: []
         flags:
           cyberpunk-red-core:
             _migration:
-              current: 42
-              previous: "41"
+              current: 50
+              previous: "42"
         folder: null
         img: systems/cyberpunk-red-core/icons/compendium/cyberware/meatfoot.svg
         name: Meat Foot
@@ -71,7 +71,6 @@ flags:
           isRanged: false
           isWeapon: false
           magazine:
-            ammoData: null
             max: 0
             value: 0
           price:
@@ -80,7 +79,6 @@ flags:
           revealed: true
           rof: 1
           size: 0
-          source: null
           sources:
             - book: Cyberpunk RED
               page: 364
@@ -139,7 +137,7 @@ system:
     allowedTypes:
       - cyberware
     list:
-      - bxa6F7fNvkFKy20y
+      - M65R71EhVdhQLIUr
     slots: 1
     usedSlots: 0
   isElectronic: false
@@ -147,7 +145,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:
@@ -156,7 +153,6 @@ system:
   revealed: true
   rof: 1
   size: 0
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 364

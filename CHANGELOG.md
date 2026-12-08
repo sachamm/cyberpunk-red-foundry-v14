@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+## Version 1.1.0-alpha.1
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.0: migration wizard module management, recovery for worlds whose data model version stamp was lost, migration fixes (036, 041, 044, 049), a reach-interactable setup race fix, item description cleanups, localization updates, and build-system updates.
+- Keep the bundled DLC content instead of upstream's recommendation to install the separate `cyberpunk-red-dlc` module.
+
 ### New Features
 
 - Add a GM-only Historical Skill Identity Repair settings tool (#21) to audit unresolved or custom-looking historical skills, preview explicit per-record built-in mappings, reject conflicting provenance, preserve names/IDs/levels/effects/formula keys, record manual confirmation, and undo repair-added metadata.
@@ -13,6 +20,10 @@
 - Preserve proven built-in skill identity across translated display names so legacy and translated effect/formula keys work without double counting (#21). Migration 52 backfills only source-proven identities; ambiguous older records remain unchanged and are reported for review.
 - Re-enable disabled effects when an item sheet changes usage from toggled to always-on, for both world and actor-owned items (#18).
 - Stop explicit recursive uninstallation at item-type boundaries, preserving a Cyberdeck's installed programs and upgrades when removing it from cyberware (#19).
+
+### Testing
+
+- Pass all 380 unit tests, including upstream's new MigrationRunner selection tests extended to fork migrations 51 and 52. The licensed Foundry browser suite was not run for this preview.
 
 ## Version 1.0.0
 
@@ -110,10 +121,11 @@
 - Wait for nested cyberware deletion to complete before checking that the items were removed.
 - Validate all 482 browser cases on Foundry 14.370, including focused reruns of failed cases.
 
-## Version 0.93
+## Version 0.93.0
 
 ### Action Needed
 
+- **We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.**
 - The `/red` chat command has been removed. Use the `red` die modifier instead — e.g. `/r 1d10red`
 - `Big Knucks` now use `Melee Weapon` as their skill (not `Brawling`), we have intentionally not updated `Big Knucks` weapons on character/in world to avoid unexpected changes. GMs are advised to discuss the changes with players before manually correcting this error on actor sheets or replacing the item.
 
@@ -129,7 +141,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Add Foundry v13 Support
 - Remove Foundry v12 Support
 - Remove all non-core compendia.
-  - These compendia have been moved to the `cyberpunk-red-dlc` module
+  - These compendia have been moved to the `cyberpunk-red-dlc` module. [Manifest Link](https://gitlab.com/api/v4/projects/74606311/packages/generic/cyberpunk-red-dlc/latest/module.json)
 - Transition ammo icons from `.png` to `.svg`
 - Add a document browser for items and actors: search and filter the world and enabled compendia in one window, then click to open or drag to copy onto a sheet
   - Players get a shopping cart: add items, choose which owned actor to buy for, and check out — spending the character's wealth and logging the purchase to chat
@@ -199,6 +211,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Audiovox should no longer have it's active effect revert back to `Accounting` when added from the compendium to an actor without the `Play Instrument (Singing) skill
 - Fix program damage row labels on the item sheet showing an unsubstituted {programType} placeholder instead of the damage target (e.g. "Damage to Netrunner")
 - Fix the static humanity loss row label on the cyberware item sheet showing an unsubstituted {loss} placeholder instead of "Static Humanity Loss"
+- Fix worlds with a missing or lost data model version stamp silently skipping all migrations. They now migrate from the 0.92.4 baseline, and the stamp is recorded atomically with a successful migration
 
 ### Changes
 
