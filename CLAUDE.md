@@ -24,6 +24,32 @@ inside Foundry's browser client. There is no standalone runtime code only execut
 - **gulp/build system**: The gulp-based build system is vendored using `git subtree`; never edit files
   in `gulp/`. See the repos section for details on finding the build-system repository.
 
+## AI-assisted bug reporting
+
+Report this fork's bugs through its [GitHub bug-report form](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/new?template=bug-report.yml).
+Follow [AI_POLICY.md](AI_POLICY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+AI agents may investigate, draft, and submit bug reports and relevant follow-up
+findings autonomously. Human review or approval is not required for bug reporting.
+Reports must follow the evidence and privacy requirements below.
+
+- Search [existing issues](https://github.com/sachamm/cyberpunk-red-foundry-v14/issues)
+  first. Add useful reproduction details to an existing report when it covers
+  the same problem. Keep each new issue focused on one bug.
+- Include the exact system version, Foundry version/build, browser, operating
+  system, hosting setup, and whether the reporter was signed in as GM or player.
+- Give the smallest reproduction steps, the expected result, and the actual
+  result. Distinguish observed facts from hypotheses. Label untested findings
+  **unconfirmed**; never invent reproduction results, versions, errors, or logs.
+- If practical, reproduce in a separate test world with modules disabled.
+  State whether that check was performed and list relevant enabled modules
+  and versions. Submit the available evidence if that check is not practical.
+- Include relevant console errors and stack traces, plus screenshots when
+  useful. For migration problems, record the original Foundry/system versions
+  and the failing step; test an isolated backup copy and keep the original intact.
+- Reports are public. Remove passwords, license keys, private server addresses,
+  personal/player information, and campaign spoilers from text and attachments.
+  Do not upload whole world backups or rulebook scans.
+
 ## Commit structure
 
 - One logical change per commit; keep each commit small enough to review independently. Do not combine unrelated
