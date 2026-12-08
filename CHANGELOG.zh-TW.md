@@ -22,7 +22,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Add Foundry v13 Support
 - Remove Foundry v12 Support
 - Remove all non-core compendia.
-  - These compendia have been moved to the `cyberpunk-red-dlc` module
+  - These compendia have been moved to the `cyberpunk-red-dlc` module. [Manifest Link](https://gitlab.com/api/v4/projects/74606311/packages/generic/cyberpunk-red-dlc/latest/module.json)
 - Transition ammo icons from `.png` to `.svg`
 - Add a document browser for items and actors: search and filter the world and enabled compendia in one window, then click to open or drag to copy onto a sheet
   - Players get a shopping cart: add items, choose which owned actor to buy for, and check out — spending the character's wealth and logging the purchase to chat
