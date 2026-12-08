@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+## Version 1.1.0-alpha.1
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.0: migration wizard module management, recovery for worlds whose data model version stamp was lost, migration fixes (036, 041, 044, 049), a reach-interactable setup race fix, item description cleanups, localization updates, and build-system updates.
+- Keep the bundled DLC content instead of upstream's recommendation to install the separate `cyberpunk-red-dlc` module.
+
 ### New Features
 
 - Add a GM-only Historical Skill Identity Repair settings tool (#21) to audit unresolved or custom-looking historical skills, preview explicit per-record built-in mappings, reject conflicting provenance, preserve names/IDs/levels/effects/formula keys, record manual confirmation, and undo repair-added metadata.
@@ -13,6 +20,10 @@
 - Preserve proven built-in skill identity across translated display names so legacy and translated effect/formula keys work without double counting (#21). Migration 52 backfills only source-proven identities; ambiguous older records remain unchanged and are reported for review.
 - Re-enable disabled effects when an item sheet changes usage from toggled to always-on, for both world and actor-owned items (#18).
 - Stop explicit recursive uninstallation at item-type boundaries, preserving a Cyberdeck's installed programs and upgrades when removing it from cyberware (#19).
+
+### Testing
+
+- Pass all 380 unit tests, including upstream's new MigrationRunner selection tests extended to fork migrations 51 and 52. The licensed Foundry browser suite was not run for this preview.
 
 ## Version 1.0.0
 
