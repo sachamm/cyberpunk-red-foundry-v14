@@ -49,8 +49,8 @@ effects:
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/internal_agent.svg
 name: Internal Agent
@@ -89,6 +89,7 @@ system:
     static: 3
   ignoreArmorPercent: 50
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: false
@@ -102,7 +103,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:

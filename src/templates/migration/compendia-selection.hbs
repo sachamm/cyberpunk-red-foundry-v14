@@ -27,7 +27,18 @@
       {{else}}
         <li class="dialog-item module-choices">
           {{#each packModules as |modData id|}}
-            <label class="{{#if modData.selected}}text-pill{{/if}}" data-action="togglePackSelection">
+            <label
+              class="{{#if modData.selected}}text-pill{{/if}}{{#unless modData.active}} inactive-module{{/unless}}"
+              data-action="togglePackSelection"
+              data-module-id="{{id}}"
+              data-module-active="{{modData.active}}"
+            >
+              {{#unless modData.active}}
+                <i
+                  class="fa-solid fa-triangle-exclamation inactive-module-warning"
+                  data-tooltip="{{localize "CPR.migration.app.inactiveModuleTooltip"}}"
+                ></i>
+              {{/unless}}
               {{modData.title}}
               <input class="toggle" type="checkbox" name="moduleChoices" value="{{id}}" {{checked modData.selected}}/>
             </label>
@@ -39,6 +50,23 @@
           {{localize "CPR.migration.app.saveCompendiaSelection"}}
           <input class="toggle" type="checkbox" name="saveSelection" checked/>
         </label>
+      </li>
+      <li class="dialog-item dialog-item-footer module-management-row">
+        <button
+          type="button"
+          class="module-management-button{{#if hasInactiveModules}} has-inactive-modules{{/if}}"
+          data-action="openModuleManagement"
+          {{#if hasInactiveModules}}data-tooltip="{{localize "CPR.migration.app.inactiveModulesButtonTooltip"}}"{{/if}}
+        >
+          <i class="fa-solid fa-cubes"></i>
+          {{localize "CPR.migration.buttons.moduleManagement"}}
+          {{#if hasInactiveModules}}
+            <span class="inactive-modules-badge">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              {{localize "CPR.migration.app.inactiveModulesNotice"}}
+            </span>
+          {{/if}}
+        </button>
       </li>
   </ol>
 </form>

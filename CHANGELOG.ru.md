@@ -2,12 +2,13 @@
 
 # Журнал изменений
 
-## Version 0.93
+## Version 0.93.0
 
 ### Требует внимания
 
 - The `/red` chat command has been removed. Use the `red` die modifier instead — e.g. `/r 1d10red`
 - `Big Knucks` now use `Melee Weapon` as their skill (not `Brawling`), we have intentionally not updated `Big Knucks` weapons on character/in world to avoid unexpected changes. GMs are advised to discuss the changes with players before manually correcting this error on actor sheets or replacing the item.
+- We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.
 
 #### Weapons & Ammo That Cannot Crit
 
@@ -21,7 +22,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Add Foundry v13 Support
 - Remove Foundry v12 Support
 - Remove all non-core compendia.
-  - These compendia have been moved to the `cyberpunk-red-dlc` module
+  - These compendia have been moved to the `cyberpunk-red-dlc` module. [Manifest Link](https://gitlab.com/api/v4/projects/74606311/packages/generic/cyberpunk-red-dlc/latest/module.json)
 - Transition ammo icons from `.png` to `.svg`
 - Add a document browser for items and actors: search and filter the world and enabled compendia in one window, then click to open or drag to copy onto a sheet
   - Players get a shopping cart: add items, choose which owned actor to buy for, and check out — spending the character's wealth and logging the purchase to chat
@@ -82,6 +83,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Audiovox should no longer have it's active effect revert back to `Accounting` when added from the compendium to an actor without the \`Play Instrument (Singing) skill
 - Fix program damage row labels on the item sheet showing an unsubstituted {programType} placeholder instead of the damage target (e.g. "Damage to Netrunner")
 - Fix the static humanity loss row label on the cyberware item sheet showing an unsubstituted {loss} placeholder instead of "Static Humanity Loss"
+- Fix worlds with a missing or lost data model version stamp silently skipping all migrations. They now migrate from the 0.92.4 baseline, and the stamp is recorded atomically with a successful migration
 
 ### Изменения
 

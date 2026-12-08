@@ -32,7 +32,7 @@ export default class LoadableSchema extends CPRSystemDataModel {
               path: "loadable",
               reason: "This data now exists in installedItems.list",
             },
-            nullable: true,
+            required: false,
           },
         ),
       }),

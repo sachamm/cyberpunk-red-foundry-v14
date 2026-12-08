@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/dartgun.svg
 name: Dartgun
@@ -41,6 +41,7 @@ system:
     static: 2
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: clinic
   installedItems:
     allowed: true
@@ -54,7 +55,6 @@ system:
   isRanged: true
   isWeapon: true
   magazine:
-    ammoData: null
     max: 1
     value: 0
   price:

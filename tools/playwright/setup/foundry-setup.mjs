@@ -299,7 +299,17 @@ async function createAndLaunchWorld(page, worldId, config) {
  * license -> EULA -> decline data-sharing -> setup.
  */
 export async function reachInteractableSetup(page, config) {
-  await page.goto(`${config.url}/setup`, { waitUntil: "domcontentloaded" });
+  await page
+    .waitForLoadState("domcontentloaded", { timeout: SHORT })
+    .catch(() => {});
+  try {
+    await page.goto(`${config.url}/setup`, { waitUntil: "domcontentloaded" });
+  } catch {
+    await page
+      .waitForLoadState("domcontentloaded", { timeout: SHORT })
+      .catch(() => {});
+    await page.goto(`${config.url}/setup`, { waitUntil: "domcontentloaded" });
+  }
   await recoverNoActiveGameSession(page);
   await satisfySetupGates(page, config);
 }

@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/upgrades/shotgun_underbarrel.svg
 name: Shotgun Underbarrel
@@ -42,6 +42,7 @@ system:
   handsReq: 0
   ignoreArmorPercent: 0
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installLocation: mall
   installedItems:
     allowed: true
@@ -54,26 +55,15 @@ system:
   isElectronic: false
   isRanged: true
   magazine:
-    ammoData: null
     max: 2
     value: 0
   modifiers:
-    Wardrobe & Style:
-      isSituational: false
-      onByDefault: false
-      type: modifier
-      value: null
     attackmod:
       isSituational: false
       onByDefault: false
       type: modifier
       value: null
     bodySp:
-      isSituational: false
-      onByDefault: false
-      type: modifier
-      value: null
-    cool:
       isSituational: false
       onByDefault: false
       type: modifier

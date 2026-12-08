@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_basic.svg
 name: Heavy Pistol (Basic)
@@ -23,6 +23,7 @@ system:
     value: |
       <p>Basic ammo, nothing special.</p>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

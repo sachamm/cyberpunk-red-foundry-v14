@@ -2,12 +2,14 @@ _id: sY7vqDUKRB88Lz0t
 _key: "!items!sY7vqDUKRB88Lz0t"
 effects: []
 flags:
-  cyberpunk-red-core: {}
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/cyberware/standard_bodysculpt.svg
 name: Standard Bodysculpt
 ownership:
-  L5BVRBGb798QfKk9: 3
   default: 0
 sort: 0
 system:
@@ -56,7 +58,6 @@ system:
   isRanged: false
   isWeapon: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:
@@ -65,7 +66,6 @@ system:
   revealed: true
   rof: 1
   size: 0
-  source: null
   sources:
     - book: Cyberpunk RED
       page: 227

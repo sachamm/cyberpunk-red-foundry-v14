@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 33
-      previous: "24"
+      current: 50
+      previous: "33"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/default/Default_Skill.svg
 name: Language (Pama-Nyungan)
@@ -20,6 +20,7 @@ system:
     value: ""
   difficulty: typical
   favorite: false
+  ignoredByBrowser: false
   level: 4
   skillType: language
   sources:

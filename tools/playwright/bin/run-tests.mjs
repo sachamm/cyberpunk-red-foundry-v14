@@ -36,6 +36,19 @@ if (build.status !== 0) {
   process.exit(build.status ?? 1);
 }
 
+if (process.env.CI_JOB_TOKEN && process.env.CI_API_V4_URL) {
+  // it seemed like a good idea to make this a stand-alone script
+  const fetchFixtures = run(
+    "node tools/playwright/bin/fetch-secure-files.mjs",
+    {
+      stdio: "inherit",
+    },
+  );
+  if (fetchFixtures.status !== 0) {
+    process.exit(fetchFixtures.status ?? 1);
+  }
+}
+
 const env = { ...process.env };
 delete env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS;
 

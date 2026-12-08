@@ -339,12 +339,16 @@ Hooks.once("ready", async () => {
 
   // Handle Migration.
   const MR = game.cpr.MigrationRunner;
-  // If no migrations needed, return;
+  if (game.system.version !== settings.get(game.system.id, "systemVersion")) {
+    await settings.set(game.system.id, "systemVersion", game.system.version);
+  }
+  if (MR.stampClassification.action === "stamp-latest") {
+    await MR.recordLatestDataModelVersion();
+    return;
+  }
   if (!MR.needsMigration) return;
-  // `migrateWorld` returns true on successful migration
-  let migrationSuccess = false;
   try {
-    migrationSuccess = await MR.migrateWorld();
+    await MR.migrateWorld();
   } catch (error) {
     MR.error = new MigrationError(
       {},
@@ -354,17 +358,6 @@ Hooks.once("ready", async () => {
     await MR.app.setCurrentPhase("error");
     LOGGER.error(error);
     await MR.app.setCurrentPhase("end");
-  }
-
-  if (migrationSuccess) {
-    await settings.set(
-      game.system.id,
-      "dataModelVersion",
-      MR.newDataModelVersion,
-    );
-  }
-  if (game.system.version !== settings.get(game.system.id, "systemVersion")) {
-    await settings.set(game.system.id, "systemVersion", game.system.version);
   }
 });
 

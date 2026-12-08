@@ -18,13 +18,7 @@ export default class CharacterDataModel extends CPRSystemDataModel.mixin(
         includeSlots: false,
       }),
       {
-        improvementPoints: new fields.SchemaField(LedgerSchema.defineSchema(), {
-          deprecate: {
-            version: "0.91.0",
-            path: "character",
-            reason: "The ledger is now part of the character sheet",
-          },
-        }),
+        improvementPoints: new fields.SchemaField(LedgerSchema.defineSchema()),
         lifepath: new fields.SchemaField({
           aboutPeople: new fields.HTMLField({ initial: "" }),
           affectations: new fields.HTMLField({ initial: "" }),
@@ -55,6 +49,7 @@ export default class CharacterDataModel extends CPRSystemDataModel.mixin(
                 path: "character",
                 reason: "The extras are now part of the character sheet",
               },
+              required: false,
             },
           ),
           fashion: new fields.SchemaField({

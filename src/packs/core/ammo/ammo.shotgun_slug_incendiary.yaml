@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/ammo/shotgun_slug_incendiary.svg
 name: Shotgun Slug (Incendiary)
@@ -28,6 +28,7 @@ system:
       </p>
       <blockquote><p>Fire effects do not stack.</p></blockquote>
   favorite: false
+  ignoredByBrowser: false
   installLocation: mall
   overrides:
     autofire:

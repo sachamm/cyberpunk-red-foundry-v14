@@ -4,8 +4,8 @@ effects: []
 flags:
   cyberpunk-red-core:
     _migration:
-      current: 42
-      previous: "41"
+      current: 50
+      previous: "42"
 folder: null
 img: systems/cyberpunk-red-core/icons/compendium/weapons/BaseballBat_poor.svg
 name: Very Heavy Melee (Poor)
@@ -52,6 +52,7 @@ system:
   handsReq: 1
   ignoreArmorPercent: 50
   ignoreBelowSP: 0
+  ignoredByBrowser: false
   installedItems:
     allowed: false
     allowedTypes:
@@ -61,7 +62,6 @@ system:
     usedSlots: 0
   isRanged: false
   magazine:
-    ammoData: null
     max: 0
     value: 0
   price:
