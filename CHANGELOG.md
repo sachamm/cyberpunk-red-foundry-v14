@@ -6,9 +6,9 @@
 
 ### Action Needed
 
+- **We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.**
 - The `/red` chat command has been removed. Use the `red` die modifier instead — e.g. `/r 1d10red`
 - `Big Knucks` now use `Melee Weapon` as their skill (not `Brawling`), we have intentionally not updated `Big Knucks` weapons on character/in world to avoid unexpected changes. GMs are advised to discuss the changes with players before manually correcting this error on actor sheets or replacing the item.
-- We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.
 
 #### Weapons & Ammo That Cannot Crit
 
