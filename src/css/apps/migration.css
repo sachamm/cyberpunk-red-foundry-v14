@@ -13,11 +13,13 @@
   }
 
   .window-content {
-    overflow: auto;
+    overflow: hidden;
   }
 
   .migration-grid {
     height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto minmax(0, 1fr);
