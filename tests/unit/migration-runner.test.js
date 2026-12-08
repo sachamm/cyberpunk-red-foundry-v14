@@ -30,27 +30,29 @@ describe("MigrationRunner.filterMigrationClasses", () => {
     delete game.items;
   });
 
-  it("selects strictly after the stamped version (38 -> 39..50, never 38)", () => {
+  it("selects strictly after the stamped version (38 -> 39..52, never 38)", () => {
     withStamp("38");
     const versions = selectedVersions(new MigrationRunner());
-    expect(versions).toEqual([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]);
+    expect(versions).toEqual([
+      39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+    ]);
     // The sharp boundary: a `>=` regression would silently pull script 038 in.
     expect(versions).not.toContain(38);
     expect(versions).toContain(39);
   });
 
-  it("selects strictly after the minimum supported version (34 -> 35..50)", () => {
+  it("selects strictly after the minimum supported version (34 -> 35..52)", () => {
     withStamp("34");
     const versions = selectedVersions(new MigrationRunner());
     expect(versions).toEqual([
-      35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+      35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
     ]);
     expect(versions).not.toContain(34);
     expect(versions).toContain(35);
   });
 
-  it("selects nothing for a world already at the latest version (50)", () => {
-    withStamp("50");
+  it("selects nothing for a world already at the latest version (52)", () => {
+    withStamp("52");
     expect(selectedVersions(new MigrationRunner())).toEqual([]);
   });
 
@@ -60,7 +62,9 @@ describe("MigrationRunner.filterMigrationClasses", () => {
     game.actors = { size: 1 };
     game.items = { size: 1 };
     const versions = selectedVersions(new MigrationRunner());
-    expect(versions).toEqual([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]);
+    expect(versions).toEqual([
+      39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+    ]);
   });
 
   it("selects nothing for a lost-stamp world without content", () => {
