@@ -11,19 +11,6 @@
     "verified": 14,
     "maximum": 14
   },
-  "relationships": {
-    "requires": [],
-    "recommends": [
-      {
-        "id": "cyberpunk-red-dlc",
-        "type": "module",
-        "compatibility": {
-          "minimum": "v0.93.0.1",
-          "verified": "v0.93.0.1"
-        }
-      }
-    ]
-  },
   "authors": [
     {
       "name": "Sacha (v14 fork maintainer)",
