@@ -41,6 +41,46 @@ async function importActorFixture(page, actorId, fixtureData, fileName) {
   await expect(importer).toHaveCount(0);
 }
 
+async function createSceneViaUI(page, name) {
+  await openSidebarTab(page, "scenes");
+  await page.locator("#scenes button.create-entry").click();
+  const dialog = page.locator(".application.dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.locator('input[name="name"]').fill(name);
+  await dialog.locator('button[data-action="ok"]').click();
+  await expect(dialog).toHaveCount(0);
+  const closeBtn = page.locator('.scene-config [data-action="close"]');
+  if (await closeBtn.isVisible().catch(() => false)) {
+    await closeBtn.click();
+  }
+  await page.waitForFunction(
+    (sceneName) => Boolean(game.scenes.getName(sceneName)),
+    name,
+  );
+  return page.evaluate((sceneName) => game.scenes.getName(sceneName).id, name);
+}
+
+async function importSceneFixture(page, sceneId, fixtureData, fileName) {
+  await openSidebarTab(page, "scenes");
+  await page
+    .locator(`#scenes [data-entry-id="${sceneId}"]`)
+    .click({ button: "right" });
+  await page
+    .locator("#context-menu")
+    .getByText("Import Data", { exact: true })
+    .click();
+  const importer = page
+    .locator(".application")
+    .filter({ has: page.locator('input[type="file"]') });
+  await importer.locator('input[type="file"]').setInputFiles({
+    name: fileName,
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(fixtureData)),
+  });
+  await importer.locator('button[data-action="import"]').click();
+  await expect(importer).toHaveCount(0);
+}
+
 async function createSkillBonusGear(page, { name, modifiers }) {
   const itemId = await createItemViaUI(page, { type: "gear", name });
   const itemSheet = await expectSheetRendered(page, {
@@ -534,5 +574,441 @@ test("GM repair tool audits, previews, cancels, applies, rejects conflicts, pres
     coreSkillId: null,
     confirmation: null,
     firstAidMods: null,
+  });
+});
+
+test("GM repair tool audits, previews, cancels, applies, isolates, reloads, and undoes unlinked token-local skills", async ({
+  page,
+}) => {
+  test.setTimeout(240000);
+  await gotoReadyWorld(page);
+
+  const stamp = Date.now();
+  const baseActorId = await createActorViaUI(page, {
+    type: "mook",
+    name: `Token Base Mook ${stamp}`,
+  });
+  await closeDocSheet(page, { collection: "actors", id: baseActorId });
+
+  // Strip provenance from one shared built-in skill on the base actor so both
+  // the directory actor and unlinked tokens share an identical unresolved item ID.
+  const baseFixture = await page.evaluate((actorId) => {
+    const data = game.actors.get(actorId).toObject();
+    const paramedic = data.items.find(
+      (i) => i.type === "skill" && i.name === "Paramedic",
+    );
+    paramedic.name = "Sanitaeter";
+    paramedic.system.core = true;
+    paramedic.system.level = 2;
+    paramedic.flags ??= {};
+    paramedic.flags[game.system.id] ??= {};
+    delete paramedic.flags[game.system.id].coreSkillId;
+    delete paramedic._stats?.compendiumSource;
+    if (paramedic.flags.core) delete paramedic.flags.core.sourceId;
+    paramedic.flags.babele = { originalName: "Paramedic" };
+    return { data, sharedSkillId: paramedic._id };
+  }, baseActorId);
+
+  await importActorFixture(
+    page,
+    baseActorId,
+    baseFixture.data,
+    "token-base-mook.json",
+  );
+  await page.waitForFunction(
+    ({ id, skillId }) =>
+      game.actors.get(id).items.get(skillId)?.name === "Sanitaeter",
+    { id: baseActorId, skillId: baseFixture.sharedSkillId },
+  );
+
+  // Create a scene via UI and import two unlinked tokens + one linked token
+  // derived from the same base actor.
+  const sceneName = `Repair Token Scene ${stamp}`;
+  const sceneId = await createSceneViaUI(page, sceneName);
+
+  const sceneFixture = await page.evaluate(
+    ({ sId, aId, sharedSkillId }) => {
+      const scene = game.scenes.get(sId);
+      const baseActor = game.actors.get(aId);
+      const templateSkill = baseActor.items.get(sharedSkillId).toObject();
+
+      const tokenLocalSkillId = foundry.utils.randomID();
+      const tokenLocalSkill = foundry.utils.deepClone(templateSkill);
+      tokenLocalSkill._id = tokenLocalSkillId;
+      tokenLocalSkill.name = "Erste Hilfe";
+      tokenLocalSkill.system.core = true;
+      tokenLocalSkill.system.level = 4;
+      tokenLocalSkill.flags = {
+        babele: { originalName: "First Aid" },
+      };
+      delete tokenLocalSkill._stats?.compendiumSource;
+
+      const tokenCustomSkillId = foundry.utils.randomID();
+      const tokenCustomSkill = foundry.utils.deepClone(templateSkill);
+      tokenCustomSkill._id = tokenCustomSkillId;
+      tokenCustomSkill.name = "First Aid";
+      tokenCustomSkill.system.core = false;
+      tokenCustomSkill.system.level = 5;
+      tokenCustomSkill.flags = {};
+      delete tokenCustomSkill._stats?.compendiumSource;
+
+      const token1Id = foundry.utils.randomID();
+      const token2Id = foundry.utils.randomID();
+      const linkedTokenId = foundry.utils.randomID();
+
+      const sceneData = scene.toObject();
+      sceneData.tokens = [
+        {
+          _id: token1Id,
+          name: "Unlinked Doc Alpha",
+          actorId: aId,
+          actorLink: false,
+          x: 100,
+          y: 100,
+          delta: {
+            _id: foundry.utils.randomID(),
+            items: [tokenLocalSkill, tokenCustomSkill],
+          },
+        },
+        {
+          _id: token2Id,
+          name: "Unlinked Doc Beta",
+          actorId: aId,
+          actorLink: false,
+          x: 200,
+          y: 100,
+        },
+        {
+          _id: linkedTokenId,
+          name: "Linked Doc Gamma",
+          actorId: aId,
+          actorLink: true,
+          x: 300,
+          y: 100,
+        },
+      ];
+
+      return {
+        sceneData,
+        token1Id,
+        token2Id,
+        linkedTokenId,
+        tokenLocalSkillId,
+        tokenCustomSkillId,
+      };
+    },
+    {
+      sId: sceneId,
+      aId: baseActorId,
+      sharedSkillId: baseFixture.sharedSkillId,
+    },
+  );
+
+  await importSceneFixture(
+    page,
+    sceneId,
+    sceneFixture.sceneData,
+    "token-repair-scene.json",
+  );
+  await page.waitForFunction(
+    ({ sId, t1Id, localId }) =>
+      Boolean(
+        game.scenes.get(sId)?.tokens.get(t1Id)?.actor?.items.get(localId),
+      ),
+    {
+      sId: sceneId,
+      t1Id: sceneFixture.token1Id,
+      localId: sceneFixture.tokenLocalSkillId,
+    },
+  );
+
+  const tokenLocalKey = `token:${sceneId}:${sceneFixture.token1Id}:${sceneFixture.tokenLocalSkillId}`;
+  const tokenCustomKey = `token:${sceneId}:${sceneFixture.token1Id}:${sceneFixture.tokenCustomSkillId}`;
+  const token1SharedKey = `token:${sceneId}:${sceneFixture.token1Id}:${baseFixture.sharedSkillId}`;
+  const token2SharedKey = `token:${sceneId}:${sceneFixture.token2Id}:${baseFixture.sharedSkillId}`;
+  const baseSharedKey = `actor:${baseActorId}:${baseFixture.sharedSkillId}`;
+  const linkedPrefix = `token:${sceneId}:${sceneFixture.linkedTokenId}:`;
+
+  await page.evaluate(() => {
+    const app = new game.cpr.apps.CPRSkillIdentityRepair();
+    app.render(true);
+  });
+  const repairApp = page.locator("#cpr-skill-identity-repair");
+  await expect(repairApp).toBeVisible();
+
+  // 1. Verify token-local and token-shared records are discovered with scene/token keys
+  //    on default "Unresolved & Conflicts" tab, while linked tokens are deduplicated.
+  const tokenLocalRow = repairApp.locator(
+    `tr[data-record-key="${tokenLocalKey}"]`,
+  );
+  const token1SharedRow = repairApp.locator(
+    `tr[data-record-key="${token1SharedKey}"]`,
+  );
+  const token2SharedRow = repairApp.locator(
+    `tr[data-record-key="${token2SharedKey}"]`,
+  );
+  const baseSharedRow = repairApp.locator(
+    `tr[data-record-key="${baseSharedKey}"]`,
+  );
+
+  await expect(tokenLocalRow).toBeVisible();
+  await expect(tokenLocalRow).toContainText("Unlinked Doc Alpha");
+  await expect(tokenLocalRow).toContainText(sceneName);
+  await expect(tokenLocalRow).toContainText("Erste Hilfe");
+  await expect(tokenLocalRow).toContainText("babele.originalName: First Aid");
+  await expect(
+    tokenLocalRow.locator(`select[data-record-key="${tokenLocalKey}"]`),
+  ).toHaveValue("");
+
+  await expect(token1SharedRow).toBeVisible();
+  await expect(token2SharedRow).toBeVisible();
+  await expect(baseSharedRow).toBeVisible();
+  await expect(
+    repairApp.locator(`tr[data-record-key^="${linkedPrefix}"]`),
+  ).toHaveCount(0);
+
+  // 2. Preview & cancel on the token-local skill -> zero mutations.
+  await tokenLocalRow
+    .locator(`select[data-record-key="${tokenLocalKey}"]`)
+    .selectOption(FIRST_AID_ID);
+  await repairApp.locator('[data-action="preview"]').click();
+  await expect(repairApp.locator('[data-repair-preview="true"]')).toBeVisible();
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${tokenLocalKey}"]`),
+  ).toContainText("First Aid");
+  await repairApp.locator('[data-action="cancelPreview"]').click();
+  await expect(repairApp.locator('[data-repair-banner="info"]')).toBeVisible();
+
+  const afterCancel = await page.evaluate(
+    ({ sId, t1Id, localId }) =>
+      game.scenes.get(sId).tokens.get(t1Id).actor.items.get(localId).flags[
+        game.system.id
+      ]?.coreSkillId ?? null,
+    {
+      sId: sceneId,
+      t1Id: sceneFixture.token1Id,
+      localId: sceneFixture.tokenLocalSkillId,
+    },
+  );
+  expect(afterCancel).toBeNull();
+
+  // 3. Switch to "All Skills" to confirm token-local custom skill is discoverable
+  //    (and defaults to leave unchanged) and linked token stays deduplicated.
+  await repairApp.locator('[data-action="setScope"][data-scope="all"]').click();
+  const tokenCustomRow = repairApp.locator(
+    `tr[data-record-key="${tokenCustomKey}"]`,
+  );
+  await expect(tokenCustomRow).toBeVisible();
+  await expect(
+    tokenCustomRow.locator(`select[data-record-key="${tokenCustomKey}"]`),
+  ).toHaveValue("");
+  await expect(
+    repairApp.locator(`tr[data-record-key^="${linkedPrefix}"]`),
+  ).toHaveCount(0);
+
+  // 4. Map ONLY token 1's token-local skill (First Aid) and token 1's shared skill (Paramedic);
+  //    leave base actor, sibling token 2, and token 1's custom skill unchanged.
+  await repairApp
+    .locator(`select[data-record-key="${tokenLocalKey}"]`)
+    .selectOption(FIRST_AID_ID);
+  await repairApp
+    .locator(`select[data-record-key="${token1SharedKey}"]`)
+    .selectOption(PARAMEDIC_ID);
+
+  await repairApp.locator('[data-action="preview"]').click();
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${tokenLocalKey}"]`),
+  ).toBeVisible();
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${token1SharedKey}"]`),
+  ).toBeVisible();
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${tokenCustomKey}"]`),
+  ).toHaveCount(0);
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${token2SharedKey}"]`),
+  ).toHaveCount(0);
+  await expect(
+    repairApp.locator(`tr[data-preview-record="${baseSharedKey}"]`),
+  ).toHaveCount(0);
+
+  await repairApp.locator('[data-action="apply"]').click();
+  await expect(
+    repairApp.locator('[data-repair-banner="success"]'),
+  ).toBeVisible();
+
+  // 5. Reload and verify persistence + strict isolation from directory actor and sibling token.
+  await reloadReadyWorld(page);
+
+  const postReload = await page.evaluate(
+    ({ sId, aId, t1Id, t2Id, localId, customId, sharedId }) => {
+      const scene = game.scenes.get(sId);
+      const baseActor = game.actors.get(aId);
+      const token1Actor = scene.tokens.get(t1Id).actor;
+      const token2Actor = scene.tokens.get(t2Id).actor;
+
+      const t1Local = token1Actor.items.get(localId);
+      const t1Shared = token1Actor.items.get(sharedId);
+      const t1Custom = token1Actor.items.get(customId);
+      const t2Shared = token2Actor.items.get(sharedId);
+      const baseShared = baseActor.items.get(sharedId);
+
+      return {
+        t1Local: {
+          id: t1Local.id,
+          name: t1Local.name,
+          level: t1Local.system.level,
+          babeleOriginalName: t1Local.flags.babele?.originalName ?? null,
+          coreSkillId: t1Local.flags[game.system.id]?.coreSkillId ?? null,
+          confirmationSource:
+            t1Local.flags[game.system.id]?.coreSkillIdentityConfirmation
+              ?.source ?? null,
+        },
+        t1Shared: {
+          id: t1Shared.id,
+          name: t1Shared.name,
+          level: t1Shared.system.level,
+          coreSkillId: t1Shared.flags[game.system.id]?.coreSkillId ?? null,
+          confirmationSource:
+            t1Shared.flags[game.system.id]?.coreSkillIdentityConfirmation
+              ?.source ?? null,
+        },
+        t1Custom: {
+          id: t1Custom.id,
+          name: t1Custom.name,
+          core: t1Custom.system.core,
+          coreSkillId: t1Custom.flags[game.system.id]?.coreSkillId ?? null,
+        },
+        t2Shared: {
+          id: t2Shared.id,
+          coreSkillId: t2Shared.flags[game.system.id]?.coreSkillId ?? null,
+          confirmation:
+            t2Shared.flags[game.system.id]?.coreSkillIdentityConfirmation ??
+            null,
+        },
+        baseShared: {
+          id: baseShared.id,
+          coreSkillId: baseShared.flags[game.system.id]?.coreSkillId ?? null,
+          confirmation:
+            baseShared.flags[game.system.id]?.coreSkillIdentityConfirmation ??
+            null,
+        },
+        baseHasTokenLocal: baseActor.items.has(localId),
+      };
+    },
+    {
+      sId: sceneId,
+      aId: baseActorId,
+      t1Id: sceneFixture.token1Id,
+      t2Id: sceneFixture.token2Id,
+      localId: sceneFixture.tokenLocalSkillId,
+      customId: sceneFixture.tokenCustomSkillId,
+      sharedId: baseFixture.sharedSkillId,
+    },
+  );
+
+  expect(postReload).toEqual({
+    t1Local: {
+      id: sceneFixture.tokenLocalSkillId,
+      name: "Erste Hilfe",
+      level: 4,
+      babeleOriginalName: "First Aid",
+      coreSkillId: FIRST_AID_ID,
+      confirmationSource: "gm-repair",
+    },
+    t1Shared: {
+      id: baseFixture.sharedSkillId,
+      name: "Sanitaeter",
+      level: 2,
+      coreSkillId: PARAMEDIC_ID,
+      confirmationSource: "gm-repair",
+    },
+    t1Custom: {
+      id: sceneFixture.tokenCustomSkillId,
+      name: "First Aid",
+      core: false,
+      coreSkillId: null,
+    },
+    t2Shared: {
+      id: baseFixture.sharedSkillId,
+      coreSkillId: null,
+      confirmation: null,
+    },
+    baseShared: {
+      id: baseFixture.sharedSkillId,
+      coreSkillId: null,
+      confirmation: null,
+    },
+    baseHasTokenLocal: false,
+  });
+
+  // 6. Undo token 1's token-local repair and verify reload persistence & preservation.
+  await page.evaluate(() => {
+    const app = new game.cpr.apps.CPRSkillIdentityRepair();
+    app.render(true);
+  });
+  await expect(repairApp).toBeVisible();
+  await repairApp
+    .locator('[data-action="setScope"][data-scope="confirmed"]')
+    .click();
+  await repairApp
+    .locator(`[data-action="undoRecord"][data-record-key="${tokenLocalKey}"]`)
+    .click();
+  await expect(
+    repairApp.locator('[data-repair-banner="success"]'),
+  ).toBeVisible();
+
+  await reloadReadyWorld(page);
+  const afterUndo = await page.evaluate(
+    ({ sId, aId, t1Id, t2Id, localId, sharedId }) => {
+      const scene = game.scenes.get(sId);
+      const token1Actor = scene.tokens.get(t1Id).actor;
+      const token2Actor = scene.tokens.get(t2Id).actor;
+      const baseActor = game.actors.get(aId);
+      const t1Local = token1Actor.items.get(localId);
+      const t1Shared = token1Actor.items.get(sharedId);
+      const t2Shared = token2Actor.items.get(sharedId);
+      const baseShared = baseActor.items.get(sharedId);
+      return {
+        t1Local: {
+          id: t1Local.id,
+          name: t1Local.name,
+          level: t1Local.system.level,
+          babeleOriginalName: t1Local.flags.babele?.originalName ?? null,
+          coreSkillId: t1Local.flags[game.system.id]?.coreSkillId ?? null,
+          confirmation:
+            t1Local.flags[game.system.id]?.coreSkillIdentityConfirmation ??
+            null,
+        },
+        t1SharedCoreSkillId:
+          t1Shared.flags[game.system.id]?.coreSkillId ?? null,
+        t2SharedCoreSkillId:
+          t2Shared.flags[game.system.id]?.coreSkillId ?? null,
+        baseSharedCoreSkillId:
+          baseShared.flags[game.system.id]?.coreSkillId ?? null,
+      };
+    },
+    {
+      sId: sceneId,
+      aId: baseActorId,
+      t1Id: sceneFixture.token1Id,
+      t2Id: sceneFixture.token2Id,
+      localId: sceneFixture.tokenLocalSkillId,
+      sharedId: baseFixture.sharedSkillId,
+    },
+  );
+
+  expect(afterUndo).toEqual({
+    t1Local: {
+      id: sceneFixture.tokenLocalSkillId,
+      name: "Erste Hilfe",
+      level: 4,
+      babeleOriginalName: "First Aid",
+      coreSkillId: null,
+      confirmation: null,
+    },
+    t1SharedCoreSkillId: PARAMEDIC_ID,
+    t2SharedCoreSkillId: null,
+    baseSharedCoreSkillId: null,
   });
 });

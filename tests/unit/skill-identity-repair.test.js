@@ -7,6 +7,7 @@ import {
   CONFIRMATION_FLAG,
   GM_REPAIR_SOURCE,
   SYSTEM_ID,
+  applySkillIdentityUpdates,
   auditWorldSkills,
   filterAuditRecords,
   getCoreSkillChoices,
@@ -317,5 +318,379 @@ describe("GM-reviewed historical skill identity repair logic", () => {
   it("includes every CORE_SKILLS entry in choices", () => {
     const choices = getCoreSkillChoices();
     expect(choices).toHaveLength(Object.keys(CORE_SKILLS).length);
+  });
+
+  it("audits unlinked scene token actors with scene/token keys while deduplicating linked tokens", () => {
+    const sharedSkillBase = makeSkill({
+      id: "shared-1",
+      name: "Erste Hilfe",
+      system: { core: true, level: 2 },
+    });
+    const sharedSkillTokenA = makeSkill({
+      id: "shared-1",
+      name: "Erste Hilfe",
+      system: { core: true, level: 4 },
+    });
+    const tokenOnlySkill = makeSkill({
+      id: "tok-only-1",
+      name: "Feldmedizin",
+      system: { core: true, level: 5 },
+      flags: { babele: { originalName: "First Aid" } },
+    });
+    const tokenCustomSkill = makeSkill({
+      id: "tok-custom-1",
+      name: "First Aid",
+      system: { core: false, level: 3 },
+    });
+    const sharedSkillTokenB = makeSkill({
+      id: "shared-1",
+      name: "Erste Hilfe",
+      system: { core: true, level: 6 },
+    });
+
+    const directoryActor = {
+      id: "base-actor-1",
+      name: "Street Doc",
+      type: "mook",
+      itemTypes: { skill: [sharedSkillBase] },
+    };
+
+    const scene = {
+      id: "scene-1",
+      name: "Night Market",
+      tokens: [
+        {
+          id: "tok-unlinked-a",
+          name: "Doc Alpha",
+          actorId: "base-actor-1",
+          actorLink: false,
+          actor: {
+            id: "base-actor-1",
+            name: "Doc Alpha",
+            type: "mook",
+            isToken: true,
+            itemTypes: {
+              skill: [sharedSkillTokenA, tokenOnlySkill, tokenCustomSkill],
+            },
+          },
+        },
+        {
+          id: "tok-unlinked-b",
+          name: "Doc Beta",
+          actorId: "base-actor-1",
+          actorLink: false,
+          actor: {
+            id: "base-actor-1",
+            name: "Doc Beta",
+            type: "mook",
+            isToken: true,
+            itemTypes: { skill: [sharedSkillTokenB] },
+          },
+        },
+        {
+          id: "tok-linked",
+          name: "Linked Doc",
+          actorId: "base-actor-1",
+          actorLink: true,
+          actor: directoryActor,
+        },
+        {
+          id: "tok-broken",
+          name: "Missing Source",
+          actorId: "deleted-actor",
+          actorLink: false,
+          actor: null,
+        },
+      ],
+    };
+
+    const { records, counts } = auditWorldSkills({
+      actors: [directoryActor],
+      items: [],
+      scenes: [scene],
+    });
+
+    expect(counts).toEqual({
+      total: 5,
+      unresolved: 4,
+      conflicts: 0,
+      customOrUnknown: 1,
+      confirmed: 0,
+      proven: 0,
+    });
+
+    const keys = records.map((r) => r.recordKey);
+    expect(keys).toContain(makeRecordKey("actor", "base-actor-1", "shared-1"));
+    expect(keys).toContain(
+      makeRecordKey(
+        "token",
+        { sceneId: "scene-1", tokenId: "tok-unlinked-a" },
+        "shared-1",
+      ),
+    );
+    expect(keys).toContain(
+      makeRecordKey(
+        "token",
+        { sceneId: "scene-1", tokenId: "tok-unlinked-a" },
+        "tok-only-1",
+      ),
+    );
+    expect(keys).toContain(
+      makeRecordKey(
+        "token",
+        { sceneId: "scene-1", tokenId: "tok-unlinked-a" },
+        "tok-custom-1",
+      ),
+    );
+    expect(keys).toContain(
+      makeRecordKey(
+        "token",
+        { sceneId: "scene-1", tokenId: "tok-unlinked-b" },
+        "shared-1",
+      ),
+    );
+    // Linked token must never be duplicated into token:* records.
+    expect(keys.some((k) => k.includes("tok-linked"))).toBe(false);
+
+    const tokenOnlyRecord = records.find(
+      (r) =>
+        r.recordKey ===
+        makeRecordKey(
+          "token",
+          { sceneId: "scene-1", tokenId: "tok-unlinked-a" },
+          "tok-only-1",
+        ),
+    );
+    expect(tokenOnlyRecord).toMatchObject({
+      ownerType: "token",
+      sceneId: "scene-1",
+      sceneName: "Night Market",
+      tokenId: "tok-unlinked-a",
+      tokenName: "Doc Alpha",
+      ownerName: "Doc Alpha (Night Market)",
+      status: "unresolved-core",
+      repairable: true,
+    });
+
+    // Search matches scene name and token name.
+    expect(
+      filterAuditRecords(records, { scope: "all", search: "Night Market" }),
+    ).toHaveLength(4);
+    expect(
+      filterAuditRecords(records, { scope: "all", search: "Doc Beta" }).map(
+        (r) => r.recordKey,
+      ),
+    ).toEqual([
+      makeRecordKey(
+        "token",
+        { sceneId: "scene-1", tokenId: "tok-unlinked-b" },
+        "shared-1",
+      ),
+    ]);
+  });
+
+  it("routes token repair and undo updates strictly to the targeted synthetic actor", async () => {
+    const dirUpdates = [];
+    const tokenAUpdates = [];
+    const tokenBUpdates = [];
+    const linkedUpdates = [];
+
+    const directoryActor = {
+      id: "base-actor-1",
+      name: "Street Doc",
+      type: "mook",
+      isToken: false,
+      itemTypes: {
+        skill: [makeSkill({ id: "shared-1", name: "Erste Hilfe" })],
+      },
+      async updateEmbeddedDocuments(docType, updates) {
+        dirUpdates.push({ docType, updates });
+      },
+    };
+
+    const tokenAActor = {
+      id: "base-actor-1",
+      name: "Doc Alpha",
+      type: "mook",
+      isToken: true,
+      itemTypes: {
+        skill: [
+          makeSkill({ id: "shared-1", name: "Erste Hilfe" }),
+          makeSkill({ id: "tok-only-1", name: "Feldmedizin" }),
+        ],
+      },
+      async updateEmbeddedDocuments(docType, updates) {
+        tokenAUpdates.push({ docType, updates });
+      },
+    };
+
+    const tokenBActor = {
+      id: "base-actor-1",
+      name: "Doc Beta",
+      type: "mook",
+      isToken: true,
+      itemTypes: {
+        skill: [makeSkill({ id: "shared-1", name: "Erste Hilfe" })],
+      },
+      async updateEmbeddedDocuments(docType, updates) {
+        tokenBUpdates.push({ docType, updates });
+      },
+    };
+
+    const tokenA = {
+      id: "tok-a",
+      name: "Doc Alpha",
+      actorId: "base-actor-1",
+      actorLink: false,
+      actor: tokenAActor,
+    };
+    const tokenB = {
+      id: "tok-b",
+      name: "Doc Beta",
+      actorId: "base-actor-1",
+      actorLink: false,
+      actor: tokenBActor,
+    };
+    const linkedToken = {
+      id: "tok-linked",
+      name: "Linked Doc",
+      actorId: "base-actor-1",
+      actorLink: true,
+      actor: {
+        ...directoryActor,
+        async updateEmbeddedDocuments(docType, updates) {
+          linkedUpdates.push({ docType, updates });
+        },
+      },
+    };
+
+    const scene = {
+      id: "scene-1",
+      name: "Night Market",
+      tokens: [tokenA, tokenB, linkedToken],
+    };
+
+    const { records } = auditWorldSkills({
+      actors: [directoryActor],
+      items: [],
+      scenes: [scene],
+    });
+
+    const tokenASharedKey = makeRecordKey(
+      "token",
+      { sceneId: "scene-1", tokenId: "tok-a" },
+      "shared-1",
+    );
+    const tokenAOnlyKey = makeRecordKey(
+      "token",
+      { sceneId: "scene-1", tokenId: "tok-a" },
+      "tok-only-1",
+    );
+
+    const repairPlan = planSkillIdentityRepairs(
+      records,
+      {
+        [tokenASharedKey]: FIRST_AID_ID,
+        [tokenAOnlyKey]: ACCOUNTING_ID,
+      },
+      {
+        userId: "gm-1",
+        userName: "GM",
+        confirmedAt: "2026-12-07T18:00:00.000Z",
+      },
+    );
+
+    expect(repairPlan.updates).toHaveLength(2);
+    expect(repairPlan.updates[0]).toMatchObject({
+      ownerType: "token",
+      sceneId: "scene-1",
+      tokenId: "tok-a",
+    });
+
+    const resolvers = {
+      getActor: (actorId) =>
+        actorId === directoryActor.id ? directoryActor : null,
+      getToken: (sceneId, tokenId) => {
+        if (sceneId !== "scene-1") return null;
+        return scene.tokens.find((t) => t.id === tokenId) ?? null;
+      },
+      updateWorldItems: async () => {},
+    };
+
+    const applied = await applySkillIdentityUpdates(
+      repairPlan.updates,
+      resolvers,
+    );
+    expect(applied).toBe(2);
+    expect(tokenAUpdates).toHaveLength(1);
+    expect(tokenAUpdates[0].docType).toBe("Item");
+    expect(tokenAUpdates[0].updates.map((u) => u._id)).toEqual([
+      "shared-1",
+      "tok-only-1",
+    ]);
+    expect(dirUpdates).toEqual([]);
+    expect(tokenBUpdates).toEqual([]);
+    expect(linkedUpdates).toEqual([]);
+
+    // Now simulate post-repair state on tokenA and verify undo targets only tokenA.
+    const repairedTokenA = {
+      ...tokenA,
+      actor: {
+        ...tokenAActor,
+        itemTypes: {
+          skill: [
+            makeSkill({
+              id: "shared-1",
+              name: "Erste Hilfe",
+              flags: {
+                [SYSTEM_ID]: {
+                  coreSkillId: FIRST_AID_ID,
+                  [CONFIRMATION_FLAG]: {
+                    source: GM_REPAIR_SOURCE,
+                    coreSkillId: FIRST_AID_ID,
+                    confirmedBy: "gm-1",
+                    confirmedByName: "GM",
+                    confirmedAt: "2026-12-07T18:00:00.000Z",
+                  },
+                },
+              },
+            }),
+          ],
+        },
+      },
+    };
+    const { records: postRepairRecords } = auditWorldSkills({
+      actors: [directoryActor],
+      items: [],
+      scenes: [{ ...scene, tokens: [repairedTokenA, tokenB, linkedToken] }],
+    });
+
+    const undoPlan = planSkillIdentityUndo(postRepairRecords, [
+      tokenASharedKey,
+    ]);
+    expect(undoPlan.updates).toHaveLength(1);
+    expect(undoPlan.updates[0]).toMatchObject({
+      ownerType: "token",
+      sceneId: "scene-1",
+      tokenId: "tok-a",
+    });
+
+    const undone = await applySkillIdentityUpdates(undoPlan.updates, {
+      ...resolvers,
+      getToken: (sceneId, tokenId) =>
+        sceneId === "scene-1" && tokenId === "tok-a" ? repairedTokenA : null,
+    });
+    expect(undone).toBe(1);
+    expect(tokenAUpdates).toHaveLength(2);
+    expect(tokenAUpdates[1].updates).toEqual([
+      {
+        _id: "shared-1",
+        [`flags.${SYSTEM_ID}.-=coreSkillId`]: null,
+        [`flags.${SYSTEM_ID}.-=${CONFIRMATION_FLAG}`]: null,
+      },
+    ]);
+    expect(dirUpdates).toEqual([]);
+    expect(tokenBUpdates).toEqual([]);
+    expect(linkedUpdates).toEqual([]);
   });
 });
