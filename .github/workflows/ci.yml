@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: 24.22.3
           cache: npm
+      - name: Test auto-merge gates
+        run: node --test .github/tests/auto-merge.test.cjs
       - run: npm ci
       - run: npm run lint
       - run: npm run test:unit
