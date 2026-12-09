@@ -8,6 +8,7 @@
 
 - allow migration wizard to scroll
 - allow mook sheets to scroll
+- correct the Critical Override ammunition example
 
 ## Version 0.93.0
 
