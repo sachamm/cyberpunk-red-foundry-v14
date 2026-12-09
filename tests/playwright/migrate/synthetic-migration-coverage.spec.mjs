@@ -303,10 +303,15 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data 
     expect(stunGun.system.weaponSkill, "035").toBe("Handgun");
 
     // 036: 'programs' becomes 'program'; the resulting list is flat and exact.
-    expect(cyberdeck.system.installedItems.allowedTypes, "036").toEqual([
-      "program",
-      "itemUpgrade",
-    ]);
+    // Order is not checked: the fork's legacy-installation normalization
+    // (legacy-installations.js) renames 'programs' in place before 036 runs, so
+    // the list keeps the fixture's order instead of 036's 'program'-first one.
+    // Both orders allow the same types.
+    const allowedTypes = cyberdeck.system.installedItems.allowedTypes;
+    expect(allowedTypes, "036").toHaveLength(2);
+    expect(allowedTypes, "036").toEqual(
+      expect.arrayContaining(["program", "itemUpgrade"]),
+    );
 
     // 037: upgrades that exist neither on the actor nor in the world are
     // removed from the embedded weapon's installed list.
