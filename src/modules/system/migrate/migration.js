@@ -692,11 +692,23 @@ export default class MigrationRunner {
     return itemData;
   }
 
-  /** Apply each numbered migration to serialized equipment as well as its owner. */
+  /**
+   * Apply each numbered migration to serialized equipment as well as its owner.
+   *
+   * Legacy `cprInstallTree` entries are not always full item data: some are bare
+   * references (`_id`, `name`, `type`, `flags`) with no `system`. Migration
+   * scripts read `system`, so those entries are not passed to updateItem, but
+   * their own install trees are still walked.
+   */
   async migrateItemTree(itemData, actorData, migration, seen = new WeakSet()) {
     if (seen.has(itemData)) return;
     seen.add(itemData);
-    if (this.isMigratableType("Item", itemData.type, migration)) {
+    const hasSystemData =
+      itemData.system !== null && typeof itemData.system === "object";
+    if (
+      hasSystemData &&
+      this.isMigratableType("Item", itemData.type, migration)
+    ) {
       await migration.updateItem(itemData, actorData);
     }
     for (const child of installedTreeItems(itemData)) {

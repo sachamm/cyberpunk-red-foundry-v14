@@ -267,6 +267,30 @@ async function launchWorldFromSetup(page, { config, worldId }) {
   throw new Error(`World '${worldId}' did not launch from setup.`);
 }
 
+/*
+ * Pick our system in the Create World form. Wide layouts show a clickable
+ * system tile; on Foundry 14.371 narrower layouts (below about 1366px) hide
+ * the tiles and show a "Game System" select instead.
+ */
+async function chooseWorldSystem(page) {
+  const form = page.locator("#world-create");
+  const tile = form.locator(`.system[data-package-id="${SYSTEM_NAME}"]`);
+  if (await present(tile, 1000)) {
+    await tile.first().click();
+    return;
+  }
+  const select = form
+    .locator('select[name="system"]')
+    .or(form.getByLabel("Game System"))
+    .first();
+  if (!(await present(select, 5000))) {
+    throw new Error(
+      `Could not find the '${SYSTEM_NAME}' system tile or a Game System select in the Create World form.`,
+    );
+  }
+  await select.selectOption(SYSTEM_NAME);
+}
+
 async function createAndLaunchWorld(page, worldId, config) {
   // Already in a world / at the join screen - nothing to set up.
   if (/\/(game|join)/.test(new URL(page.url()).pathname)) return;
@@ -284,7 +308,7 @@ async function createAndLaunchWorld(page, worldId, config) {
 
     await page.locator('#world-create input[name="title"]').fill(worldId);
     await page.locator('#world-create input[name="world-id"]').fill(worldId);
-    await page.locator(`.system[data-package-id="${SYSTEM_NAME}"]`).click();
+    await chooseWorldSystem(page);
     await page.getByRole("button", { name: "Continue", exact: true }).click();
     await page.waitForURL(/\/(players|join|game)$/, { timeout: 60000 });
     return;
@@ -370,12 +394,14 @@ async function openWorldConfig(page, { config, worldId }) {
   await tile
     .click({ button: "right" })
     .catch(() => tile.dispatchEvent("contextmenu"));
+  // Foundry 14.371 renamed the world context-menu entry "Edit World" to
+  // "World Configuration"; accept either.
   const editWorld = page.locator("#context-menu .context-item", {
-    hasText: "Edit World",
+    hasText: /^\s*(Edit World|World Configuration)\s*$/,
   });
   if (!(await present(editWorld, 3000))) {
     throw new Error(
-      `Could not find the Edit World menu item for '${worldId}'.`,
+      `Could not find the Edit World / World Configuration menu item for '${worldId}'.`,
     );
   }
   await clickThrough(page, editWorld);
