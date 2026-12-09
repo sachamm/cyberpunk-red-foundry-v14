@@ -227,6 +227,36 @@ test("stale and untrusted clean comments do not authorize merges", async () => {
     false,
   );
 });
+test("prior reviewers must re-review a new head before another reviewer can authorize merging", async () => {
+  assert.equal(
+    await evaluate([
+      comment("agent", { commit_sha: "old", has_unresolved_findings: true }),
+      comment("codex"),
+    ]),
+    false,
+  );
+  assert.equal(
+    await evaluate([
+      comment(
+        "codex",
+        { commit_sha: "old" },
+        { raw: { security_review: state({ commit_sha: "old" }) } },
+      ),
+      comment(),
+    ]),
+    false,
+  );
+});
+test("the local review service may rotate engines between heads without erasing same-head disagreements", async () => {
+  assert.equal(
+    await evaluate([
+      comment("agent", { commit_sha: "old", has_unresolved_findings: true }),
+      comment("agent", {}, { raw: { agent: "codex" } }),
+      comment("codex"),
+    ]),
+    true,
+  );
+});
 test("author allowlist, fork, hold, draft, CI and conversation gates remain enforced", async () => {
   for (const pr of [
     { user: { login: "dependabot[bot]" } },
