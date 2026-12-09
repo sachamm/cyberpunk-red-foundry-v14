@@ -126,6 +126,7 @@ describe("MigrationRunner.migrateItemTree", () => {
       _id: "NestedProgram001",
       name: "Armor (Nested)",
       type: "program",
+      system: {},
       flags: { cprInstallTree: [] },
     };
     const upgrade = {
@@ -157,7 +158,13 @@ describe("MigrationRunner.migrateItemTree", () => {
 
     // Serialized children with system data are still migrated; bare
     // references are skipped, but their own children are still walked.
-    expect(seenNames).toEqual(["Cyberdeck (Excellent)", "Installed Weapon"]);
+    // The program sits under the bare upgrade reference, so reaching it proves
+    // skipped entries' install trees are still walked.
+    expect(seenNames).toEqual([
+      "Cyberdeck (Excellent)",
+      "Armor (Nested)",
+      "Installed Weapon",
+    ]);
     expect(installedWeapon.system.weaponSkill).toBe("Handgun");
     expect(upgrade.system).toBeUndefined();
   });
