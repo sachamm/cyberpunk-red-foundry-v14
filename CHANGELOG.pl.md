@@ -6,7 +6,7 @@
 
 ### Bug Fixes
 
-- placeholder
+- allow migration wizard to scroll
 
 ## Version 0.93.0
 
