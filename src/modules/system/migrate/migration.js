@@ -335,6 +335,11 @@ export default class MigrationRunner {
       "dataModelVersion",
       String(this.newDataModelVersion),
     );
+    // Keep the cached stamp in step with the setting. Otherwise, once the
+    // first Actor or Item exists, the still-unparsed stamp classifies the world
+    // as "assume-floor" and needsMigration stays true until reload, which makes
+    // validateOverride skip data-model validation for ordinary edits.
+    this.currentDataModelVersion = this.newDataModelVersion;
   }
 
   /**
