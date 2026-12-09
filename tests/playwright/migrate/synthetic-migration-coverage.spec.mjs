@@ -303,10 +303,15 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data 
     expect(stunGun.system.weaponSkill, "035").toBe("Handgun");
 
     // 036: 'programs' becomes 'program'; the resulting list is flat and exact.
-    expect(cyberdeck.system.installedItems.allowedTypes, "036").toEqual([
-      "program",
-      "itemUpgrade",
-    ]);
+    // Order is not checked: the fork's legacy-installation normalization
+    // (legacy-installations.js) renames 'programs' in place before 036 runs, so
+    // the list keeps the fixture's order instead of 036's 'program'-first one.
+    // Both orders allow the same types.
+    const allowedTypes = cyberdeck.system.installedItems.allowedTypes;
+    expect(allowedTypes, "036").toHaveLength(2);
+    expect(allowedTypes, "036").toEqual(
+      expect.arrayContaining(["program", "itemUpgrade"]),
+    );
 
     // 037: upgrades that exist neither on the actor nor in the world are
     // removed from the embedded weapon's installed list.
@@ -347,11 +352,14 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data 
     });
 
     // 039: compendium UUIDs for split packs are repointed to the dlc module.
+    // The fork's 051 then repoints DLC pack references to the packs bundled in
+    // the system, so the end state names cyberpunk-red-core.dlc_upgrades.
     const vNotes = v.system.information.notes;
-    expect(vNotes, "039").toContain(
-      "@UUID[Compendium.cyberpunk-red-dlc.dlc_upgrades.itemUpgrade.ajAbsPsSmQxsBbKn]",
+    expect(vNotes, "039/051").toContain(
+      "@UUID[Compendium.cyberpunk-red-core.dlc_upgrades.itemUpgrade.ajAbsPsSmQxsBbKn]",
     );
     expect(vNotes, "039").not.toContain("cyberpunk-red-core.upgrades");
+    expect(vNotes, "051").not.toContain("Compendium.cyberpunk-red-dlc.");
 
     // 040: ammo icons converted from .png to .svg.
     expect(rubberAmmo.img, "040").toBe(
@@ -418,8 +426,9 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data 
     expect(clothingUpgrade.img, "046").toBe(
       "systems/cyberpunk-red-core/icons/compendium/upgrades/bulletproof_glass.svg",
     );
-    expect(vNotes, "046").toContain(
-      "@UUID[Compendium.cyberpunk-red-dlc.dlc_weapons.weapon.BrandedWeapon0]",
+    // As for 039, the fork's 051 then repoints it to the bundled pack.
+    expect(vNotes, "046/051").toContain(
+      "@UUID[Compendium.cyberpunk-red-core.dlc_weapons.weapon.BrandedWeapon0]",
     );
     expect(vNotes, "046").not.toContain("core_weapons-branded");
 
@@ -470,9 +479,15 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data 
     ).toBe(1);
     const [effect] = upgradeEffects;
     expect(effect, "049").toMatchObject({ transfer: true, disabled: false });
-    expect(effect.changes, "049").toEqual([
-      { key: "system.stats.cool.value", mode: 2, value: "1" },
-      { key: "bonuses.wardrobeAndStyle", mode: 2, value: "2" },
+    // Foundry v14 stores ActiveEffect changes in system.changes, with a string
+    // `type` instead of the numeric `mode` (2 = "add") and parsed values. The
+    // top-level `changes` is a non-enumerable shim that toObject() drops.
+    const changes = (effect.system?.changes ?? []).map(
+      ({ key, type, value }) => ({ key, type, value: String(value) }),
+    );
+    expect(changes, "049").toEqual([
+      { key: "system.stats.cool.value", type: "add", value: "1" },
+      { key: "bonuses.wardrobeAndStyle", type: "add", value: "2" },
     ]);
     expect(effect.flags[SYSTEM_ID].changes, "049").toEqual({
       cats: { 0: "stat", 1: "skill" },
