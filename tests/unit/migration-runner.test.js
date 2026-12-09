@@ -101,3 +101,64 @@ describe("MigrationRunner.recordLatestDataModelVersion", () => {
     expect(runner.needsMigration).toBe(false);
   });
 });
+
+describe("MigrationRunner.migrateItemTree", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("skips install-tree children that carry no system data (#53)", async () => {
+    // A legacy cprInstallTree child can be a bare reference ({_id, name, type,
+    // flags}) without `system`, like the synthetic upgrade fixture's nested
+    // upgrade and program under a cyberdeck. Migration 035 reads
+    // `doc.system.weaponSkill`, so passing such a child to updateItem throws.
+    const seenNames = [];
+    const migration = {
+      allowedDocTypes: { Item: new Set() },
+      updateItem: vi.fn(async (doc) => {
+        seenNames.push(doc.name);
+        if (doc.system.weaponSkill === undefined) {
+          doc.system.weaponSkill = "Handgun";
+        }
+      }),
+    };
+    const program = {
+      _id: "NestedProgram001",
+      name: "Armor (Nested)",
+      type: "program",
+      flags: { cprInstallTree: [] },
+    };
+    const upgrade = {
+      _id: "NestedUpgrade001",
+      name: "Hardened Circuitry",
+      type: "itemUpgrade",
+      flags: { cprInstallTree: [program] },
+    };
+    const installedWeapon = {
+      _id: "InstalledWeapon1",
+      name: "Installed Weapon",
+      type: "weapon",
+      system: {},
+      flags: {},
+    };
+    const cyberdeck = {
+      _id: "AUMkHYqfODTjgtMD",
+      name: "Cyberdeck (Excellent)",
+      type: "cyberdeck",
+      system: {},
+      flags: { cprInstallTree: [upgrade, installedWeapon] },
+    };
+
+    await new MigrationRunner().migrateItemTree(
+      cyberdeck,
+      undefined,
+      migration,
+    );
+
+    // Serialized children with system data are still migrated; bare
+    // references are skipped, but their own children are still walked.
+    expect(seenNames).toEqual(["Cyberdeck (Excellent)", "Installed Weapon"]);
+    expect(installedWeapon.system.weaponSkill).toBe("Handgun");
+    expect(upgrade.system).toBeUndefined();
+  });
+});
