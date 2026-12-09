@@ -19,6 +19,7 @@
   grid-template-areas: "mook-name mook-details";
   background-color: var(--cpr-background-border);
   height: 100%;
+  overflow: hidden;
 
   .mook-name {
     color: var(--cpr-text-header);
@@ -27,6 +28,8 @@
 
   .mook-details {
     display: grid;
+    overflow-y: auto;
+    overflow-x: hidden;
     grid-area: mook-details;
     grid-template-areas:
       "mook-img-and-stats"
