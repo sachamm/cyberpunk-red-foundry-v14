@@ -30,6 +30,7 @@
     display: grid;
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-color: var(--cpr-background-chat) var(--cpr-background-border);
     grid-area: mook-details;
     grid-template-areas:
       "mook-img-and-stats"
