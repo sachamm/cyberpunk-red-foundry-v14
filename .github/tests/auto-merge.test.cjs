@@ -94,7 +94,7 @@ async function evaluate(comments, options = {}) {
     },
     paginate: async (method) =>
       method === github.rest.pulls.listFiles
-        ? [{ filename: "src/example.js" }]
+        ? (options.files || ["src/example.js"]).map((filename) => ({ filename }))
         : comments,
     graphql: async () => ({
       repository: {
@@ -115,6 +115,7 @@ async function evaluate(comments, options = {}) {
       payload: { issue: { number: 1 } },
     },
     core: { info() {}, warning() {} },
+    process: { env: { AGENT_REVIEW_LOGIN: options.agentReviewLogin || "" } },
   });
   await run();
   return merged;
@@ -150,14 +151,34 @@ test("independent local agents cannot override each other", async () => {
     false,
   );
 });
-test("a newer clean result supersedes the same reviewer findings", async () => {
+test("local findings stick to their commit: a newer clean re-run of the same head cannot merge", async () => {
+  assert.equal(await evaluate([comment("agent", { has_unresolved_findings: true }), comment()]), false);
+});
+test("local findings on an older head do not block a clean review of the new head", async () => {
   assert.equal(
-    await evaluate([
-      comment("agent", { has_unresolved_findings: true }),
-      comment(),
-    ]),
-    true,
+    await evaluate([comment("agent", { commit_sha: "old", has_unresolved_findings: true }), comment()]),
+    true
   );
+});
+test("a clean Codex review alone cannot merge without a current local review", async () => {
+  assert.equal(await evaluate([comment("codex")]), false);
+  assert.equal(await evaluate([comment("agent", { commit_sha: "old" }), comment("codex")]), false);
+});
+test("an edited local review marker blocks merging", async () => {
+  assert.equal(await evaluate([comment("agent", {}, { updated_at: "2099-01-01" })]), false);
+});
+test("agent markers are trusted only from AGENT_REVIEW_LOGIN once it is set", async () => {
+  const bot = { user: { login: "reviewer[bot]", type: "Bot" } };
+  assert.equal(await evaluate([comment()], { agentReviewLogin: "reviewer[bot]" }), false);
+  assert.equal(await evaluate([comment("agent", {}, bot)], { agentReviewLogin: "reviewer[bot]" }), true);
+  assert.equal(await evaluate([comment("agent", {}, bot)]), false);
+});
+test("the Codex bot cannot post a trusted local review marker", async () => {
+  assert.equal(await evaluate([comment("agent", {}, { user: { login: "chatgpt-codex-connector[bot]" } })]), false);
+});
+test("PRs that change .github/ are never auto-merged", async () => {
+  assert.equal(await evaluate([comment()], { files: [".github/workflows/ci.yml"] }), false);
+  assert.equal(await evaluate([comment()], { files: ["src/a.js", ".github/tests/auto-merge.test.cjs"] }), false);
 });
 test("editing an older clean comment cannot override newer findings", async () => {
   assert.equal(
