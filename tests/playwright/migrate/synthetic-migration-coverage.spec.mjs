@@ -16,12 +16,14 @@ import {
 
 /**
  * Synthetic upgrade-path coverage for every migration script a supported
- * 0.93.0 upgrade can run: Foundry v12 + CPR-C 0.92.x -> Foundry v13 +
- * CPR-C 0.93.0. The world's shell claims CPR-C v0.92.4 (the recommended
- * source release), but its dataModelVersion stamp is "34" - the minimum
- * supported data model, shipped with 0.92.0 - deliberately older than the
- * shell so a single migration pass runs scripts 035-050, including 035-038,
- * which a real 0.92.4 -> 0.93.0 upgrade would never run.
+ * upgrade can run: Foundry v12 + CPR-C 0.92.x -> this fork on Foundry v14.
+ * The world's shell claims CPR-C v0.92.4 (the recommended source release),
+ * but its dataModelVersion stamp is "34" - the minimum supported data model,
+ * shipped with 0.92.0 - deliberately older than the shell so a single
+ * migration pass runs every script from 035 to the latest data model,
+ * including 035-038, which a real 0.92.4 upgrade would never run. The target
+ * stamp is read from the running system, so adding a migration script does
+ * not require editing this spec.
  *
  * The test drives the full migration UI, asserts the outcome stamp, relaunches
  * the world to prove no second migration is offered, then collects every
@@ -44,7 +46,9 @@ import {
 const SYSTEM_ID = "cyberpunk-red-core";
 const WORLD_ID = "synthetic-migration-coverage";
 const ZIP_PATH = path.resolve(".playwright", "fixtures", `${WORLD_ID}.zip`);
-const STAMP = { previous: 34, current: 50 };
+// The fixture's pre-migration stamp. The post-migration stamp is the running
+// system's latest data model version, read in the test.
+const PREVIOUS_STAMP = 34;
 
 const IDS = {
   cyberdeck: "AUMkHYqfODTjgtMD",
@@ -131,7 +135,7 @@ async function stopActiveWorld(page, config) {
   await expectWorldStopped(page, config);
 }
 
-test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", async () => {
+test("upgrades synthetic-migration-coverage from dm34/0.92.0 to the latest data model", async () => {
   const config = resolveHarnessConfig({
     mode: "test",
     dataPathMode: "isolated",
@@ -154,11 +158,22 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
 
     await joinAsFullGM(page, config, { password: "" });
 
-    const releaseVersion = await page.evaluate(() => game.release.version);
+    const releaseGeneration = await page.evaluate(
+      () => game.release.generation,
+    );
     expect(
-      releaseVersion,
-      "this spec requires Foundry v13 (the fixture is a v12 world)",
-    ).toMatch(/^13\./);
+      releaseGeneration,
+      "this spec requires Foundry v14 (the fixture is a v12 world)",
+    ).toBe(14);
+
+    const latestStamp = await page.evaluate(
+      () => game.cpr.MigrationRunner.newDataModelVersion,
+    );
+    // Guard against reading a broken value: the fixture must migrate forward.
+    expect(latestStamp, "latest data model version").toBeGreaterThan(
+      PREVIOUS_STAMP,
+    );
+    const STAMP = { previous: PREVIOUS_STAMP, current: latestStamp };
 
     const preStamp = await page.evaluate(() =>
       game.settings.get(game.system.id, "dataModelVersion"),
@@ -220,7 +235,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     expect(
       outcome.stamp,
       `dataModelVersion stamp was not written after migrating '${WORLD_ID}'`,
-    ).toBe("50");
+    ).toBe(String(latestStamp));
 
     await page.evaluate(async () => {
       await game.settings.set(game.system.id, "justMigrated", false);
@@ -245,7 +260,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     expect(
       restamped,
       `dataModelVersion stamp changed after relaunching '${WORLD_ID}'`,
-    ).toBe("50");
+    ).toBe(String(latestStamp));
 
     // Collect every top-level document in a single round trip, then check each
     // post-migration shape in Node against the per-script coverage map.

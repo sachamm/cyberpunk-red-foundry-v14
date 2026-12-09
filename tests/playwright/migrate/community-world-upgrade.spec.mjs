@@ -15,7 +15,7 @@ import {
 } from "../../../tools/playwright/setup/foundry-setup.mjs";
 
 /**
- * Upgrade-path tests for 0.93.0 upgrades from Foundry v12 worlds. The
+ * Upgrade-path tests for upgrades from Foundry v12 worlds to this fork on v14. The
  * recommended source release is CPR-C 0.92.4 but any world stamped at a data
  * model from 0.92.0 (dm34) to 0.92.4 (dm38) should work. The three
  * fixtures cover a stamped world at "40", one unknown, and one
@@ -120,7 +120,7 @@ async function stopActiveWorld(page, config) {
 for (const fixture of FIXTURES) {
   const zipPath = path.join(FIXTURES_DIR, fixture.file);
   const fromLabel = fixture.from ?? "v12/0.92.4";
-  const title = `upgrades ${fixture.worldId} from ${fromLabel} to v13/0.93.0`;
+  const title = `upgrades ${fixture.worldId} from ${fromLabel} to the latest data model`;
   test(title, async () => {
     test.skip(
       !fs.existsSync(zipPath),
@@ -152,11 +152,19 @@ for (const fixture of FIXTURES) {
 
       await joinAsFullGM(page, config, { password: "" });
 
-      const releaseVersion = await page.evaluate(() => game.release.version);
+      const releaseGeneration = await page.evaluate(
+        () => game.release.generation,
+      );
       expect(
-        releaseVersion,
-        "this spec requires Foundry v13 (the fixtures are v12 worlds)",
-      ).toMatch(/^13\./);
+        releaseGeneration,
+        "this spec requires Foundry v14 (the fixtures are v12 worlds)",
+      ).toBe(14);
+
+      // The target stamp is the running system's latest data model version,
+      // so adding a migration script does not require editing this spec.
+      const latestStamp = await page.evaluate(
+        () => game.cpr.MigrationRunner.newDataModelVersion,
+      );
 
       // The system migration dialog must appear once the world is ready, something
       // is wrong if it does not.
@@ -210,7 +218,7 @@ for (const fixture of FIXTURES) {
       expect(
         outcome.stamp,
         `dataModelVersion stamp was not written after migrating '${fixture.worldId}'`,
-      ).toBe("50");
+      ).toBe(String(latestStamp));
 
       await page.evaluate(async () => {
         await game.settings.set(game.system.id, "justMigrated", false);
@@ -235,13 +243,12 @@ for (const fixture of FIXTURES) {
       expect(
         restamped,
         `dataModelVersion stamp changed after relaunching '${fixture.worldId}'`,
-      ).toBe("50");
+      ).toBe(String(latestStamp));
     });
   });
 }
 
 test.afterAll(async () => {
-
   const session = readSession();
   if (!session?.worldId) return;
   if (activeWorldId === session.worldId) return;
