@@ -71,3 +71,33 @@ describe("MigrationRunner.filterMigrationClasses", () => {
     expect(selectedVersions(new MigrationRunner())).toEqual([]);
   });
 });
+
+describe("MigrationRunner.recordLatestDataModelVersion", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    delete game.actors;
+    delete game.items;
+  });
+
+  it("keeps a new world classified as current after its first document (#40)", async () => {
+    // Brand-new world: the "newCprWorld" sentinel and no content yet.
+    withStamp("newCprWorld");
+    const set = vi.spyOn(game.settings, "set").mockResolvedValue(undefined);
+    game.actors = { size: 0 };
+    game.items = { size: 0 };
+    const runner = new MigrationRunner();
+    expect(runner.stampClassification.action).toBe("stamp-latest");
+
+    await runner.recordLatestDataModelVersion();
+    expect(set).toHaveBeenCalledWith(
+      game.system.id,
+      "dataModelVersion",
+      String(runner.newDataModelVersion),
+    );
+
+    // The GM creates the first Actor in the same session, without a reload.
+    game.actors = { size: 1 };
+    expect(runner.stampClassification.action).toBe("none");
+    expect(runner.needsMigration).toBe(false);
+  });
+});
