@@ -7,6 +7,7 @@
 ### Corrección de Errores
 
 - allow migration wizard to scroll
+- allow mook sheets to scroll
 
 ## Version 0.93.0
 
