@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+- Keep data-model validation on for ordinary edits in a brand-new world's first session (#40).
+
 ## Version 1.1.0-alpha.1
 
 ### Upstream
