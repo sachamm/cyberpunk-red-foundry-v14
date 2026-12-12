@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Version 0.93.2
+
+### Changes
+
+- installable items can now be filtered by size
+
 ## Version 0.93.1
 
 ### Bug Fixes
