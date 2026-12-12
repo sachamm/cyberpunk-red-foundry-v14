@@ -1021,6 +1021,12 @@ CPR.browserFilters = {
       field: "system.installedItems.list.0",
       label: "CPR.browser.filter.upgraded",
     },
+    {
+      id: "size",
+      type: "range",
+      field: "system.size",
+      label: "CPR.browser.filter.size",
+    },
   ],
   clothing: [
     {
@@ -1109,6 +1115,12 @@ CPR.browserFilters = {
       choices: "programClassList",
       label: "CPR.browser.filter.programClass",
     },
+    {
+      id: "size",
+      type: "range",
+      field: "system.size",
+      label: "CPR.browser.filter.size",
+    },
   ],
   itemUpgrade: [
     {
@@ -1117,6 +1129,12 @@ CPR.browserFilters = {
       field: "system.type",
       choices: "itemUpgradeTypes",
       label: "CPR.itemSheet.itemUpgrade.upgradeType",
+    },
+    {
+      id: "size",
+      type: "range",
+      field: "system.size",
+      label: "CPR.browser.filter.size",
     },
   ],
   vehicle: [
