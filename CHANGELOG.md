@@ -126,6 +126,15 @@
 - Wait for nested cyberware deletion to complete before checking that the items were removed.
 - Validate all 482 browser cases on Foundry 14.370, including focused reruns of failed cases.
 
+## Version 0.93.1
+
+### Bug Fixes
+
+- allow migration wizard to scroll
+- allow mook sheets to scroll
+- correct the Critical Override ammunition example
+- allow GMs to view "hidden" combatants in the Combat Encounters tab
+
 ## Version 0.93.0
 
 ### Action Needed

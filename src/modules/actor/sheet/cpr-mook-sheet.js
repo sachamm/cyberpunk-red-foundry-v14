@@ -22,8 +22,8 @@ export default class CPRMookActorSheet extends CPRActorSheet {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     position: {
-      width: 800,
-      height: 600,
+      width: 720,
+      height: 640,
     },
   };
 
