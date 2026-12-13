@@ -936,7 +936,7 @@
   "CPR.itemSheet.ammo.critCount": "Dés Requis pour Critique",
   "CPR.itemSheet.ammo.critCountHint": "Nombre de dés de dégâts devant atteindre le seuil pour infliger un critique. 0 désactive les critiques.",
   "CPR.itemSheet.ammo.critOverride": "Remplacer les blessures critiques",
-  "CPR.itemSheet.ammo.critOverrideHint": "Désactivé conserve les règles de blessure critique de l'arme. Activé les remplace par les valeurs ci-dessous — p. ex. les Munitions expansives abaissant le seuil de critique à 5.",
+  "CPR.itemSheet.ammo.critOverrideHint": "Off keeps the weapon's own critical rule. Set replaces it with the values below — e.g. Explosive ammo lowering the threshold so 5s count.",
   "CPR.itemSheet.ammo.critThreshold": "Seuil De Critique",
   "CPR.itemSheet.ammo.critThresholdHint": "La valeur minimale d'un dé de dégât pour qu'il soit compté pour un critique — p. ex. 5 décompte le nombre de 5 et de 6. 0 = le maximum du dé seulement.",
   "CPR.itemSheet.ammo.modifierMinimum": "Modificateur Minimum",

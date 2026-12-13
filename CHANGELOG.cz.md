@@ -8,6 +8,8 @@
 
 - allow migration wizard to scroll
 - allow mook sheets to scroll
+- correct the Critical Override ammunition example
+- allow GMs to view "hidden" combatants in the Combat Encounters tab
 
 ## Version 0.93.0
 

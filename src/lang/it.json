@@ -936,7 +936,7 @@
   "CPR.itemSheet.ammo.critCount": "Critical Dice Required",
   "CPR.itemSheet.ammo.critCountHint": "How many damage dice must reach the threshold to score a critical. 0 disables criticals.",
   "CPR.itemSheet.ammo.critOverride": "Critical Override",
-  "CPR.itemSheet.ammo.critOverrideHint": "Off keeps the weapon's own critical rule. Set replaces it with the values below — e.g. Expansive ammo lowering the threshold so 5s count.",
+  "CPR.itemSheet.ammo.critOverrideHint": "Off keeps the weapon's own critical rule. Set replaces it with the values below — e.g. Explosive ammo lowering the threshold so 5s count.",
   "CPR.itemSheet.ammo.critThreshold": "Critical Threshold",
   "CPR.itemSheet.ammo.critThresholdHint": "The value a single damage die must show (or beat) to count toward a critical — e.g. 5 makes 5s and 6s count. 0 = the die's max face only.",
   "CPR.itemSheet.ammo.modifierMinimum": "Modificatore Minimo",
