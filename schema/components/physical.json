@@ -12,10 +12,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "concealable",
-        "isConcealed"
-      ]
+      "required": ["concealable", "isConcealed"]
     },
     "brand": {
       "type": "string",
@@ -49,7 +46,7 @@
         "Esporma",
         "Eurobank",
         "Everest VentureWare",
-        "Faisal Customs",
+        "Faisal's Customs",
         "Federated Arms",
         "Fire Brand",
         "Gambler Workshop",
@@ -136,7 +133,5 @@
       ]
     }
   },
-  "required": [
-    "concealable"
-  ]
+  "required": ["concealable"]
 }
