@@ -1,6 +1,7 @@
 /* For stats that have 2 values (HP, Humanity, Luck, Emp) */
 .min-of-max-container {
   display: flex;
+  height: 1.625rem;
 
   input[type="number"] {
     min-width: 0;

@@ -2,12 +2,20 @@
 
 # Changelog
 
-## Unreleased
+## Version 1.1.0-alpha.2
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.1: the migration wizard and mook sheets scroll, the Critical Override ammunition example is corrected, GMs can view "hidden" combatants in the Combat Encounters tab, and localization updates.
 
 ### Bug Fixes
 
 - Stop legacy world migration failing on installed equipment saved without item data (#53).
 - Keep data-model validation on for ordinary edits in a brand-new world's first session (#40).
+
+### Testing
+
+- Pass all 382 unit tests. The licensed Foundry browser suite was not run for this preview.
 
 ## Version 1.1.0-alpha.1
 
@@ -125,6 +133,15 @@
 - Align browser tests with Foundry v14 settings menus, sheet configuration, token HUD glyphs, and Active Effect fields and numeric values.
 - Wait for nested cyberware deletion to complete before checking that the items were removed.
 - Validate all 482 browser cases on Foundry 14.370, including focused reruns of failed cases.
+
+## Version 0.93.1
+
+### Bug Fixes
+
+- allow migration wizard to scroll
+- allow mook sheets to scroll
+- correct the Critical Override ammunition example
+- allow GMs to view "hidden" combatants in the Combat Encounters tab
 
 ## Version 0.93.0
 

@@ -2,13 +2,20 @@
 
 # Registro modifiche
 
+## Version 0.93.1
+
+### Correzioni di bug
+
+- allow migration wizard to scroll
+- allow mook sheets to scroll
+
 ## Version 0.93.0
 
 ### Action Needed
 
+- **We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.**
 - The `/red` chat command has been removed. Use the `red` die modifier instead — e.g. `/r 1d10red`
 - `Big Knucks` now use `Melee Weapon` as their skill (not `Brawling`), we have intentionally not updated `Big Knucks` weapons on character/in world to avoid unexpected changes. GMs are advised to discuss the changes with players before manually correcting this error on actor sheets or replacing the item.
-- We recommend updating to 0.92.4 before updating to 0.93.0, it is the most well-tested path.
 
 #### Weapons & Ammo That Cannot Crit
 
@@ -202,7 +209,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 - Add Ukrainian Language support
 
-### Correzioni di bug
+### Bug Fixes
 
 - Fix term "Optional Slots" to "Option Slots"
 - Fix small layout bug with Item Sheet: Source/Page display
@@ -228,14 +235,14 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92
 
-### Bug Fixes
+### Correzioni di bug
 
 - Remove `templateVersion` from `system.json` which was causing a warning message in the Foundry Admin page.
 - Fixed issue where deleting a Compendia item that has installed items within it, would prompt the user to delete those internal installed items. Since Compendia items only store ephemeral installed-item data (and no real in-world) items exist, this would error or incorrectly delete corresponding in-world items.
 
 ## Version 0.89.2
 
-### Correzioni di bug
+### Bug Fixes
 
 - \#1130 - Fixed loading ammo into weapon upgrades.
 - \#1131 - Fixed issue where migration app would not scroll when many compendia caused overflow.
@@ -243,7 +250,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.1
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#1128 - Fixed visual bug related to weapon firemodes not showing state correctly.
 - Fix uprade weapons (e.g., underbarrel weapons) not rolling.
@@ -336,7 +343,7 @@ If you have imported the `Get EMP'd Macro` you will need to delete the copy in y
   - Remove the programatic band name handler
 - Ensure all SVGs have `width`/`height` set corectly to prevent known Firefox/PIXI bug
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#933 - Fix multiple compendium errors/missing values, thanks @Alexander Fokin
 - \#950 - Bolded DV checks in various items of the compendia
@@ -427,7 +434,7 @@ This means any instances where you have dragged an item from a compendium into a
 - Add CSS theming to all TextEditor instances (Notes, Descriptions, etc.)
 - Support for editing Active Effects on owned items
 
-### Bug Fixes
+### Correzioni di bug
 
 - A couple of minor CSS fixes
 - Facedown rolls correctly include reputation value.
@@ -460,7 +467,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versione 0.87.5
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
@@ -478,7 +485,7 @@ This means any instances where you have dragged an item from a compendium into a
     - Default: false
   - If enabled we will migrate Module provided compendia
 
-### Correzioni di bug
+### Bug Fixes
 
 - Fix some typos/wording in BC+ items
 - Add CSS overrides for Dice Tray module buttons
@@ -520,7 +527,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versione 0.87.2
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix Programs having `undefined` before their name in character sheets
 - Fix call to `cprBrandName` in Container sheet
@@ -1454,7 +1461,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Default images added for compendia. Images from <https://game-icons.net>. They can be accessed from the file browser in "systems/cyberpunk-red-core/icons/compendium/default".
 - The French translation has been updated to account for all strings in this release. (Thank you VinceKun!)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Borgware items (Shoulder Mount / Implanted Frames / MultiOptic Mount / Shoulder Array) are now classified as foundational cyberware and do not require a missing foundational item.
 - Code added so New Worlds will not immediately go through migration
@@ -1526,7 +1533,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added localization to places where it was not implemented. (!325)
 - Removed "Core" tag from Critical Injury and DV compendia (which should be imported) to make them distinct from "Skills - Core" and "Cyberware - Core" (which should NOT be imported). (!379)
 
-### Bug Fixes
+### Correzioni di bug
 
 - fixed #49 - The equipped glyph now takes the same space as the other two
 - fixed #158 - Stat padding fixed for LUCK and EMP, so that they have the same font size as the others
@@ -1599,7 +1606,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added a field for a static attack modifier on weapons.
 - Added a warning on cyberware install to remind users that installing cyberware also deducts from maximum humanity.
 
-### Bug Fixes
+### Correzioni di bug
 
 - 'Basic' skills (the ones that all characters have points in) now display as bold again (no issue to reference)
 - Token name now correctly displays in chat when rolling from a macro.
@@ -1643,7 +1650,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Foundation for roll glyphs embedded into chat cards implemented.
 - Many changes and fixes for data migration during updates.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Applying status condition icons no longer fails.
 - Custom pause animation no longer disappears on unpause/re-pause.
