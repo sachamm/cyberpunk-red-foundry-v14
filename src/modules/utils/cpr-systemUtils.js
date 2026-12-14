@@ -752,7 +752,10 @@ export default class CPRSystemUtils {
     const docTypes = [];
     const docDataModels = Object.entries(CONFIG[docClass].dataModels);
     docDataModels.forEach(([entityType, dataModel]) => {
-      if (dataModel.mixins.includes(mixinName)) {
+      if (
+        Array.isArray(dataModel?.mixins) &&
+        dataModel.mixins.includes(mixinName)
+      ) {
         docTypes.push(entityType);
       }
     });
@@ -768,9 +771,9 @@ export default class CPRSystemUtils {
    * @returns {Array} - array of document types which have the mixin
    */
   static getMixins(docType, docClass = "Item") {
-    return CONFIG[docClass].dataModels[docType].mixins.filter(
-      (t) => t !== "common",
-    );
+    const mixins = CONFIG[docClass].dataModels[docType]?.mixins;
+    if (!Array.isArray(mixins)) return [];
+    return mixins.filter((t) => t !== "common");
   }
 
   /**
