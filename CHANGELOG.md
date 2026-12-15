@@ -4,6 +4,10 @@
 
 ## Version 0.93.2
 
+### Bug Fixes
+
+- Fix weapon range table selections reverting after sheet updates
+
 ### Changes
 
 - installable items can now be filtered by size
