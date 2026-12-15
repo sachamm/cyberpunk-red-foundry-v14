@@ -1060,6 +1060,147 @@ test.describe("Document browser", () => {
     );
   });
 
+  test("cyberware size range narrows to items at or above the minimum", async ({
+    page: game,
+  }) => {
+    const nameTag = uniqueName("cyb-size");
+    const largeName = `${nameTag} large`;
+    const smallName = `${nameTag} small`;
+    await createItemClosed(game, { type: "cyberware", name: smallName });
+    const largeId = await createItemClosed(game, {
+      type: "cyberware",
+      name: largeName,
+    });
+    await updateItemFields(game, [
+      { id: largeId, changes: { "system.size": 3 } },
+    ]);
+
+    const documentBrowser = await openItemBrowser(game);
+    await waitForBrowserResultsSettled(documentBrowser);
+    const entries = documentBrowser.locator(".cpr-browser-entry");
+    const cyberwareBox = documentBrowser.locator(
+      '.cpr-browser-typebox[data-type="cyberware"]',
+    );
+
+    await searchItems(documentBrowser, nameTag);
+    await expect(entries).toHaveCount(2);
+    await expect(entries.locator(".item-header-name")).toHaveText([
+      largeName,
+      smallName,
+    ]);
+
+    await cyberwareBox.locator(".cpr-browser-collapse-toggle").click();
+    const sizeRow = cyberwareBox
+      .locator(".cpr-browser-range-row")
+      .filter({ hasText: "Size" });
+    await expect(sizeRow.locator("label")).toHaveText("Size");
+    const sizeMin = sizeRow.locator(".cpr-browser-range-min");
+    await sizeMin.fill("2");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(1);
+    await expect(entries.first().locator(".item-header-name")).toHaveText(
+      largeName,
+    );
+
+    await sizeMin.fill("");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(2);
+  });
+
+  test("program size range narrows to items at or above the minimum", async ({
+    page: game,
+  }) => {
+    const nameTag = uniqueName("prog-size");
+    const largeName = `${nameTag} large`;
+    const smallName = `${nameTag} small`;
+    await createItemClosed(game, { type: "program", name: smallName });
+    const largeId = await createItemClosed(game, {
+      type: "program",
+      name: largeName,
+    });
+    await updateItemFields(game, [
+      { id: largeId, changes: { "system.size": 3 } },
+    ]);
+
+    const documentBrowser = await openItemBrowser(game);
+    await waitForBrowserResultsSettled(documentBrowser);
+    const entries = documentBrowser.locator(".cpr-browser-entry");
+    const programBox = documentBrowser.locator(
+      '.cpr-browser-typebox[data-type="program"]',
+    );
+
+    await searchItems(documentBrowser, nameTag);
+    await expect(entries).toHaveCount(2);
+    await expect(entries.locator(".item-header-name")).toHaveText([
+      largeName,
+      smallName,
+    ]);
+
+    await programBox.locator(".cpr-browser-collapse-toggle").click();
+    const sizeRow = programBox
+      .locator(".cpr-browser-range-row")
+      .filter({ hasText: "Size" });
+    await expect(sizeRow.locator("label")).toHaveText("Size");
+    const sizeMin = sizeRow.locator(".cpr-browser-range-min");
+    await sizeMin.fill("2");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(1);
+    await expect(entries.first().locator(".item-header-name")).toHaveText(
+      largeName,
+    );
+
+    await sizeMin.fill("");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(2);
+  });
+
+  test("upgrade size range narrows to items at or above the minimum", async ({
+    page: game,
+  }) => {
+    const nameTag = uniqueName("upg-size");
+    const largeName = `${nameTag} large`;
+    const smallName = `${nameTag} small`;
+    await createItemClosed(game, { type: "itemUpgrade", name: smallName });
+    const largeId = await createItemClosed(game, {
+      type: "itemUpgrade",
+      name: largeName,
+    });
+    await updateItemFields(game, [
+      { id: largeId, changes: { "system.size": 3 } },
+    ]);
+
+    const documentBrowser = await openItemBrowser(game);
+    await waitForBrowserResultsSettled(documentBrowser);
+    const entries = documentBrowser.locator(".cpr-browser-entry");
+    const upgradeBox = documentBrowser.locator(
+      '.cpr-browser-typebox[data-type="itemUpgrade"]',
+    );
+
+    await searchItems(documentBrowser, nameTag);
+    await expect(entries).toHaveCount(2);
+    await expect(entries.locator(".item-header-name")).toHaveText([
+      largeName,
+      smallName,
+    ]);
+
+    await upgradeBox.locator(".cpr-browser-collapse-toggle").click();
+    const sizeRow = upgradeBox
+      .locator(".cpr-browser-range-row")
+      .filter({ hasText: "Size" });
+    await expect(sizeRow.locator("label")).toHaveText("Size");
+    const sizeMin = sizeRow.locator(".cpr-browser-range-min");
+    await sizeMin.fill("2");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(1);
+    await expect(entries.first().locator(".item-header-name")).toHaveText(
+      largeName,
+    );
+
+    await sizeMin.fill("");
+    await sizeMin.blur();
+    await expect(entries).toHaveCount(2);
+  });
+
   test("renders every indexed result once loading settles and shows an empty state for no matches", async ({
     page: game,
   }) => {
