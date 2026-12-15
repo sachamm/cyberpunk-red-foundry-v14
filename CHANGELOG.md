@@ -12,6 +12,10 @@
 
 - installable items can now be filtered by size
 
+### Bug Fixes
+
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
+
 ## Version 0.93.1
 
 ### Bug Fixes
