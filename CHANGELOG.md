@@ -4,17 +4,18 @@
 
 ## Version 0.93.2
 
+### Action Needed
+
+If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
+
 ### Bug Fixes
 
 - Fix weapon range table selections reverting after sheet updates
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 
 ### Changes
 
 - installable items can now be filtered by size
-
-### Bug Fixes
-
-- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 
 ## Version 0.93.1
 
