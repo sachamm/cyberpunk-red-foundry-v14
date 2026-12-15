@@ -2,6 +2,16 @@
 
 # Registro de Cambios
 
+## Version 0.93.2
+
+### Corrección de Errores
+
+- Fix weapon range table selections reverting after sheet updates
+
+### Cambios
+
+- installable items can now be filtered by size
+
 ## Version 0.93.1
 
 ### Corrección de Errores
@@ -138,7 +148,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 - Add the Medtech's `Medical Tech Skill` & `Surgery Skill` to the list of available Role Abilities when configuring Active Effects
 - Restore `Medical Tech (Cryosystem Operation)` role ability to Medtech role item in the Core compendium.
 
-### New Features
+### Nuevas Características
 
 ## Version 0.92.3
 
@@ -211,7 +221,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 - Add Ukrainian Language support
 
-### Bug Fixes
+### Corrección de Errores
 
 - Fix term "Optional Slots" to "Option Slots"
 - Fix small layout bug with Item Sheet: Source/Page display
@@ -224,7 +234,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92.1
 
-### Bug Fixes
+### Corrección de Errores
 
 - Fix HP/Humanity interacting with the mouse scrollwheel
 - Fix bug preventing extended magazines from modifying weapon ammo count
@@ -244,7 +254,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.2
 
-### Bug Fixes
+### Corrección de Errores
 
 - \#1130 - Fixed loading ammo into weapon upgrades.
 - \#1131 - Fixed issue where migration app would not scroll when many compendia caused overflow.
@@ -252,7 +262,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.1
 
-### Bug Fixes
+### Corrección de Errores
 
 - \#1128 - Fixed visual bug related to weapon firemodes not showing state correctly.
 - Fix uprade weapons (e.g., underbarrel weapons) not rolling.
@@ -417,7 +427,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 **WARNING**: IF YOU HAVE UPDATED FROM `0.88.0`/FOUNDRY V11, THIS WAS WRONG (but not your fault). YOU NEED TO ROLL BACK TO THE BACKUP YOU MADE / FOUNDRY V10, THEN UPDATE TO THIS VERSION. AGAIN, **ROLL BACK TO FOUNDRY V10 AND YOUR BACKUP THAT YOU MADE IN CPR `0.87.6`**, THEN UPDATE DIRECTLY TO `V0.88.1`. Come to the discord if you are confused.
 
-### Bug Fixes
+### Corrección de Errores
 
 - Actually fix a (Foundry) bug where unlinked tokens were losing all of their items.
 
@@ -463,13 +473,13 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versión 0.87.6
 
-### Bug Fixes
+### Corrección de Errores
 
 - Fix a bug where world items with items installed wouldn't render (introduced in last hotfix).
 
 ## Versión 0.87.5
 
-### Corrección de Errores
+### Bug Fixes
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
@@ -487,7 +497,7 @@ This means any instances where you have dragged an item from a compendium into a
     - Default: false
   - If enabled we will migrate Module provided compendia
 
-### Bug Fixes
+### Corrección de Errores
 
 - Fix some typos/wording in BC+ items
 - Add CSS overrides for Dice Tray module buttons
@@ -506,7 +516,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versión 0.87.3
 
-### Bug Fixes
+### Corrección de Errores
 
 - \#808 - Installed items in a mook were mapped to the wrong mook \_id, this has been fixed.
 - \#812 - Some roles were missing the bonuses data point as an empty array.
@@ -1249,7 +1259,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Versión 0.79.0 | Fecha: 2021-09-11
 
-### New Features
+### Nuevas Características
 
 - Added support for automatic damage application on Characters and Mooks.
   - The damage chat card of weapon attacks now has an additional button to apply the damage to the selected tokens.
@@ -1300,7 +1310,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Versión 0.78.0 | Fecha: 2021-08-03
 
-### New Features
+### Nuevas Características
 
 - Cyberware Items which act as weapons can now be configured as such
   - Core Rule Book Examples: Popup Weapons, Big Knucks, Wolvers, etc
@@ -1359,7 +1369,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - The container sheet inventory will now stretch with the window length vertically
 - Many, many little tweaks and improvements to the French translation (thank you @h.gelis and @thevincekun)
 
-### Bug Fixes
+### Corrección de Errores
 
 - Fixed #263: New containers now show infinite stock option, as they are initialized as a shop.
 - Fix #265, #266, #267: Gear tab now remembers scroll position.
@@ -1385,7 +1395,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Migrated the source code to work with foundry version 0.8.X
 - Rewrote the migration code support new features from foundry 0.8.X
 
-### New Features
+### Nuevas Características
 
 - Improvements have been added to the cyberware tab. For foundational cyberware that has no optional slots (such as Borgware), no Used/Total is displayed in the title.
 - Added options to choose how to display the skill values for the mook character sheet. Now one can show it in the same way as it is printed in the book. Please look at the settings for this.
@@ -1463,7 +1473,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Default images added for compendia. Images from <https://game-icons.net>. They can be accessed from the file browser in "systems/cyberpunk-red-core/icons/compendium/default".
 - The French translation has been updated to account for all strings in this release. (Thank you VinceKun!)
 
-### Bug Fixes
+### Corrección de Errores
 
 - Borgware items (Shoulder Mount / Implanted Frames / MultiOptic Mount / Shoulder Array) are now classified as foundational cyberware and do not require a missing foundational item.
 - Code added so New Worlds will not immediately go through migration
@@ -1492,7 +1502,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Versión 0.76.0 | Fecha: 2021-05-26
 
-### New Features
+### Nuevas Características
 
 - FnWeather made a great video demonstrating some of the following changes which you can find here: <https://www.youtube.com/watch?v=csgB6c5KhkU>. Thanks to him!
 - Added "Option Slots Size" for optional cyberware. This allows proper tracking of cyberware that can use no slots, or multiple slots. By default when first updating to this version all cyberware has an assumed slot size of 1. Please update your optional cyberware accordingly in line with the core rulebook.
@@ -1526,7 +1536,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
   - The suppressive fire option is now considered in mook sheets (same as character sheets, see issue #195).
   - Portrait added in an expandable frame.
 
-### Changes
+### Cambios
 
 - Setting the autofire maximum multiplier on an item will now be taken into account when rolling damage for autofire damage rolls. For weapons defined in the core rules (SMG, H. SMG & Assault Rifles) leaving this as 0 will utilize the core rule set for those items. You can over-ride the core rules (for homebrew) by actually setting this to a non-zero amount. If you set the multiplier in the roll dialog to a value higher than the allowable value, it will default to the maximum allowable multiplier.
 - Characters are now linked to their token by default, Mooks are not.
@@ -1535,7 +1545,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added localization to places where it was not implemented. (!325)
 - Removed "Core" tag from Critical Injury and DV compendia (which should be imported) to make them distinct from "Skills - Core" and "Cyberware - Core" (which should NOT be imported). (!379)
 
-### Bug Fixes
+### Corrección de Errores
 
 - fixed #49 - The equipped glyph now takes the same space as the other two
 - fixed #158 - Stat padding fixed for LUCK and EMP, so that they have the same font size as the others
@@ -1608,7 +1618,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added a field for a static attack modifier on weapons.
 - Added a warning on cyberware install to remind users that installing cyberware also deducts from maximum humanity.
 
-### Bug Fixes
+### Corrección de Errores
 
 - 'Basic' skills (the ones that all characters have points in) now display as bold again (no issue to reference)
 - Token name now correctly displays in chat when rolling from a macro.
@@ -1652,7 +1662,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Foundation for roll glyphs embedded into chat cards implemented.
 - Many changes and fixes for data migration during updates.
 
-### Bug Fixes
+### Corrección de Errores
 
 - Applying status condition icons no longer fails.
 - Custom pause animation no longer disappears on unpause/re-pause.

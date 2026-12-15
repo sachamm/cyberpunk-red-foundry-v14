@@ -2,6 +2,16 @@
 
 # Registro modifiche
 
+## Version 0.93.2
+
+### Correzioni di bug
+
+- Fix weapon range table selections reverting after sheet updates
+
+### Changes
+
+- installable items can now be filtered by size
+
 ## Version 0.93.1
 
 ### Correzioni di bug
@@ -211,7 +221,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 - Add Ukrainian Language support
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix term "Optional Slots" to "Option Slots"
 - Fix small layout bug with Item Sheet: Source/Page display
@@ -224,7 +234,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92.1
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix HP/Humanity interacting with the mouse scrollwheel
 - Fix bug preventing extended magazines from modifying weapon ammo count
@@ -244,7 +254,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.2
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#1130 - Fixed loading ammo into weapon upgrades.
 - \#1131 - Fixed issue where migration app would not scroll when many compendia caused overflow.
@@ -252,7 +262,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.1
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#1128 - Fixed visual bug related to weapon firemodes not showing state correctly.
 - Fix uprade weapons (e.g., underbarrel weapons) not rolling.
@@ -417,7 +427,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 **WARNING**: IF YOU HAVE UPDATED FROM `0.88.0`/FOUNDRY V11, THIS WAS WRONG (but not your fault). YOU NEED TO ROLL BACK TO THE BACKUP YOU MADE / FOUNDRY V10, THEN UPDATE TO THIS VERSION. AGAIN, **ROLL BACK TO FOUNDRY V10 AND YOUR BACKUP THAT YOU MADE IN CPR `0.87.6`**, THEN UPDATE DIRECTLY TO `V0.88.1`. Come to the discord if you are confused.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Actually fix a (Foundry) bug where unlinked tokens were losing all of their items.
 
@@ -463,13 +473,13 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versione 0.87.6
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix a bug where world items with items installed wouldn't render (introduced in last hotfix).
 
 ## Versione 0.87.5
 
-### Correzioni di bug
+### Bug Fixes
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
@@ -487,7 +497,7 @@ This means any instances where you have dragged an item from a compendium into a
     - Default: false
   - If enabled we will migrate Module provided compendia
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix some typos/wording in BC+ items
 - Add CSS overrides for Dice Tray module buttons
@@ -506,7 +516,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versione 0.87.3
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#808 - Installed items in a mook were mapped to the wrong mook \_id, this has been fixed.
 - \#812 - Some roles were missing the bonuses data point as an empty array.
@@ -1359,7 +1369,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - The container sheet inventory will now stretch with the window length vertically
 - Many, many little tweaks and improvements to the French translation (thank you @h.gelis and @thevincekun)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fixed #263: New containers now show infinite stock option, as they are initialized as a shop.
 - Fix #265, #266, #267: Gear tab now remembers scroll position.
@@ -1463,7 +1473,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Default images added for compendia. Images from <https://game-icons.net>. They can be accessed from the file browser in "systems/cyberpunk-red-core/icons/compendium/default".
 - The French translation has been updated to account for all strings in this release. (Thank you VinceKun!)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Borgware items (Shoulder Mount / Implanted Frames / MultiOptic Mount / Shoulder Array) are now classified as foundational cyberware and do not require a missing foundational item.
 - Code added so New Worlds will not immediately go through migration
@@ -1535,7 +1545,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added localization to places where it was not implemented. (!325)
 - Removed "Core" tag from Critical Injury and DV compendia (which should be imported) to make them distinct from "Skills - Core" and "Cyberware - Core" (which should NOT be imported). (!379)
 
-### Bug Fixes
+### Correzioni di bug
 
 - fixed #49 - The equipped glyph now takes the same space as the other two
 - fixed #158 - Stat padding fixed for LUCK and EMP, so that they have the same font size as the others
@@ -1608,7 +1618,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added a field for a static attack modifier on weapons.
 - Added a warning on cyberware install to remind users that installing cyberware also deducts from maximum humanity.
 
-### Bug Fixes
+### Correzioni di bug
 
 - 'Basic' skills (the ones that all characters have points in) now display as bold again (no issue to reference)
 - Token name now correctly displays in chat when rolling from a macro.
@@ -1652,7 +1662,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Foundation for roll glyphs embedded into chat cards implemented.
 - Many changes and fixes for data migration during updates.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Applying status condition icons no longer fails.
 - Custom pause animation no longer disappears on unpause/re-pause.
