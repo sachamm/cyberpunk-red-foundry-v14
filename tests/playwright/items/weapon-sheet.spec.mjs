@@ -4,6 +4,7 @@ import {
   closeDocSheet,
   createItemViaUI,
   expectSheetRendered,
+  openCompendiumPack,
   openItemSettings,
   reopenItemSheetViaUI,
   setItemField,
@@ -27,6 +28,235 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Weapon item sheet", () => {
+  test("keeps custom range tables on attackable items and allows N/A", async ({
+    page: game,
+  }) => {
+    const previousPack = await game.evaluate(() =>
+      game.settings.get(game.system.id, "dvRollTableCompendium"),
+    );
+    const packId = await game.evaluate(async (name) => {
+      const pack = await globalThis.CompendiumCollection.createCompendium({
+        name,
+        label: "Custom range table test",
+        type: "RollTable",
+        package: game.world.id,
+      });
+      await pack.configure({ locked: false });
+      return pack.collection;
+    }, `range-table-${Date.now()}`);
+
+    try {
+      const pack = await openCompendiumPack(game, packId);
+      await pack.locator("button.create-entry").click();
+      const create = game
+        .locator(".application.dialog")
+        .filter({ has: game.locator('input[name="name"]') });
+      await create.locator('input[name="name"]').fill("Number");
+      await create.locator('button[data-action="ok"]').click();
+      await expect(create).toHaveCount(0);
+      const tableSheet = game.locator(".application.roll-table-sheet");
+      await expect(tableSheet).toBeVisible();
+      await tableSheet.locator('[data-action="close"]').click();
+      await pack.locator('[data-action="close"]').click();
+      await game.evaluate(
+        (id) => game.settings.set(game.system.id, "dvRollTableCompendium", id),
+        packId,
+      );
+
+      for (const type of ["weapon", "cyberware", "itemUpgrade"]) {
+        await test.step(`custom range table on ${type}`, async () => {
+          const itemId = await createItemViaUI(game, {
+            type,
+            name: uniqueName(`${type}-custom-range`),
+          });
+          let sheetId = await expectSheetRendered(game, {
+            collection: "items",
+            id: itemId,
+          });
+          if (type !== "weapon") {
+            await toggleItemCheckbox(game, {
+              sheetId,
+              itemId,
+              target:
+                type === "cyberware"
+                  ? "system.isWeapon"
+                  : "system.modifiers.secondaryWeapon.configured",
+              expected: true,
+            });
+          }
+          await toggleItemCheckbox(game, {
+            sheetId,
+            itemId,
+            target: "system.isRanged",
+            expected: true,
+          });
+          await setItemSelected(game, {
+            sheetId,
+            itemId,
+            name: "system.dvTable",
+            value: "Number",
+          });
+          await closeDocSheet(game, { collection: "items", id: itemId });
+          sheetId = await reopenItemSheetViaUI(game, itemId);
+          let settings = await openItemSettings(game, sheetId);
+          await expect(
+            settings.locator('select[name="system.dvTable"]'),
+          ).toHaveValue("Number");
+          await setItemField(game, {
+            sheetId,
+            itemId,
+            name: "system.price.market",
+            path: "system.price.market",
+            value: 110,
+          });
+          await closeDocSheet(game, { collection: "items", id: itemId });
+          sheetId = await reopenItemSheetViaUI(game, itemId);
+          settings = await openItemSettings(game, sheetId);
+          await expect(
+            settings.locator('select[name="system.dvTable"]'),
+          ).toHaveValue("Number");
+          await setItemSelected(game, {
+            sheetId,
+            itemId,
+            name: "system.dvTable",
+            value: "",
+          });
+          await closeDocSheet(game, { collection: "items", id: itemId });
+          sheetId = await reopenItemSheetViaUI(game, itemId);
+          settings = await openItemSettings(game, sheetId);
+          await expect(
+            settings.locator('select[name="system.dvTable"]'),
+          ).toHaveValue("");
+          await expect(
+            settings.locator('select[name="system.dvTable"] option:checked'),
+          ).toHaveText("N/A");
+          await closeDocSheet(game, { collection: "items", id: itemId });
+        });
+      }
+    } finally {
+      await game.evaluate(
+        async ({ previousPack, packId }) => {
+          await game.settings.set(
+            game.system.id,
+            "dvRollTableCompendium",
+            previousPack,
+          );
+          await game.packs.get(packId)?.deleteCompendium();
+        },
+        { previousPack, packId },
+      );
+    }
+  });
+
+  test("persists range table selections on new and imported weapons", async ({
+    page: game,
+  }) => {
+    const created = await createWeaponSheet(game, "weapon-range-table");
+    await toggleItemCheckbox(game, {
+      ...created,
+      target: "system.isRanged",
+      expected: true,
+    });
+    await closeDocSheet(game, { collection: "items", id: created.itemId });
+    const originalIds = await game.evaluate(() =>
+      game.items.map((item) => item.id),
+    );
+
+    const pack = await openCompendiumPack(
+      game,
+      "cyberpunk-red-core.core_weapons",
+    );
+    const entry = pack.locator(
+      '.directory-item[data-entry-id="Y433cjlB1uVHPysk"]',
+    );
+    await entry.click({ button: "right" });
+    await game
+      .locator("#context-menu .context-item", { hasText: "Import Entry" })
+      .click();
+    await expect
+      .poll(() =>
+        game.evaluate(
+          (ids) =>
+            game.items.some(
+              (item) => !ids.includes(item.id) && item.name === "Heavy Pistol",
+            ),
+          originalIds,
+        ),
+      )
+      .toBe(true);
+    const importedId = await game.evaluate(
+      (ids) =>
+        game.items.find(
+          (item) => !ids.includes(item.id) && item.name === "Heavy Pistol",
+        )?.id,
+      originalIds,
+    );
+    expect(importedId).toBeTruthy();
+    const importedSheetId = await expectSheetRendered(game, {
+      collection: "items",
+      id: importedId,
+    });
+    await pack.locator('[data-action="close"]').click();
+    await closeDocSheet(game, { collection: "items", id: importedId });
+
+    for (const weapon of [
+      { ...created, table: "DV Pistol" },
+      {
+        itemId: importedId,
+        sheetId: importedSheetId,
+        table: "DV Assault Rifle",
+      },
+    ]) {
+      await test.step(`save and reopen ${weapon.table}`, async () => {
+        const sheetId = await reopenItemSheetViaUI(game, weapon.itemId);
+        const settings = await openItemSettings(game, sheetId);
+        await settings
+          .locator('select[name="system.dvTable"]')
+          .selectOption(weapon.table);
+        await expect
+          .poll(() =>
+            game.evaluate(
+              (id) => game.items.get(id)._source.system.dvTable,
+              weapon.itemId,
+            ),
+          )
+          .toBe(weapon.table);
+        await closeDocSheet(game, {
+          collection: "items",
+          id: weapon.itemId,
+        });
+        const reopenedId = await reopenItemSheetViaUI(game, weapon.itemId);
+        const reopened = await openItemSettings(game, reopenedId);
+        await expect(
+          reopened.locator('select[name="system.dvTable"]'),
+        ).toHaveValue(weapon.table);
+        await setItemField(game, {
+          sheetId: reopenedId,
+          itemId: weapon.itemId,
+          name: "system.price.market",
+          path: "system.price.market",
+          value: 105,
+        });
+        await closeDocSheet(game, {
+          collection: "items",
+          id: weapon.itemId,
+        });
+        const finalId = await reopenItemSheetViaUI(game, weapon.itemId);
+        const finalSheet = await openItemSettings(game, finalId);
+        await expect(
+          finalSheet.locator('select[name="system.dvTable"]'),
+        ).toHaveValue(weapon.table);
+        await expect(
+          finalSheet.locator('input[name="system.price.market"]'),
+        ).toHaveValue("105");
+        await closeDocSheet(game, {
+          collection: "items",
+          id: weapon.itemId,
+        });
+      });
+    }
+  });
+
   test("edits quality, attack, armor, and upgrade-slot settings", async ({
     page: game,
   }) => {
