@@ -4,9 +4,14 @@
 
 ## Version 0.93.2
 
+### Требует внимания
+
+If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
+
 ### Исправления
 
 - Fix weapon range table selections reverting after sheet updates
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 
 ### Изменения
 
@@ -397,7 +402,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 \*\*If you are currently migrating from a version prior to `0.88`, the above does not apply (as the migration script has been fixed).
 
-### Исправления
+### Bug Fixes
 
 - \#856 - Fix token targeting chat cards spoiling actor names, use token names instead.
 - Fix weapons moved to stash not applying correct amount of ammo stack
@@ -423,7 +428,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 ## Версия 0.88.1
 
-### Action Needed
+### Требует внимания
 
 **WARNING**: IF YOU HAVE UPDATED FROM `0.88.0`/FOUNDRY V11, THIS WAS WRONG (but not your fault). YOU NEED TO ROLL BACK TO THE BACKUP YOU MADE / FOUNDRY V10, THEN UPDATE TO THIS VERSION. AGAIN, **ROLL BACK TO FOUNDRY V10 AND YOUR BACKUP THAT YOU MADE IN CPR `0.87.6`**, THEN UPDATE DIRECTLY TO `V0.88.1`. Come to the discord if you are confused.
 
@@ -446,7 +451,7 @@ This means any instances where you have dragged an item from a compendium into a
 - Add CSS theming to all TextEditor instances (Notes, Descriptions, etc.)
 - Support for editing Active Effects on owned items
 
-### Bug Fixes
+### Исправления
 
 - A couple of minor CSS fixes
 - Facedown rolls correctly include reputation value.
@@ -479,7 +484,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Версия 0.87.5
 
-### Bug Fixes
+### Исправления
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
