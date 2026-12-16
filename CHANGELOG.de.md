@@ -4,9 +4,14 @@
 
 ## Version 0.93.2
 
+### Action Needed
+
+If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
+
 ### Fehlerbehebungen
 
 - Fix weapon range table selections reverting after sheet updates
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 
 ### Änderungen
 
@@ -397,7 +402,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 \*\*If you are currently migrating from a version prior to `0.88`, the above does not apply (as the migration script has been fixed).
 
-### Fehlerbehebungen
+### Bug Fixes
 
 - \#856 - Fix token targeting chat cards spoiling actor names, use token names instead.
 - Fix weapons moved to stash not applying correct amount of ammo stack
@@ -446,7 +451,7 @@ This means any instances where you have dragged an item from a compendium into a
 - Add CSS theming to all TextEditor instances (Notes, Descriptions, etc.)
 - Support for editing Active Effects on owned items
 
-### Bug Fixes
+### Fehlerbehebungen
 
 - A couple of minor CSS fixes
 - Facedown rolls correctly include reputation value.
@@ -479,7 +484,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Version 0.86.1 | Datum: 5023-02-05
 
-### Bug Fixes
+### Fehlerbehebungen
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
