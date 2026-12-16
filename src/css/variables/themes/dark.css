@@ -41,6 +41,7 @@ html[data-cpr-theme="dark"] {
   /* UI Colors */
   --cpr-checkbox-disabled-color: #999;
   --cpr-checkbox-unchecked-color: #999;
+  --cpr-scrollbar: #3c4a4a;
 
   /* Chips */
   --cpr-chip-blue: #6495ed;
