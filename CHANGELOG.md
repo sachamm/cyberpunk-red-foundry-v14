@@ -13,6 +13,7 @@ If any of your actors were affected by runaway stacking bonuses applied to STATs
 - Fix weapon range table selections reverting after sheet updates
 - Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 - Correct `Faisal's Customs` brand name
+- Show when audio tracks have loop enabled
 
 ### Changes
 
