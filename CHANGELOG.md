@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 1.1.0
+
+### Distribution
+
+- Publish the 1.1.0 previews as a public release on the existing update channel. It includes upstream Cyberpunk RED releases 0.93.0, 0.93.1 and 0.93.2 and the fork changes listed under 1.1.0-alpha.1 to 1.1.0-alpha.3 below. Follow the 1.1.0-alpha.3 Action Needed note for actors affected by stacking STAT bonuses.
+
+### Testing
+
+- Pass all 382 unit tests. The licensed Foundry browser suite was not run for this release.
+
 ## Version 1.1.0-alpha.3
 
 ### Upstream
