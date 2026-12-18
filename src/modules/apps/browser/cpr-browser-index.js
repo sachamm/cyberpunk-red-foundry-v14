@@ -77,6 +77,7 @@ export default class CPRBrowserIndex {
     "system.overrides.damage.mode",
     "system.overrides.damage.value",
     "system.amount",
+    "system.size",
     "system.humanityLoss.static",
     "system.humanityLoss.roll",
     "system.atk",
