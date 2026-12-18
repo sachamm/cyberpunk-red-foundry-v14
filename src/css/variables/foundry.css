@@ -21,7 +21,7 @@
   --color-text-selection-bg: var(--cpr-background-border);
   --color-shadow-primary: var(--cpr-background-border);
   --color-shadow-highlight: var(--cpr-background-foundry-hover);
-  --color-scrollbar: var(--cpr-background-border);
+  --color-scrollbar: var(--cpr-scrollbar);
   --fa-inverse: var(--cpr-background-window);
   --hr-border: 0;
   --hr-gradient: linear-gradient(
