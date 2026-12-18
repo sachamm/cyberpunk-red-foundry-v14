@@ -81,6 +81,13 @@ async function rofChipText(game, sheetId) {
   return ((await chip.textContent()) ?? "").trim();
 }
 
+// The header chip(s) carrying the item's size (chip text "Size {value}").
+function sizeChips(game, sheetId) {
+  return region(game, sheetId, ".item-header-chips .cpr-browser-chip").filter({
+    hasText: "Size",
+  });
+}
+
 // --- Owned-upgrade wiring helpers (mirroring weapon-upgrades.spec.mjs) --------
 
 // Render an embedded (actor-owned) item's own sheet and return its DOM element
@@ -319,6 +326,29 @@ test.describe("Item sheet header (read-only chip layout)", () => {
       await regionText(game, no.sheetId, ".item-header-chips"),
     ).not.toContain("Concealable");
     await closeDocSheet(game, { collection: "items", id: no.id });
+  });
+
+  test("the Size chip appears only when size is greater than 1", async ({
+    page: game,
+  }) => {
+    for (const type of ["cyberware", "program", "itemUpgrade"]) {
+      const defaultSize = await createItemSheet(game, {
+        type,
+        prefix: `${type}-size-default`,
+      });
+      expect(await sizeChips(game, defaultSize.sheetId).count()).toBe(0);
+      await closeDocSheet(game, { collection: "items", id: defaultSize.id });
+
+      const large = await createItemSheet(game, {
+        type,
+        prefix: `${type}-size-large`,
+        system: { size: 3 },
+      });
+      const chip = sizeChips(game, large.sheetId);
+      await expect(chip).toHaveCount(1);
+      expect((await chip.textContent()).trim()).toBe("Size 3");
+      await closeDocSheet(game, { collection: "items", id: large.id });
+    }
   });
 
   // ---- Promotions (brand / price / sources out of the chip row) -----------

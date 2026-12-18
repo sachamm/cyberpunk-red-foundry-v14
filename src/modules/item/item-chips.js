@@ -50,6 +50,7 @@ const CHIP = {
   seats: "CPR.browser.chip.seats",
   shieldHp: "CPR.browser.chip.shieldHp",
   slots: "CPR.browser.chip.slots",
+  size: "CPR.browser.chip.size",
   spd: "CPR.browser.chip.spd",
   stat: "CPR.browser.chip.stat",
   suppressiveFire: "CPR.browser.chip.suppressiveFire",
@@ -100,6 +101,9 @@ const enumLabel = (map, value) => {
 // The first strictly-positive number among the candidates, or undefined.
 const firstPositive = (...values) =>
   values.find((value) => typeof value === "number" && value > 0);
+
+// A size chip shown only when size is greater than 1.
+const sizeChip = (s) => (s.size > 1 ? valued(CHIP.size, s.size) : null);
 
 /**
  * Whether an attackable-mixin type is an actual weapon for chip purposes.
@@ -238,6 +242,7 @@ const OWN_CHIP_BUILDERS = {
       enumLabel(CPR.cyberwareInstallList, s.installLocation),
     ),
     ratio(CHIP.slots, s.installedItems?.usedSlots, s.installedItems?.slots),
+    sizeChip(s),
   ],
 
   criticalInjury: (s) => [
@@ -252,6 +257,8 @@ const OWN_CHIP_BUILDERS = {
     ),
   ],
 
+  itemUpgrade: (s) => [sizeChip(s)],
+
   program: (s) => {
     const isBlackIce = s.class === "blackice";
     return [
@@ -261,6 +268,7 @@ const OWN_CHIP_BUILDERS = {
       isBlackIce ? positive(CHIP.per, s.per) : null,
       isBlackIce ? positive(CHIP.spd, s.spd) : null,
       isBlackIce ? present(CHIP.damage, s.damage?.blackIce) : null,
+      sizeChip(s),
     ];
   },
 

@@ -102,8 +102,8 @@ export default class CPRItem extends Item {
       }
     }
     if (this.type === "weapon") {
-      cprData["system.dvTable"] =
-        data["system.dvTable"] === null ? "" : data["system.dvTable"];
+      if (data["system.dvTable"] === null) cprData["system.dvTable"] = "";
+      if (data.system?.dvTable === null) cprData.system.dvTable = "";
     }
 
     // If an AE has a usage !== "toggled", then any active effects should not be disabled

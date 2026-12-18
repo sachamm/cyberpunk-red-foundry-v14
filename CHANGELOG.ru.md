@@ -2,12 +2,30 @@
 
 # Журнал изменений
 
+## Version 0.93.2
+
+### Требует внимания
+
+If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
+
+### Исправления
+
+- Fix weapon range table selections reverting after sheet updates
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
+- Correct `Faisal's Customs` brand name
+
+### Изменения
+
+- installable items can now be filtered by size
+
 ## Version 0.93.1
 
 ### Исправления
 
 - allow migration wizard to scroll
 - allow mook sheets to scroll
+- correct the Critical Override ammunition example
+- allow GMs to view "hidden" combatants in the Combat Encounters tab
 
 ## Version 0.93.0
 
@@ -209,7 +227,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 - Add Ukrainian Language support
 
-### Bug Fixes
+### Исправления
 
 - Fix term "Optional Slots" to "Option Slots"
 - Fix small layout bug with Item Sheet: Source/Page display
@@ -222,7 +240,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92.1
 
-### Bug Fixes
+### Исправления
 
 - Fix HP/Humanity interacting with the mouse scrollwheel
 - Fix bug preventing extended magazines from modifying weapon ammo count
@@ -242,7 +260,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.2
 
-### Bug Fixes
+### Исправления
 
 - \#1130 - Fixed loading ammo into weapon upgrades.
 - \#1131 - Fixed issue where migration app would not scroll when many compendia caused overflow.
@@ -385,7 +403,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 \*\*If you are currently migrating from a version prior to `0.88`, the above does not apply (as the migration script has been fixed).
 
-### Исправления
+### Bug Fixes
 
 - \#856 - Fix token targeting chat cards spoiling actor names, use token names instead.
 - Fix weapons moved to stash not applying correct amount of ammo stack
@@ -461,7 +479,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Версия 0.87.6
 
-### Bug Fixes
+### Исправления
 
 - Fix a bug where world items with items installed wouldn't render (introduced in last hotfix).
 
@@ -485,7 +503,7 @@ This means any instances where you have dragged an item from a compendium into a
     - Default: false
   - If enabled we will migrate Module provided compendia
 
-### Bug Fixes
+### Исправления
 
 - Fix some typos/wording in BC+ items
 - Add CSS overrides for Dice Tray module buttons
@@ -504,7 +522,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Версия 0.87.3
 
-### Bug Fixes
+### Исправления
 
 - \#808 - Installed items in a mook were mapped to the wrong mook \_id, this has been fixed.
 - \#812 - Some roles were missing the bonuses data point as an empty array.
