@@ -572,3 +572,13 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     font-family: var(--cpr-font-pause);
   }
 }
+
+/************************
+ * Playlist Loop States *
+ ************************/
+
+#playlists button[data-action="soundRepeat"]:not(.inactive) {
+  color: var(--cpr-background-toggle-checked);
+  background-color: var(--cpr-background-tab-underlay);
+  border-radius: 0.25rem;
+}

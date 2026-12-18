@@ -71,6 +71,32 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   }
 
   /**
+   * Strip active-effect overrides from the submitted form data. Stat inputs are
+   * bound to effect-modified values, and AppV2 resubmits every field on any
+   * change, so without this guard an update would persist the modified value as
+   * the new base and the effect would re-stack on top of it (#1473).
+   *
+   * @override
+   * @param {SubmitEvent} event - The originating form submission event
+   * @param {HTMLFormElement} form - The form element that was submitted
+   * @param {FormDataExtended} formData - Processed data for the submitted form
+   * @param {object} [updateData] - Additional data passed in on a manual submit
+   * @returns {object} Prepared submission data with overridden keys removed
+   */
+  _prepareSubmitData(event, form, formData, updateData) {
+    const submitData = super._prepareSubmitData(
+      event,
+      form,
+      formData,
+      updateData,
+    );
+    Object.keys(foundry.utils.flattenObject(this.actor.overrides)).forEach(
+      (key) => foundry.utils.deleteProperty(submitData, key),
+    );
+    return submitData;
+  }
+
+  /**
    * Get actor data into a more convenient organized structure. This should be called sparingly in code.
    * Only add new data points to getData when you need a complex struct, not when you only need to add
    * new data points to shorten dataPaths. Remember, this data is on the CPRActorSheet object, not the

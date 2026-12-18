@@ -104,6 +104,7 @@
   --cpr-pause-highlight1: #1bc7fb;
   --cpr-pause-highlight2: #e0287d;
   --cpr-pause-text: var(--cpr-color-white);
+  --cpr-scrollbar: #5e0202;
 
   /* Chips */
   --cpr-chip-blue: #6495ed;
