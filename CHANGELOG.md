@@ -2,6 +2,20 @@
 
 # Changelog
 
+## Version 1.1.0-alpha.3
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.2: weapon range table selections persist through sheet updates, Active Effect STAT bonuses no longer re-stack onto base stats, the `Faisal's Customs` brand name is corrected, audio tracks show when loop is enabled, installable items can be filtered by size, migration 039 is more resilient, the data model version override is hidden from settings, uniform scrollbar styles, and localization updates.
+
+### Action Needed
+
+- Upstream 0.93.2: for actors whose STATs grew from runaway stacking Active Effect bonuses, toggle off the Active Effects modifying the STAT before correcting the base value, then toggle them back on.
+
+### Testing
+
+- Pass all 382 unit tests. The licensed Foundry browser suite was not run for this preview.
+
 ## Version 1.1.0-alpha.2
 
 ### Upstream
