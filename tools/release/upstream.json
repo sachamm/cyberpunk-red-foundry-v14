@@ -1,9 +1,9 @@
 {
   "repository": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core.git",
-  "baseVersion": "0.93.1",
-  "commit": "6bf62cf3d2719aaefd44d1393e83552913e54f28",
+  "baseVersion": "0.93.2",
+  "commit": "7fdc80d65ac49250c7e9716c30efa8ca7919eef2",
   "lastMergedRelease": {
-    "tag": "v0.93.1",
-    "commit": "6bf62cf3d2719aaefd44d1393e83552913e54f28"
+    "tag": "v0.93.2",
+    "commit": "7fdc80d65ac49250c7e9716c30efa8ca7919eef2"
   }
 }
