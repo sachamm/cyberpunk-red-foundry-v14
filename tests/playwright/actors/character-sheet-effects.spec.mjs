@@ -65,11 +65,11 @@ test.describe("Character sheet — stat effects", () => {
       await page.waitForFunction(
         ({ aid, eid }) => {
           const effect = game.actors.get(aid)?.effects?.get(eid);
-          const change = effect?.changes?.[0];
+          const change = effect?.system?.changes?.[0];
           return (
             change?.key === "system.stats.body.value" &&
             Number(change?.value) === 2 &&
-            change?.mode === 2 &&
+            change?.type === "add" &&
             effect?.getFlag(game.system.id, "changes.cats.0") === "stat"
           );
         },

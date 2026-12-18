@@ -35,12 +35,15 @@ test.describe("Weapon item sheet", () => {
       game.settings.get(game.system.id, "dvRollTableCompendium"),
     );
     const packId = await game.evaluate(async (name) => {
-      const pack = await globalThis.CompendiumCollection.createCompendium({
-        name,
-        label: "Custom range table test",
-        type: "RollTable",
-        package: game.world.id,
-      });
+      const pack =
+        await foundry.documents.collections.CompendiumCollection.createCompendium(
+          {
+            name,
+            label: "Custom range table test",
+            type: "RollTable",
+            package: game.world.id,
+          },
+        );
       await pack.configure({ locked: false });
       return pack.collection;
     }, `range-table-${Date.now()}`);
