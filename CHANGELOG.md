@@ -2,6 +2,20 @@
 
 # Changelog
 
+## Version 1.1.0-alpha.3
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.2: weapon range table selections persist through sheet updates, Active Effect STAT bonuses no longer re-stack onto base stats, the `Faisal's Customs` brand name is corrected, audio tracks show when loop is enabled, installable items can be filtered by size, migration 039 is more resilient, the data model version override is hidden from settings, uniform scrollbar styles, and localization updates.
+
+### Action Needed
+
+- Upstream 0.93.2: for actors whose STATs grew from runaway stacking Active Effect bonuses, toggle off the Active Effects modifying the STAT before correcting the base value, then toggle them back on.
+
+### Testing
+
+- Pass all 382 unit tests. The licensed Foundry browser suite was not run for this preview.
+
 ## Version 1.1.0-alpha.2
 
 ### Upstream
@@ -133,6 +147,23 @@
 - Align browser tests with Foundry v14 settings menus, sheet configuration, token HUD glyphs, and Active Effect fields and numeric values.
 - Wait for nested cyberware deletion to complete before checking that the items were removed.
 - Validate all 482 browser cases on Foundry 14.370, including focused reruns of failed cases.
+
+## Version 0.93.2
+
+### Action Needed
+
+If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
+
+### Bug Fixes
+
+- Fix weapon range table selections reverting after sheet updates
+- Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
+- Correct `Faisal's Customs` brand name
+- Show when audio tracks have loop enabled
+
+### Changes
+
+- installable items can now be filtered by size
 
 ## Version 0.93.1
 

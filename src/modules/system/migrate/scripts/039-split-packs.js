@@ -902,7 +902,7 @@ export default class SplitPacks extends BaseMigrationScript {
    */
 
   _processString(str) {
-    if (!str) {
+    if (typeof str !== "string" || !str) {
       return str;
     }
     const compRegex =
@@ -968,17 +968,16 @@ export default class SplitPacks extends BaseMigrationScript {
 
       doc.system.information.notes = this._processString(notes);
 
-      if ("lifepath" in doc.system) {
+      if (lifepath) {
         for (const lp of Object.keys(lifepath)) {
           lifepath[lp] = this._processString(lifepath[lp]);
         }
       }
 
-      if ("lifestyle" in doc.system) {
-        for (const ls of Object.keys(lifestyle)) {
-          lifestyle[ls].description = this._processString(
-            lifestyle[ls].description,
-          );
+      if (lifestyle) {
+        for (const entry of Object.values(lifestyle)) {
+          if (typeof entry?.description !== "string") continue;
+          entry.description = this._processString(entry.description);
         }
       }
     }
