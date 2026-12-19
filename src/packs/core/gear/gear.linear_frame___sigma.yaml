@@ -67,11 +67,8 @@ system:
     value: |
       <p>Exoskeleton.</p>
       <ul>
-        <li>
-          Requires 1
-          @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plug}
-        </li>
-        <li>Increases <strong>BODY</strong> to 12</li>
+        <li><p>Requires 1 @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plug}</p></li>
+        <li><p>Increases <strong>BODY</strong> to 12</p></li>
       </ul>
       <blockquote>
         <p>
