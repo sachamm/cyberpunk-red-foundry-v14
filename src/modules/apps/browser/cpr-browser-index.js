@@ -176,6 +176,7 @@ export default class CPRBrowserIndex {
       for (const indexEntry of result.index) {
         if (this.#isExcludedType(docClass, indexEntry.type)) continue;
         if (this.#isIgnoredByBrowser(indexEntry)) continue;
+        if (this.#isDisabledBySource(indexEntry)) continue;
         entries.push(this.#entryFromIndex(indexEntry, result.pack));
       }
     }
@@ -204,6 +205,7 @@ export default class CPRBrowserIndex {
     if (!this.#canView(doc)) return false;
     if (this.#isExcludedType(doc.documentName, doc.type)) return false;
     if (this.#isIgnoredByBrowser(doc)) return false;
+    if (this.#isDisabledBySource(doc)) return false;
     if (!doc.pack) return true;
     const pack = this.#packById(doc.pack);
     return !!pack && this.isPackEligible(pack) && this.#isPackActive(pack);
@@ -220,6 +222,32 @@ export default class CPRBrowserIndex {
     return (
       foundry.utils.getProperty(source, "system.ignoredByBrowser") === true
     );
+  }
+
+  /**
+   * Whether every sourcebook associated with an item is disabled.
+   * Items with no source metadata remain available.
+   *
+   * @private
+   * @param {Document|object} source
+   * @returns {boolean}
+   */
+  static #isDisabledBySource(source) {
+    const sources = foundry.utils.getProperty(source, "system.sources");
+    if (!Array.isArray(sources) || sources.length === 0) return false;
+
+    const books = sources
+      .map((entry) => entry?.book)
+      .filter((book) => typeof book === "string" && book.length > 0);
+
+    if (books.length === 0) return false;
+
+    const disabledSourcebooks = game.settings.get(
+      game.system.id,
+      "browserDisabledSourcebooks",
+    );
+
+    return books.every((book) => disabledSourcebooks.includes(book));
   }
 
   /**
