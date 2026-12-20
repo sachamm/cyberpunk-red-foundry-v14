@@ -1,18 +1,55 @@
 <section class="standard-form scrollable cpr-browser-compendia-settings">
-  <p class="hint">{{localize "CPR.settings.browserCompendiaMenu.desc"}}</p>
-  {{#each groups}}
-  <div class="cpr-browser-compendia-group-block">
-    <h3 class="cpr-browser-compendia-group">
-      <input type="checkbox" class="cpr-browser-compendia-group-toggle"
-        {{#if allActive}}checked{{/if}} />
-      <span class="cpr-browser-compendia-group-name">{{name}}</span>
-    </h3>
-    {{#each packs}}
-    <div class="cpr-browser-compendia-row">
-      <label>{{label}}</label>
-      <input type="checkbox" data-pack-id="{{id}}" {{#if active}}checked{{/if}} />
+  <nav class="navtabs-item cpr-tabs nav text-semi" data-group="primary">
+    <div class="tab-pink-underlay">
+      <a class="tab-label text-small tab-indent" data-tab="packs">
+        {{localize "CPR.settings.browserCompendiaMenu.packs"}}
+      </a>
     </div>
-    {{/each}}
+    <div class="tab-pink-underlay">
+      <a class="tab-label text-small tab-indent" data-tab="sources">
+        {{localize "CPR.settings.browserCompendiaMenu.sourcebooks"}}
+      </a>
+    </div>
+  </nav>
+  <div class="item-bottom-content-section">
+    {{!-- Compendium packs tab: allows enabling/disabling content by pack --}}
+    <div class="tab" data-tab="packs" data-group="primary">
+      <p class="hint">{{localize "CPR.settings.browserCompendiaMenu.desc"}}</p>
+      {{#each groups}}
+      <div class="cpr-browser-compendia-group-block">
+        <h3 class="cpr-browser-compendia-group">
+          <label>
+            <input type="checkbox" class="cpr-browser-compendia-group-toggle"
+              {{#if allActive}}checked{{/if}} />
+            <span class="cpr-browser-compendia-group-name">{{name}}</span>
+          </label>
+        </h3>
+        <div class="cpr-browser-compendia-packs">
+          {{#each packs}}
+          <div class="cpr-browser-compendia-row">
+            <label for="pack-{{id}}">{{label}}</label>
+            <input type="checkbox" id="pack-{{id}}" data-pack-id="{{id}}" {{#if active}}checked{{/if}} />
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{!-- Sourcebooks tab: allows enabling/disabling content by sourcebook --}}
+    <div class="tab" data-tab="sources" data-group="primary">
+      <p class="hint">{{localize "CPR.settings.browserCompendiaMenu.sourcebooksDesc"}}</p>
+      <div class="cpr-browser-compendia-sourcebooks">
+        {{#each sourcebooks}}
+        <div class="cpr-browser-compendia-row">
+          <label for="sourcebook-{{@index}}">{{name}}</label>
+          <input type="checkbox" id="sourcebook-{{@index}}" data-sourcebook="{{name}}" {{#if active}}checked{{/if}} />
+        </div>
+        {{else}}
+        <p class="hint">
+          {{localize "CPR.settings.browserCompendiaMenu.noSourcebooks"}}
+        </p>
+        {{/each}}
+      </div>
+    </div>
   </div>
-  {{/each}}
 </section>

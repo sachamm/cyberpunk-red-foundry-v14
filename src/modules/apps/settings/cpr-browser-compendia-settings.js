@@ -3,6 +3,7 @@ import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRBrowserIndex from "../browser/cpr-browser-index.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const { Tabs } = foundry.applications.ux;
 
 /**
  * GM settings window listing every Item/Actor compendium (system, module, or
@@ -117,9 +118,23 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
 
   _onRender(context, options) {
     super._onRender(context, options);
-    const blocks = this.element.querySelectorAll(
-      ".cpr-browser-compendia-group-block",
-    );
+
+    const root = this.element;
+
+    new Tabs({
+      navSelector: ".navtabs-item",
+      contentSelector: ".item-bottom-content-section",
+      initial: this.#activeTab,
+      callback: (event, tabs, active) => {
+        this.#activeTab = active;
+
+        if (active === "sources") {
+          this.#refreshSourcebooks(root);
+        }
+      },
+    }).bind(root);
+
+    const blocks = root.querySelectorAll(".cpr-browser-compendia-group-block");
     for (const block of blocks) {
       const groupToggle = block.querySelector(
         ".cpr-browser-compendia-group-toggle",
@@ -141,9 +156,88 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
           box.checked = groupToggle.checked;
         });
         sync();
+        this.#refreshSourcebooks(root);
       });
-      packBoxes.forEach((box) => box.addEventListener("change", sync));
+
+      packBoxes.forEach((box) =>
+        box.addEventListener("change", () => {
+          sync();
+          this.#refreshSourcebooks(root);
+        }),
+      );
     }
+  }
+
+  #activeTab = "packs";
+  #sourcebookRefreshId = 0;
+
+  /**
+   * Refresh the sourcebook list using the current pack selections.
+   * Existing sourcebook checkbox selections are preserved.
+   *
+   * @param {HTMLElement} root
+   */
+  async #refreshSourcebooks(root) {
+    const refreshId = ++this.#sourcebookRefreshId;
+    const container = root.querySelector(".cpr-browser-compendia-sourcebooks");
+    if (!container) return;
+
+    const activePackIds = new Set(
+      [...root.querySelectorAll("input[data-pack-id]:checked")].map(
+        (checkbox) => checkbox.dataset.packId,
+      ),
+    );
+
+    // Preserve sourcebook selections that have not yet been saved.
+    const previousSelections = new Map(
+      [...container.querySelectorAll("input[data-sourcebook]")].map(
+        (checkbox) => [checkbox.dataset.sourcebook, checkbox.checked],
+      ),
+    );
+
+    const sourcebooks = await CPRBrowserIndex.getSourcebooks(activePackIds);
+
+    // Ignore outdated asynchronous results.
+    if (refreshId !== this.#sourcebookRefreshId) return;
+
+    const disabledSourcebooks = game.settings.get(
+      game.system.id,
+      "browserDisabledSourcebooks",
+    );
+
+    const fragment = document.createDocumentFragment();
+
+    for (const book of sourcebooks) {
+      const row = document.createElement("div");
+      row.classList.add("cpr-browser-compendia-row");
+
+      const label = document.createElement("label");
+      label.textContent = book;
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = `sourcebook-${CSS.escape(book)}`;
+      checkbox.dataset.sourcebook = book;
+      checkbox.checked = previousSelections.has(book)
+        ? previousSelections.get(book)
+        : !disabledSourcebooks.includes(book);
+
+      label.htmlFor = checkbox.id;
+
+      row.append(label, checkbox);
+      fragment.append(row);
+    }
+
+    if (sourcebooks.length === 0) {
+      const empty = document.createElement("p");
+      empty.classList.add("hint");
+      empty.textContent = SystemUtils.Localize(
+        "CPR.settings.browserCompendiaMenu.noSourcebooks",
+      );
+      fragment.append(empty);
+    }
+
+    container.replaceChildren(fragment);
   }
 
   /**
@@ -170,15 +264,41 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
    * @param {HTMLFormElement} form
    */
 
+  /**
+   * Persist the active state of every listed compendium and refresh the
+   * settings window so the sourcebook list reflects active packs.
+   *
+   * @this {CPRBrowserCompendiaSettings}
+   * @param {SubmitEvent} event
+   * @param {HTMLFormElement} form
+   */
   static async #onSubmit(event, form) {
     event.preventDefault();
+
+    // Collect active compendia.
     const active = {};
     form.querySelectorAll("input[data-pack-id]").forEach((checkbox) => {
       active[checkbox.dataset.packId] = checkbox.checked;
     });
-    // Saving fires the setting's onChange, which rebuilds the index and
-    // refreshes any open browser.
+
+    // Collect disabled sourcebooks.
+    const disabledSourcebooks = [];
+    form.querySelectorAll("input[data-sourcebook]").forEach((checkbox) => {
+      if (!checkbox.checked) {
+        disabledSourcebooks.push(checkbox.dataset.sourcebook);
+      }
+    });
+
+    // Save active compendia.
     await game.settings.set(game.system.id, "browserActiveCompendia", active);
+
+    // Save disabled sourcebooks.
+    await game.settings.set(
+      game.system.id,
+      "browserDisabledSourcebooks",
+      disabledSourcebooks,
+    );
+
     SystemUtils.DisplayMessage(
       "notify",
       SystemUtils.Localize("CPR.settings.browserCompendiaMenu.update"),

@@ -116,37 +116,51 @@ export default class CPRBrowserIndex {
   }
 
   /**
-   * Return every distinct sourcebook referenced by eligible world and
-   * compendium Items, regardless of the current sourcebook restrictions.
+   * Return every distinct sourcebook referenced by Items in currently active
+   * and eligible world and compendium content, regardless of sourcebook
+   * restrictions.
    *
    * @returns {Promise<string[]>}
    */
-  static async getSourcebooks() {
+  static async getSourcebooks(activePackIds = null) {
     const books = new Set();
 
     const addSources = (source) => {
       const sources = foundry.utils.getProperty(source, "system.sources");
       if (!Array.isArray(sources)) return;
-
       for (const entry of sources) {
         if (typeof entry?.book === "string" && entry.book.trim()) {
-          books.add(entry.book.trim());
+          books.add(entry.book);
         }
       }
     };
 
+    // World Items.
     for (const item of game.items) {
+      if (item.isEmbedded || item.parent) continue;
+      if (!this.#canView(item)) continue;
+      if (this.#isExcludedType("Item", item.type)) continue;
+      if (this.#isIgnoredByBrowser(item)) continue;
       addSources(item);
     }
 
+    // Active and eligible compendium Items.
     const packs = game.packs.filter(
-      (pack) => pack.documentName === "Item" && this.isPackEligible(pack),
+      (pack) =>
+        pack.documentName === "Item" &&
+        this.isPackEligible(pack) &&
+        (activePackIds
+          ? activePackIds.has(pack.metadata.id)
+          : this.#isPackActive(pack)) &&
+        (game.user.isGM || pack.visible),
     );
 
     const results = await Promise.all(
       packs.map(async (pack) => {
         try {
-          return await pack.getIndex({ fields: ["system.sources"] });
+          return await pack.getIndex({
+            fields: ["type", "system.sources", "system.ignoredByBrowser"],
+          });
         } catch (error) {
           LOGGER.warn(
             `Document browser failed to retrieve sources from ${pack.metadata.id}: ${error}`,
@@ -158,6 +172,8 @@ export default class CPRBrowserIndex {
 
     for (const index of results) {
       for (const entry of index) {
+        if (this.#isExcludedType("Item", entry.type)) continue;
+        if (this.#isIgnoredByBrowser(entry)) continue;
         addSources(entry);
       }
     }
