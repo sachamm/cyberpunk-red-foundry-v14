@@ -13,6 +13,7 @@ If any of your actors were affected by runaway stacking bonuses applied to STATs
 - Fix weapon range table selections reverting after sheet updates
 - Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 - Correct `Faisal's Customs` brand name
+- Show when audio tracks have loop enabled
 
 ### Änderungen
 
@@ -253,14 +254,14 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92
 
-### Fehlerbehebungen
+### Bug Fixes
 
 - Remove `templateVersion` from `system.json` which was causing a warning message in the Foundry Admin page.
 - Fixed issue where deleting a Compendia item that has installed items within it, would prompt the user to delete those internal installed items. Since Compendia items only store ephemeral installed-item data (and no real in-world) items exist, this would error or incorrectly delete corresponding in-world items.
 
 ## Version 0.89.2
 
-### Fehlerbehebungen
+### Bug Fixes
 
 - \#1130 - Fixed loading ammo into weapon upgrades.
 - \#1131 - Fixed issue where migration app would not scroll when many compendia caused overflow.
@@ -403,7 +404,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 \*\*If you are currently migrating from a version prior to `0.88`, the above does not apply (as the migration script has been fixed).
 
-### Bug Fixes
+### Fehlerbehebungen
 
 - \#856 - Fix token targeting chat cards spoiling actor names, use token names instead.
 - Fix weapons moved to stash not applying correct amount of ammo stack
@@ -485,7 +486,7 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Version 0.86.1 | Datum: 5023-02-05
 
-### Fehlerbehebungen
+### Bug Fixes
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
