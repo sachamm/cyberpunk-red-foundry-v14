@@ -53,6 +53,12 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
   // eslint-disable-next-line class-methods-use-this
   async _prepareContext() {
     const active = game.settings.get(game.system.id, "browserActiveCompendia");
+    const sourcebooks = await CPRBrowserIndex.getSourcebooks();
+    const disabledSourcebooks = game.settings.get(
+      game.system.id,
+      "browserDisabledSourcebooks",
+    );
+
     // Source ordering: the system first, then dependent modules, then the world.
     const sourceRank = { system: 0, module: 1, world: 2 };
 
@@ -90,6 +96,10 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
 
     return {
       groups: ordered,
+      sourcebooks: sourcebooks.map((book) => ({
+        name: book,
+        active: !disabledSourcebooks.includes(book),
+      })),
       buttons: [
         { type: "submit", icon: "fas fa-floppy-disk", label: "SETTINGS.Save" },
       ],
