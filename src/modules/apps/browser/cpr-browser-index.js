@@ -116,6 +116,56 @@ export default class CPRBrowserIndex {
   }
 
   /**
+   * Return every distinct sourcebook referenced by eligible world and
+   * compendium Items, regardless of the current sourcebook restrictions.
+   *
+   * @returns {Promise<string[]>}
+   */
+  static async getSourcebooks() {
+    const books = new Set();
+
+    const addSources = (source) => {
+      const sources = foundry.utils.getProperty(source, "system.sources");
+      if (!Array.isArray(sources)) return;
+
+      for (const entry of sources) {
+        if (typeof entry?.book === "string" && entry.book.trim()) {
+          books.add(entry.book.trim());
+        }
+      }
+    };
+
+    for (const item of game.items) {
+      addSources(item);
+    }
+
+    const packs = game.packs.filter(
+      (pack) => pack.documentName === "Item" && this.isPackEligible(pack),
+    );
+
+    const results = await Promise.all(
+      packs.map(async (pack) => {
+        try {
+          return await pack.getIndex({ fields: ["system.sources"] });
+        } catch (error) {
+          LOGGER.warn(
+            `Document browser failed to retrieve sources from ${pack.metadata.id}: ${error}`,
+          );
+          return [];
+        }
+      }),
+    );
+
+    for (const index of results) {
+      for (const entry of index) {
+        addSources(entry);
+      }
+    }
+
+    return [...books].sort((a, b) => a.localeCompare(b));
+  }
+
+  /**
    * Discard the cached indices so the next request rebuilds them from scratch.
    * Used by the browser's manual refresh control for bulk/compendium changes
    * the incremental hooks can't catch one-by-one. Any in-flight build is
