@@ -864,7 +864,8 @@ export class CPRDamageRoll extends CPRRoll {
 
   setAutofire() {
     this.isAutofire = true;
-    this.terms = this.constructor.parse("2d6dmg", this.data);
+    this._formula = "2d6dmg";
+    this.terms = this.constructor.parse(this._formula, this.data);
     this.die = "d6";
   }
 

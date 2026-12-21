@@ -11,6 +11,7 @@
 ### Bug Fixes
 
 - List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
 
 ## Version 0.93.2
 
