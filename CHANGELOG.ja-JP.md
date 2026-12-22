@@ -2,6 +2,12 @@
 
 # 更新履歴
 
+## Version 0.93.3
+
+### Bug Fixes
+
+- List items behave properly when editing the Description in ProseMirror for Linear Frames
+
 ## Version 0.93.2
 
 ### Action Needed
