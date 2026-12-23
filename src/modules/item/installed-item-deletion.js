@@ -1,6 +1,7 @@
 /**
  * Plan an embedded Item deletion without removing installed Items which are
- * still referenced by a parent outside the deletion set.
+ * still referenced by a parent outside the deletion set, or spare inventory
+ * ammo included only because a deleted parent references it.
  *
  * A transfer may request deletion of both a weapon and its installed ammo.
  * When another weapon still references that same ammo Item, deleting the ammo
@@ -34,7 +35,9 @@ export function planInstalledItemDeletion(actor, ids) {
       (parentId) => !requestedIds.has(parentId),
     );
 
-    if (deletingParent && remainingParentIds.length > 0) {
+    // Loaded rounds belong to the weapon's magazine; amount counts spare ammo.
+    const hasSpareAmmo = item.type === "ammo" && item.system.amount > 0;
+    if (deletingParent && (remainingParentIds.length > 0 || hasSpareAmmo)) {
       continue;
     }
 
