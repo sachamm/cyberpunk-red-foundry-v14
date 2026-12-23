@@ -695,6 +695,18 @@ test.describe("Shop", () => {
       expect(state.magazineValue).toBe(0);
       expect(state.ammoAmount).toBe(0);
       expect(state.ammoInstalledInWeapon).toBe(true);
+
+      const sellerSheetId = await reopenActorSheetViaUI(game, characterActorId);
+      const sellerGear = await activateGearTab(game, sellerSheetId);
+      await expect
+        .soft(
+          sellerGear.locator(
+            `li[data-item-id="${embeddedAmmoId}"] .gear-amount-input`,
+          ),
+          "the seller keeps 20 spare rounds and the 30 unloaded before sale",
+        )
+        .toHaveValue("50");
+      await closeDocSheet(game, { collection: "actors", id: characterActorId });
     });
 
     const getAmmoRow = () => {
@@ -769,14 +781,13 @@ test.describe("Shop", () => {
       expect(state.ammoAmount).toBe(50);
       expect(state.ammoInstalledInWeapon).toBe(true);
 
-      const buyerHasAmmo = await game.evaluate(
-        ({ characterActorId, ammoName }) =>
-          game.actors
-            .get(characterActorId)
-            .items.some((i) => i.name === ammoName),
-        { characterActorId, ammoName },
+      const buyerAmmoAmount = await game.evaluate(
+        ({ characterActorId, embeddedAmmoId }) =>
+          game.actors.get(characterActorId).items.get(embeddedAmmoId)?.system
+            .amount,
+        { characterActorId, embeddedAmmoId },
       );
-      expect(buyerHasAmmo).toBe(false);
+      expect(buyerAmmoAmount).toBe(50);
     });
 
     await test.step("a funded buyer completes the purchase", async () => {
@@ -793,7 +804,7 @@ test.describe("Shop", () => {
           const buyer = game.actors.get(characterActorId);
           return (
             !shop.items.some((i) => i.name === ammoName) &&
-            buyer.items.find((i) => i.name === ammoName)?.system.amount === 50
+            buyer.items.find((i) => i.name === ammoName)?.system.amount === 100
           );
         },
         { containerActorId, characterActorId, ammoName },
