@@ -11,7 +11,9 @@ const base = workflow.match(/base\.ref == '([^']+)'/)[1];
 let nextId = 0;
 function state(extra = {}) {
   return {
-    commit_sha: 'current', base_ref: base, base_sha: 'base-current',
+    commit_sha: "current",
+    base_ref: base,
+    base_sha: "base-current",
     status: "completed",
     has_unresolved_findings: false,
     ...extra,
@@ -40,18 +42,18 @@ function comment(kind = "agent", extra = {}, options = {}) {
     body: `<!-- ${kind}-review-state:v1 ${JSON.stringify(raw)} -->`,
   };
 }
-const { evaluate } = require('./consumer-fixture.cjs');
+const { evaluate } = require("./consumer-fixture.cjs");
 
 test("a current clean review permits merging", async () => {
   assert.equal(await evaluate([comment()]), true);
 });
-test("local clean review cannot override Codex findings", async () => {
+test("hosted Codex markers are ignored by default when local review is clean", async () => {
   assert.equal(
     await evaluate([
       comment("codex", { has_unresolved_findings: true }),
       comment(),
     ]),
-    false,
+    true,
   );
 });
 test("Codex clean review cannot override local findings", async () => {
@@ -73,34 +75,73 @@ test("independent local agents cannot override each other", async () => {
   );
 });
 test("local findings stick to their commit: a newer clean re-run of the same head cannot merge", async () => {
-  assert.equal(await evaluate([comment("agent", { has_unresolved_findings: true }), comment()]), false);
+  assert.equal(
+    await evaluate([
+      comment("agent", { has_unresolved_findings: true }),
+      comment(),
+    ]),
+    false,
+  );
 });
 test("local findings on an older head do not block a clean review of the new head", async () => {
   assert.equal(
-    await evaluate([comment("agent", { commit_sha: "old", has_unresolved_findings: true }), comment()]),
-    true
+    await evaluate([
+      comment("agent", { commit_sha: "old", has_unresolved_findings: true }),
+      comment(),
+    ]),
+    true,
   );
 });
 test("a clean Codex review alone cannot merge without a current local review", async () => {
   assert.equal(await evaluate([comment("codex")]), false);
-  assert.equal(await evaluate([comment("agent", { commit_sha: "old" }), comment("codex")]), false);
+  assert.equal(
+    await evaluate([comment("agent", { commit_sha: "old" }), comment("codex")]),
+    false,
+  );
 });
 test("an edited local review marker blocks merging", async () => {
-  assert.equal(await evaluate([comment("agent", {}, { updated_at: "2099-01-01" })]), false);
+  assert.equal(
+    await evaluate([comment("agent", {}, { updated_at: "2099-01-01" })]),
+    false,
+  );
 });
 test("agent markers are trusted only from AGENT_REVIEW_LOGIN once it is set", async () => {
   const bot = { user: { login: "reviewer[bot]", type: "Bot" } };
-  assert.equal(await evaluate([comment()], { agentReviewLogin: "reviewer[bot]" }), false);
-  assert.equal(await evaluate([comment("agent", {}, bot)], { agentReviewLogin: "reviewer[bot]" }), true);
+  assert.equal(
+    await evaluate([comment()], { agentReviewLogin: "reviewer[bot]" }),
+    false,
+  );
+  assert.equal(
+    await evaluate([comment("agent", {}, bot)], {
+      agentReviewLogin: "reviewer[bot]",
+    }),
+    true,
+  );
   assert.equal(await evaluate([comment("agent", {}, bot)]), false);
 });
 test("the Codex bot cannot post a trusted local review marker", async () => {
-  assert.equal(await evaluate([comment("agent", {}, { user: { login: "chatgpt-codex-connector[bot]" } })]), false);
+  assert.equal(
+    await evaluate([
+      comment("agent", {}, { user: { login: "chatgpt-codex-connector[bot]" } }),
+    ]),
+    false,
+  );
 });
 test("PRs that change .github/ are never auto-merged", async () => {
-  assert.equal(await evaluate([comment()], { pr: { changed_files: 5000 } }), false);
-  assert.equal(await evaluate([comment()], { files: [".github/workflows/ci.yml"] }), false);
-  assert.equal(await evaluate([comment()], { files: ["src/a.js", ".github/tests/auto-merge.test.cjs"] }), false);
+  assert.equal(
+    await evaluate([comment()], { pr: { changed_files: 5000 } }),
+    false,
+  );
+  assert.equal(
+    await evaluate([comment()], { files: [".github/workflows/ci.yml"] }),
+    false,
+  );
+  assert.equal(
+    await evaluate([comment()], {
+      files: ["src/a.js", ".github/tests/auto-merge.test.cjs"],
+    }),
+    false,
+  );
 });
 test("editing an older clean comment cannot override newer findings", async () => {
   assert.equal(
@@ -124,9 +165,14 @@ test("security findings cannot be overridden by a clean local result", async () 
   assert.equal(
     await evaluate([
       comment(
-        "codex",
+        "agent",
         {},
-        { raw: { security_review: state({ has_unresolved_findings: true }) } },
+        {
+          raw: {
+            code_review: state(),
+            security_review: state({ has_unresolved_findings: true }),
+          },
+        },
       ),
       comment(),
     ]),
@@ -137,9 +183,14 @@ test("security review uses its own commit even when code review is stale", async
   assert.equal(
     await evaluate([
       comment(
-        "codex",
+        "agent",
         { commit_sha: "old" },
-        { raw: { security_review: state({ status: "in_progress" }) } },
+        {
+          raw: {
+            code_review: state({ commit_sha: "old" }),
+            security_review: state({ status: "in_progress" }),
+          },
+        },
       ),
       comment(),
     ]),
@@ -181,9 +232,14 @@ test("prior reviewers must re-review a new head before another reviewer can auth
   assert.equal(
     await evaluate([
       comment(
-        "codex",
+        "agent",
         { commit_sha: "old" },
-        { raw: { security_review: state({ commit_sha: "old" }) } },
+        {
+          raw: {
+            code_review: state({ commit_sha: "old" }),
+            security_review: state({ commit_sha: "old" }),
+          },
+        },
       ),
       comment(),
     ]),
@@ -215,4 +271,4 @@ test("author allowlist, fork, hold, draft, CI and conversation gates remain enfo
   );
 });
 
-require('./consumer-regressions.cjs');
+require("./consumer-regressions.cjs");
