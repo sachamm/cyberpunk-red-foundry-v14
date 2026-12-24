@@ -4,9 +4,14 @@
 
 ## Version 0.93.3
 
+### New Features
+
+- Split the Document Browser compendium settings into a pair of tabs so that GMs can choose to disable content by either Compendium Pack or Sourcebook
+
 ### Correzioni di bug
 
 - List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
 
 ## Version 0.93.2
 
@@ -156,7 +161,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 
 ### Action Needed
 
-### Bug Fixes
+### Correzioni di bug
 
 - Add the Medtech's `Medical Tech Skill` & `Surgery Skill` to the list of available Role Abilities when configuring Active Effects
 - Restore `Medical Tech (Cryosystem Operation)` role ability to Medtech role item in the Core compendium.
@@ -172,7 +177,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
   - Allocate one point to Medical Tech Skills for each point allocated to Medical Tech (Cryosystem) & Medical Tech (Pharmaceuticals)
   - Allocate two points to Surgery Skill for each point allocated to Surgery
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix bonus damage from `Spot Weakness` not being included in damage calculations for autofire attacks
 - Fix location of upgrade element for equipped armor
@@ -247,7 +252,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92.1
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix HP/Humanity interacting with the mouse scrollwheel
 - Fix bug preventing extended magazines from modifying weapon ammo count
@@ -260,7 +265,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92
 
-### Bug Fixes
+### Correzioni di bug
 
 - Remove `templateVersion` from `system.json` which was causing a warning message in the Foundry Admin page.
 - Fixed issue where deleting a Compendia item that has installed items within it, would prompt the user to delete those internal installed items. Since Compendia items only store ephemeral installed-item data (and no real in-world) items exist, this would error or incorrectly delete corresponding in-world items.
@@ -368,7 +373,7 @@ If you have imported the `Get EMP'd Macro` you will need to delete the copy in y
   - Remove the programatic band name handler
 - Ensure all SVGs have `width`/`height` set corectly to prevent known Firefox/PIXI bug
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#933 - Fix multiple compendium errors/missing values, thanks @Alexander Fokin
 - \#950 - Bolded DV checks in various items of the compendia
@@ -410,7 +415,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 \*\*If you are currently migrating from a version prior to `0.88`, the above does not apply (as the migration script has been fixed).
 
-### Bug Fixes
+### Correzioni di bug
 
 - \#856 - Fix token targeting chat cards spoiling actor names, use token names instead.
 - Fix weapons moved to stash not applying correct amount of ammo stack
@@ -440,7 +445,7 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 **WARNING**: IF YOU HAVE UPDATED FROM `0.88.0`/FOUNDRY V11, THIS WAS WRONG (but not your fault). YOU NEED TO ROLL BACK TO THE BACKUP YOU MADE / FOUNDRY V10, THEN UPDATE TO THIS VERSION. AGAIN, **ROLL BACK TO FOUNDRY V10 AND YOUR BACKUP THAT YOU MADE IN CPR `0.87.6`**, THEN UPDATE DIRECTLY TO `V0.88.1`. Come to the discord if you are confused.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Actually fix a (Foundry) bug where unlinked tokens were losing all of their items.
 
@@ -486,13 +491,13 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Versione 0.87.6
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix a bug where world items with items installed wouldn't render (introduced in last hotfix).
 
 ## Versione 0.87.5
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
@@ -1245,7 +1250,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
   - All items on a mook can be dragged between sheets, allowing the GM to "loot" mooks on behalf of player characters.
   - Several changes to the GitLab README to assist with introducing new developers to the system (Join Us!)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Rubber ammunition no longer ablates armor and will not reduce an actor to below 1 hit points per RAW.
 - Fixed #286 - The item data was not being passed when dragging from a Mook sheet causing the drag/drop to fail. This has been resolved.
@@ -1301,7 +1306,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Feature Request #296: Exotic Weapons from the Core Rulebook are now present in the Weapons Compendium. The Battleglove has been placed into Cyberware Compendium, and Battery Pack has been placed into the Ammo Compendium.
 - Feature Request #319: Item Upgrades are now accessible on a Mook sheet. This includes support for Underbarrel weapons which will display as a usable weapon.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fixed #292: Attempting to delete installed cyberware is prevented now, as it can leave the actor in a broken state.
 - Fixed #294: Cybersnake and Vampyres cyberware items from the compendium now display their weapon stats in the fight tab.
@@ -1382,7 +1387,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - The container sheet inventory will now stretch with the window length vertically
 - Many, many little tweaks and improvements to the French translation (thank you @h.gelis and @thevincekun)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Fixed #263: New containers now show infinite stock option, as they are initialized as a shop.
 - Fix #265, #266, #267: Gear tab now remembers scroll position.
@@ -1486,7 +1491,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Default images added for compendia. Images from <https://game-icons.net>. They can be accessed from the file browser in "systems/cyberpunk-red-core/icons/compendium/default".
 - The French translation has been updated to account for all strings in this release. (Thank you VinceKun!)
 
-### Bug Fixes
+### Correzioni di bug
 
 - Borgware items (Shoulder Mount / Implanted Frames / MultiOptic Mount / Shoulder Array) are now classified as foundational cyberware and do not require a missing foundational item.
 - Code added so New Worlds will not immediately go through migration
@@ -1558,7 +1563,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added localization to places where it was not implemented. (!325)
 - Removed "Core" tag from Critical Injury and DV compendia (which should be imported) to make them distinct from "Skills - Core" and "Cyberware - Core" (which should NOT be imported). (!379)
 
-### Bug Fixes
+### Correzioni di bug
 
 - fixed #49 - The equipped glyph now takes the same space as the other two
 - fixed #158 - Stat padding fixed for LUCK and EMP, so that they have the same font size as the others
@@ -1631,7 +1636,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added a field for a static attack modifier on weapons.
 - Added a warning on cyberware install to remind users that installing cyberware also deducts from maximum humanity.
 
-### Bug Fixes
+### Correzioni di bug
 
 - 'Basic' skills (the ones that all characters have points in) now display as bold again (no issue to reference)
 - Token name now correctly displays in chat when rolling from a macro.
@@ -1675,7 +1680,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Foundation for roll glyphs embedded into chat cards implemented.
 - Many changes and fixes for data migration during updates.
 
-### Bug Fixes
+### Correzioni di bug
 
 - Applying status condition icons no longer fails.
 - Custom pause animation no longer disappears on unpause/re-pause.

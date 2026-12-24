@@ -4,9 +4,14 @@
 
 ## Version 0.93.3
 
+### New Features
+
+- Split the Document Browser compendium settings into a pair of tabs so that GMs can choose to disable content by either Compendium Pack or Sourcebook
+
 ### Bug Fixes
 
 - List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
 
 ## Version 0.93.2
 
