@@ -10,6 +10,7 @@
 
 ### Corrección de Errores
 
+- Keep spare ammunition when taking, selling, or deleting a loaded weapon
 - List items behave properly when editing the Description in ProseMirror for Linear Frames
 - Correct chatcard display when rolling autofire damage.
 
