@@ -2,6 +2,18 @@
 
 # 更新履歴
 
+## Version 0.93.3
+
+### New Features
+
+- Split the Document Browser compendium settings into a pair of tabs so that GMs can choose to disable content by either Compendium Pack or Sourcebook
+
+### Bug Fixes
+
+- Keep spare ammunition when taking, selling, or deleting a loaded weapon
+- List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
+
 ## Version 0.93.2
 
 ### Action Needed
@@ -13,6 +25,7 @@ If any of your actors were affected by runaway stacking bonuses applied to STATs
 - Fix weapon range table selections reverting after sheet updates
 - Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 - Correct `Faisal's Customs` brand name
+- Show when audio tracks have loop enabled
 
 ### Changes
 

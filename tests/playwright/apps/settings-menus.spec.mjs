@@ -23,6 +23,10 @@ const MENUS = [
     key: "cyberpunk-red-core.homebrewSettingsMenu",
     appId: "homebrew-config",
   },
+  {
+    key: "cyberpunk-red-core.browserCompendiaMenu",
+    appId: "cpr-browser-compendia",
+  },
 ];
 
 // Open the Configure Settings dialog, activate the system category, and click
@@ -65,4 +69,40 @@ test.describe("System settings menus (ApplicationV2)", () => {
       await expect(app.locator('button[type="submit"]')).toBeVisible();
     });
   }
+});
+
+test("browser compendia settings includes packs and sourcebooks tabs", async ({
+  page: game,
+}) => {
+  await openSystemSettingsMenu(game, "cyberpunk-red-core.browserCompendiaMenu");
+
+  const settings = game.locator(".cpr-browser-compendia-settings");
+
+  await expect(settings).toBeVisible();
+
+  // Verify both navigation tabs.
+  const packsTab = settings.locator('a[data-tab="packs"]');
+  const sourcesTab = settings.locator('a[data-tab="sources"]');
+
+  await expect(packsTab).toBeVisible();
+  await expect(sourcesTab).toBeVisible();
+
+  // Packs should be initially selected.
+  await expect(settings.locator('.tab[data-tab="packs"]')).toHaveClass(
+    /active/,
+  );
+
+  // Verify sourcebook tab navigation.
+  await sourcesTab.click();
+
+  await expect(settings.locator('.tab[data-tab="sources"]')).toHaveClass(
+    /active/,
+  );
+
+  // Return to packs.
+  await packsTab.click();
+
+  await expect(settings.locator('.tab[data-tab="packs"]')).toHaveClass(
+    /active/,
+  );
 });

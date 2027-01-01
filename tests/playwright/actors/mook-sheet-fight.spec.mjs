@@ -58,6 +58,7 @@ async function createConfiguredWeapon(
     autoFire = 0,
     suppressiveFire = false,
     magazineMax = 0,
+    damage,
   },
 ) {
   const itemId = await createItemViaUI(page, { type: "weapon", name });
@@ -111,6 +112,16 @@ async function createConfiguredWeapon(
         value: magazineMax,
       });
     }
+  }
+
+  if (damage !== undefined) {
+    await setItemField(page, {
+      sheetId,
+      itemId,
+      name: "system.damage",
+      path: "system.damage",
+      value: damage,
+    });
   }
 
   await closeDocSheet(page, { collection: "items", id: itemId });
@@ -628,6 +639,53 @@ test.describe("Mook sheet - Fight Pane (weapons)", () => {
       await expect(
         game.locator(`#chat .chat-message[data-message-id="${messageId}"]`),
       ).toBeVisible({ timeout: 10000 });
+    });
+  });
+
+  test("autofire damage card shows 2d6dmg; single shot shows the weapon formula", async ({
+    page: game,
+  }) => {
+    // Regression for #1480: setAutofire replaced the roll's terms but not its
+    // _formula, so the chat card kept displaying the weapon's own damage formula.
+    const { actorId, sheetId, byName } = await setupMookWithWeapons(game, [
+      {
+        name: uniqueName("rifle"),
+        weaponType: "assaultRifle",
+        isRanged: true,
+        autoFire: 4,
+        damage: "5d6",
+      },
+    ]);
+    const id = Object.values(byName)[0];
+    const row = weaponRow(game, sheetId, id);
+
+    await test.step("single-shot damage card shows the weapon's formula", async () => {
+      const { content } = await weaponRollContent(game, sheetId, id, {
+        rollType: "damage",
+      });
+      expect(content).toContain("5d6dmg");
+      expect(content).not.toContain("2d6dmg");
+    });
+
+    await test.step("autofire damage card shows 2d6dmg, not the weapon's formula", async () => {
+      await row.locator('.fire-checkbox[data-fire-mode="autofire"]').click();
+      await expect.poll(() => fireFlag(game, actorId, id)).toBe("autofire");
+
+      const { content } = await weaponRollContent(game, sheetId, id, {
+        rollType: "damage",
+      });
+      expect(content).toContain("2d6dmg");
+      expect(content).not.toContain("5d6dmg");
+    });
+
+    await test.step("deselecting autofire restores the weapon's formula", async () => {
+      await row.locator('.fire-checkbox[data-fire-mode="autofire"]').click();
+      await expect.poll(() => fireFlag(game, actorId, id)).toBeNull();
+
+      const { content } = await weaponRollContent(game, sheetId, id, {
+        rollType: "damage",
+      });
+      expect(content).toContain("5d6dmg");
     });
   });
 
