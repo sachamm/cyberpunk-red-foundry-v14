@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 1.2.0-alpha.1
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.3: GMs can disable Document Browser content by sourcebook as well as by compendium pack, spare ammunition is kept when taking, selling, or deleting a loaded weapon, the autofire damage chat card shows the correct formula, Linear Frame description lists edit properly, and localization updates.
+
+### Testing
+
+- Pass all 383 unit tests. The licensed Foundry browser suite was not run for this preview.
+
 ## Version 1.1.0
 
 ### Distribution
@@ -157,6 +167,18 @@
 - Align browser tests with Foundry v14 settings menus, sheet configuration, token HUD glyphs, and Active Effect fields and numeric values.
 - Wait for nested cyberware deletion to complete before checking that the items were removed.
 - Validate all 482 browser cases on Foundry 14.370, including focused reruns of failed cases.
+
+## Version 0.93.3
+
+### New Features
+
+- Split the Document Browser compendium settings into a pair of tabs so that GMs can choose to disable content by either Compendium Pack or Sourcebook
+
+### Bug Fixes
+
+- Keep spare ammunition when taking, selling, or deleting a loaded weapon
+- List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
 
 ## Version 0.93.2
 

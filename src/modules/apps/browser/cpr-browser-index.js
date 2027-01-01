@@ -116,6 +116,72 @@ export default class CPRBrowserIndex {
   }
 
   /**
+   * Return every distinct sourcebook referenced by Items in currently active
+   * and eligible world and compendium content, regardless of sourcebook
+   * restrictions.
+   *
+   * @returns {Promise<string[]>}
+   */
+  static async getSourcebooks(activePackIds = null) {
+    const books = new Set();
+
+    const addSources = (source) => {
+      const sources = foundry.utils.getProperty(source, "system.sources");
+      if (!Array.isArray(sources)) return;
+      for (const entry of sources) {
+        if (typeof entry?.book === "string" && entry.book.trim()) {
+          books.add(entry.book);
+        }
+      }
+    };
+
+    // World Items.
+    for (const item of game.items) {
+      if (item.isEmbedded || item.parent) continue;
+      if (!this.#canView(item)) continue;
+      if (this.#isExcludedType("Item", item.type)) continue;
+      if (this.#isIgnoredByBrowser(item)) continue;
+      addSources(item);
+    }
+
+    // Active and eligible compendium Items.
+    const packs = game.packs.filter(
+      (pack) =>
+        pack.documentName === "Item" &&
+        this.isPackEligible(pack) &&
+        (activePackIds
+          ? activePackIds.has(pack.metadata.id)
+          : this.#isPackActive(pack)) &&
+        (game.user.isGM || pack.visible),
+    );
+
+    const results = await Promise.all(
+      packs.map(async (pack) => {
+        try {
+          return await pack.getIndex({
+            fields: ["type", "system.sources", "system.ignoredByBrowser"],
+          });
+        } catch (error) {
+          LOGGER.warn(
+            `Document browser failed to retrieve sources from ${pack.metadata.id}: ${error}`,
+          );
+          return [];
+        }
+      }),
+    );
+
+    for (const index of results) {
+      for (const entry of index) {
+        if (this.#isExcludedType("Item", entry.type)) continue;
+        if (this.#isIgnoredByBrowser(entry)) continue;
+        addSources(entry);
+      }
+    }
+
+    return [...books].sort((a, b) => a.localeCompare(b));
+  }
+
+  /**
    * Discard the cached indices so the next request rebuilds them from scratch.
    * Used by the browser's manual refresh control for bulk/compendium changes
    * the incremental hooks can't catch one-by-one. Any in-flight build is
@@ -176,6 +242,7 @@ export default class CPRBrowserIndex {
       for (const indexEntry of result.index) {
         if (this.#isExcludedType(docClass, indexEntry.type)) continue;
         if (this.#isIgnoredByBrowser(indexEntry)) continue;
+        if (this.#isDisabledBySource(indexEntry)) continue;
         entries.push(this.#entryFromIndex(indexEntry, result.pack));
       }
     }
@@ -204,6 +271,7 @@ export default class CPRBrowserIndex {
     if (!this.#canView(doc)) return false;
     if (this.#isExcludedType(doc.documentName, doc.type)) return false;
     if (this.#isIgnoredByBrowser(doc)) return false;
+    if (this.#isDisabledBySource(doc)) return false;
     if (!doc.pack) return true;
     const pack = this.#packById(doc.pack);
     return !!pack && this.isPackEligible(pack) && this.#isPackActive(pack);
@@ -220,6 +288,32 @@ export default class CPRBrowserIndex {
     return (
       foundry.utils.getProperty(source, "system.ignoredByBrowser") === true
     );
+  }
+
+  /**
+   * Whether every sourcebook associated with an item is disabled.
+   * Items with no source metadata remain available.
+   *
+   * @private
+   * @param {Document|object} source
+   * @returns {boolean}
+   */
+  static #isDisabledBySource(source) {
+    const sources = foundry.utils.getProperty(source, "system.sources");
+    if (!Array.isArray(sources) || sources.length === 0) return false;
+
+    const books = sources
+      .map((entry) => entry?.book)
+      .filter((book) => typeof book === "string" && book.length > 0);
+
+    if (books.length === 0) return false;
+
+    const disabledSourcebooks = game.settings.get(
+      game.system.id,
+      "browserDisabledSourcebooks",
+    );
+
+    return books.every((book) => disabledSourcebooks.includes(book));
   }
 
   /**

@@ -1,22 +1,37 @@
 import { test, expect } from "@playwright/test";
-import { gotoReadyWorld } from "../../../tools/playwright/session/world.mjs";
 import {
+  gotoReadyWorld,
+  openPlayerPage,
+} from "../../../tools/playwright/session/world.mjs";
+import {
+  activateGearTab,
+  closeAndReopenActorSheet,
   closeDocSheet,
   closeOwnedItemSheet,
   createDocumentViaUI,
+  createLoadableWeapon,
   dragItemToActorSheet,
   dragOwnedItemToActorSheet,
   equipWeapon,
   expectSheetRendered,
   openItemSettings,
   openOwnedItemSheet,
+  ownedItemIdByName,
   placeSheetsSideBySide,
   positionActorSheet,
   reopenActorSheetViaUI,
+  resolveYesNo,
   setItemField,
+  sheet,
   uniqueName,
+  yesNoDialog,
 } from "../../../tools/playwright/ui/index.mjs";
-import { setTradePartnerWithWealth } from "./container-sheet-helpers.mjs";
+import {
+  FIELD,
+  purchaseAllViaUI,
+  setContainerTypeViaUI,
+  setTradePartnerWithWealth,
+} from "./container-sheet-helpers.mjs";
 
 async function dragWorldItemAndGetId(page, { actorId, actorSheetId, itemId }) {
   const before = await page.evaluate(
@@ -36,7 +51,10 @@ async function dragWorldItemAndGetId(page, { actorId, actorSheetId, itemId }) {
   );
 }
 
-async function loadWeapon(page, { actorId, actorSheetId, weaponId, ammoId }) {
+async function loadWeapon(
+  page,
+  { actorId, actorSheetId, weaponId, ammoId, rounds = 30 },
+) {
   await equipWeapon(page, { actorSheetId, actorId, itemId: weaponId });
   const actorSheet = page.locator(`#${actorSheetId}`);
   await actorSheet.locator('.navtabs-bottom a[data-tab="fight"]').click();
@@ -55,14 +73,14 @@ async function loadWeapon(page, { actorId, actorSheetId, weaponId, ammoId }) {
     .locator('button.cpr-dialog-button[data-action="confirm"]')
     .click();
   await page.waitForFunction(
-    ({ actorId, weaponId, ammoId }) => {
+    ({ actorId, weaponId, ammoId, rounds }) => {
       const weapon = game.actors.get(actorId).items.get(weaponId);
       return (
-        weapon.system.magazine.value === 30 &&
+        weapon.system.magazine.value === rounds &&
         weapon.system.installedItems.list.includes(ammoId)
       );
     },
-    { actorId, weaponId, ammoId },
+    { actorId, weaponId, ammoId, rounds },
   );
 }
 
@@ -412,4 +430,204 @@ test("transferring one loaded weapon preserves shared empty ammo used by the oth
 
   await closeDocSheet(game, { collection: "actors", id: characterId });
   await closeDocSheet(game, { collection: "actors", id: containerId });
+});
+
+test("taking and deleting a loaded pistol leave spare ammo in inventory", async ({
+  page: gm,
+  browser,
+  baseURL,
+}) => {
+  const weaponName = uniqueName("loaded-pistol");
+  const ammoName = uniqueName("basic-pistol-ammo");
+  const weaponId = await createLoadableWeapon(gm, { name: weaponName });
+  const ammoId = await createDocumentViaUI(gm, {
+    documentTab: "items",
+    type: "ammo",
+    name: ammoName,
+  });
+  const ammoSheetId = await expectSheetRendered(gm, {
+    collection: "items",
+    id: ammoId,
+  });
+  await setItemField(gm, {
+    sheetId: ammoSheetId,
+    itemId: ammoId,
+    name: "system.amount",
+    path: "system.amount",
+    value: 30,
+  });
+  await closeDocSheet(gm, { collection: "items", id: ammoId });
+
+  const characterId = await createDocumentViaUI(gm, {
+    documentTab: "actors",
+    type: "character",
+    name: uniqueName("stash-owner"),
+  });
+  const characterSheetId = await expectSheetRendered(gm, {
+    collection: "actors",
+    id: characterId,
+  });
+  const characterAmmoId = await dragWorldItemAndGetId(gm, {
+    actorId: characterId,
+    actorSheetId: characterSheetId,
+    itemId: ammoId,
+  });
+  const characterWeaponId = await dragWorldItemAndGetId(gm, {
+    actorId: characterId,
+    actorSheetId: characterSheetId,
+    itemId: weaponId,
+  });
+  await loadWeapon(gm, {
+    actorId: characterId,
+    actorSheetId: characterSheetId,
+    weaponId: characterWeaponId,
+    ammoId: characterAmmoId,
+    rounds: 8,
+  });
+
+  const stashId = await createDocumentViaUI(gm, {
+    documentTab: "actors",
+    type: "container",
+    name: uniqueName("spare-ammo-stash"),
+  });
+  const stashSheetId = await setContainerTypeViaUI(gm, stashId, "stash");
+  const stashAmmoId = await dragWorldItemAndGetId(gm, {
+    actorId: stashId,
+    actorSheetId: stashSheetId,
+    itemId: ammoId,
+  });
+  const dropPosition = await placeSheetsSideBySide(gm, {
+    leftActorId: characterId,
+    leftSheetId: characterSheetId,
+    rightActorId: stashId,
+    rightSheetId: stashSheetId,
+  });
+  await dragOwnedItemToActorSheet(gm, {
+    sourceActorId: characterId,
+    sourceSheetId: characterSheetId,
+    itemId: characterWeaponId,
+    targetActorId: stashId,
+    targetSheetId: stashSheetId,
+    requireUiDrag: true,
+    dropPosition,
+  });
+  const stashWeaponId = await ownedItemIdByName(gm, stashId, weaponName);
+  const linkedAmmo = await gm.evaluate(
+    ({ stashId, stashWeaponId }) =>
+      game.actors.get(stashId).items.get(stashWeaponId).system.installedItems
+        .list,
+    { stashId, stashWeaponId },
+  );
+  expect(linkedAmmo).toEqual([stashAmmoId]);
+
+  await gm.evaluate(
+    async (actorIds) => {
+      const player = game.users.getName("E2E Player");
+      for (const id of actorIds) {
+        await game.actors.get(id).update({
+          [`ownership.${player.id}`]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
+        });
+      }
+    },
+    [characterId, stashId],
+  );
+
+  const { context, page: player } = await openPlayerPage(browser, baseURL);
+  try {
+    const readStashAmmo = (sheetId) =>
+      sheet(player, sheetId)
+        .locator(`li.item.flexrow[data-item-id="${stashAmmoId}"]`)
+        .locator(".item-detail");
+
+    await test.step("Take moves eight loaded rounds and leaves all thirty spare rounds in the stash", async () => {
+      await reopenActorSheetViaUI(player, characterId);
+      let sheetId = await reopenActorSheetViaUI(player, stashId);
+      await expect(readStashAmmo(sheetId).first()).toHaveText("30");
+      await sheet(player, sheetId)
+        .locator(FIELD.tradeWith)
+        .selectOption(characterId);
+      await purchaseAllViaUI(player, sheetId, weaponName);
+      await expect
+        .poll(() => ownedItemIdByName(player, stashId, weaponName))
+        .toBeNull();
+
+      sheetId = await closeAndReopenActorSheet(player, stashId);
+      await expect(sheet(player, sheetId).getByText(weaponName)).toHaveCount(0);
+      await expect.soft(readStashAmmo(sheetId)).toHaveText("30");
+      await closeDocSheet(player, { collection: "actors", id: stashId });
+
+      const gear = await activateGearTab(
+        player,
+        await closeAndReopenActorSheet(player, characterId),
+      );
+      const takenWeaponId = await ownedItemIdByName(
+        player,
+        characterId,
+        weaponName,
+      );
+      const weaponRow = gear.locator(
+        `li.item[data-item-id="${takenWeaponId}"]`,
+      );
+      await expect(weaponRow).toBeVisible();
+      await expect(weaponRow.locator(".gear-amount")).toHaveText("8/8");
+      await expect(
+        gear.locator(
+          `li[data-item-id="${characterAmmoId}"] .gear-amount-input`,
+        ),
+      ).toHaveValue("22");
+    });
+
+    await test.step("Delete installed items removes the pistol without deleting or refunding its spare ammo", async () => {
+      const takenWeaponId = await ownedItemIdByName(
+        player,
+        characterId,
+        weaponName,
+      );
+      const loadedAmmoId = await player.evaluate(
+        ({ characterId, takenWeaponId }) =>
+          game.actors.get(characterId).items.get(takenWeaponId).system
+            .loadedAmmo?.id,
+        { characterId, takenWeaponId },
+      );
+      expect(loadedAmmoId).toBe(characterAmmoId);
+      const gear = await activateGearTab(
+        player,
+        await closeAndReopenActorSheet(player, characterId),
+      );
+      await gear
+        .locator(
+          `li[data-item-id="${takenWeaponId}"] [data-action-type="delete"]`,
+        )
+        .click();
+      if (
+        await player.evaluate(() =>
+          game.settings.get(game.system.id, "deleteItemConfirmation"),
+        )
+      ) {
+        await resolveYesNo(yesNoDialog(player), "yes");
+      }
+      const dialog = player.locator(".cpr-dialog").filter({
+        has: player.locator('input[name="deleteInstalled"]'),
+      });
+      await dialog.locator('input[name="deleteInstalled"]').check();
+      await dialog.locator('button[data-action="confirm"]').click();
+      await expect
+        .poll(() => ownedItemIdByName(player, characterId, weaponName))
+        .toBeNull();
+      const reopened = await activateGearTab(
+        player,
+        await closeAndReopenActorSheet(player, characterId),
+      );
+      await expect(reopened.getByText(weaponName)).toHaveCount(0);
+      await expect
+        .soft(
+          reopened.locator(
+            `li[data-item-id="${characterAmmoId}"] .gear-amount-input`,
+          ),
+        )
+        .toHaveValue("22");
+    });
+  } finally {
+    await context.close();
+  }
 });

@@ -172,6 +172,21 @@ const registerSystemSettings = () => {
     },
   });
 
+  // Stores sourcebooks excluded from the document browser.
+  game.settings.register(game.system.id, "browserDisabledSourcebooks", {
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+    onChange: () => {
+      // Sourcebook restrictions change what the browser should show.
+      CPRBrowserIndex.rebuild();
+      for (const app of foundry.applications.instances.values()) {
+        if (app instanceof CPRDocumentBrowser) app.render();
+      }
+    },
+  });
+
   // Select Modules to migrate their Compendia by default.
   game.settings.registerMenu(game.system.id, "moduleMigrationMenu", {
     name: "CPR.settings.moduleMigrationMenu.name",

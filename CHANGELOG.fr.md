@@ -2,9 +2,21 @@
 
 # Journal des modifications
 
+## Version 0.93.3
+
+### Nouvelles fonctionnalités
+
+- Split the Document Browser compendium settings into a pair of tabs so that GMs can choose to disable content by either Compendium Pack or Sourcebook
+
+### Corrections de bugs
+
+- Keep spare ammunition when taking, selling, or deleting a loaded weapon
+- List items behave properly when editing the Description in ProseMirror for Linear Frames
+- Correct chatcard display when rolling autofire damage.
+
 ## Version 0.93.2
 
-### Action requise
+### Action Needed
 
 If any of your actors were affected by runaway stacking bonuses applied to STATs (as reported in gitlab [work item #1473](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1473)), you must first toggle off any Active Effects modifying the STAT before correcting the base value. You may then toggle them back on.
 
@@ -13,6 +25,7 @@ If any of your actors were affected by runaway stacking bonuses applied to STATs
 - Fix weapon range table selections reverting after sheet updates
 - Stop active effect stat bonuses re-stacking onto base stats when a character sheet is updated
 - Correct `Faisal's Customs` brand name
+- Show when audio tracks have loop enabled
 
 ### Att/round
 
@@ -149,12 +162,12 @@ If you have any such items that should not crit, set them manually: on a weapon,
 
 ### Action requise
 
-### Corrections de bugs
+### Bug Fixes
 
 - Add the Medtech's `Medical Tech Skill` & `Surgery Skill` to the list of available Role Abilities when configuring Active Effects
 - Restore `Medical Tech (Cryosystem Operation)` role ability to Medtech role item in the Core compendium.
 
-### Nouvelles fonctionnalités
+### New Features
 
 ## Version 0.92.3
 
@@ -165,7 +178,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
   - Allocate one point to Medical Tech Skills for each point allocated to Medical Tech (Cryosystem) & Medical Tech (Pharmaceuticals)
   - Allocate two points to Surgery Skill for each point allocated to Surgery
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fix bonus damage from `Spot Weakness` not being included in damage calculations for autofire attacks
 - Fix location of upgrade element for equipped armor
@@ -186,7 +199,7 @@ If you have any such items that should not crit, set them manually: on a weapon,
 
 ## Version 0.92.2
 
-### Action requise
+### Action Needed
 
 #### Weapon Quality/Attack Mod
 
@@ -240,7 +253,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92.1
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fix HP/Humanity interacting with the mouse scrollwheel
 - Fix bug preventing extended magazines from modifying weapon ammo count
@@ -253,7 +266,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.92
 
-### Corrections de bugs
+### Bug Fixes
 
 - Remove `templateVersion` from `system.json` which was causing a warning message in the Foundry Admin page.
 - Fixed issue where deleting a Compendia item that has installed items within it, would prompt the user to delete those internal installed items. Since Compendia items only store ephemeral installed-item data (and no real in-world) items exist, this would error or incorrectly delete corresponding in-world items.
@@ -275,7 +288,7 @@ We have fixed a number of Quality/Attack Mod mismatches on weapons in the Compen
 
 ## Version 0.89.0
 
-### Action requise
+### Action Needed
 
 #### Qualité des objets
 
@@ -361,7 +374,7 @@ If you have imported the `Get EMP'd Macro` you will need to delete the copy in y
   - Retire le gestionnaire de nom de la bande programmatique
 - Ensure all SVGs have `width`/`height` set corectly to prevent known Firefox/PIXI bug
 
-### Corrections de bugs
+### Bug Fixes
 
 - \#933 - Corrige de multiples erreurs de compendium / valeurs manquantes, Merci à @Alexander Fokin
 - \#950 - les tests de SD de différents items des compendium sont désormais en gras
@@ -393,7 +406,7 @@ If you have imported the `Get EMP'd Macro` you will need to delete the copy in y
 - Add setting to disable warning when rolling damage without targets
 - The fumble recovery skill for Solos is now accounted for
 
-### Action requise
+### Action Needed
 
 Our v11 Migrations of Active Effects introduced a bug where modifiers to STATs (and only STATs). Caused them to be multiplied by 3.
 
@@ -429,17 +442,17 @@ Unfortunately we cannot revert this automatically so you will need to fix these 
 
 ## Version 0.88.1
 
-### Action requise
+### Action Needed
 
 **WARNING**: IF YOU HAVE UPDATED FROM `0.88.0`/FOUNDRY V11, THIS WAS WRONG (but not your fault). VOUS DEVEZ REVENIR A LA SAUVEGARDE QUE VOUS AVEZ FAITE / FOUNDRY V10, AVANT LA MISE À JOUR À CETTE VERSION. AGAIN, **ROLL BACK TO FOUNDRY V10 AND YOUR BACKUP THAT YOU MADE IN CPR `0.87.6`**, THEN UPDATE DIRECTLY TO `V0.88.1`. Passez sur le Discord si vous avez un problème.
 
-### Corrections de bugs
+### Bug Fixes
 
 - Actually fix a (Foundry) bug where unlinked tokens were losing all of their items.
 
 ## Version 0.88.0
 
-### Action requise
+### Action Needed
 
 We have renamed all Compendia in the system utilizing the new Compendium Folders feature which has meant some changes behind the scenes which mean the pack names themselves have changed.
 
@@ -479,13 +492,13 @@ This means any instances where you have dragged an item from a compendium into a
 
 ## Version 0.87.6
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fix a bug where world items with items installed wouldn't render (introduced in last hotfix).
 
 ## Version 0.87.5
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fix rendering of Actor documents from compendia.
   - Future work: Fix certain updates to compendia documents failing.
@@ -563,7 +576,7 @@ Correction des migrations cassées
 
 ## Version 0.87.0
 
-### Action requise
+### Action Needed
 
 #### Nouveau Discord
 
@@ -873,7 +886,7 @@ We **HIGHLY** recommend that when migration is completed, you **ALWAYS** check t
 
 ## Version 0.85.2 (Hotfix) | Date: 2022-12-15
 
-### Corrections de bugs
+### Bug Fixes
 
 - Corrected a capitalisation error that was causing the included Dystopian City Streets map to disappear. Thanks to Latcher for spotting this!
 
@@ -1085,7 +1098,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Version 0.81.2 (Hotfix) | Date: 2022-08-02
 
-### Corrections de bugs
+### Bug Fixes
 
 - \#458 - The rulers for the DV Calculation is broken for tables with regexp characters in the name [such as (Autofire)]
 - \#455 - Containers/Vendors issues (non-English settings)
@@ -1238,7 +1251,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
   - All items on a mook can be dragged between sheets, allowing the GM to "loot" mooks on behalf of player characters.
   - Several changes to the GitLab README to assist with introducing new developers to the system (Join Us!)
 
-### Corrections de bugs
+### Bug Fixes
 
 - Rubber ammunition no longer ablates armor and will not reduce an actor to below 1 hit points per RAW.
 - Fixed #286 - The item data was not being passed when dragging from a Mook sheet causing the drag/drop to fail. This has been resolved.
@@ -1265,7 +1278,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Version 0.79.0 | Date: 2021-09-11
 
-### Nouvelles fonctionnalités
+### New Features
 
 - Added support for automatic damage application on Characters and Mooks.
   - The damage chat card of weapon attacks now has an additional button to apply the damage to the selected tokens.
@@ -1294,7 +1307,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Feature Request #296: Exotic Weapons from the Core Rulebook are now present in the Weapons Compendium. The Battleglove has been placed into Cyberware Compendium, and Battery Pack has been placed into the Ammo Compendium.
 - Feature Request #319: Item Upgrades are now accessible on a Mook sheet. This includes support for Underbarrel weapons which will display as a usable weapon.
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fixed #292: Attempting to delete installed cyberware is prevented now, as it can leave the actor in a broken state.
 - Fixed #294: Cybersnake and Vampyres cyberware items from the compendium now display their weapon stats in the fight tab.
@@ -1316,7 +1329,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Version 0.78.0 | Date: 2021-08-03
 
-### Nouvelles fonctionnalités
+### New Features
 
 - Cyberware Items which act as weapons can now be configured as such
   - Core Rule Book Examples: Popup Weapons, Big Knucks, Wolvers, etc
@@ -1375,7 +1388,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - The container sheet inventory will now stretch with the window length vertically
 - Many, many little tweaks and improvements to the French translation (thank you @h.gelis and @thevincekun)
 
-### Corrections de bugs
+### Bug Fixes
 
 - Fixed #263: New containers now show infinite stock option, as they are initialized as a shop.
 - Fix #265, #266, #267: Gear tab now remembers scroll position.
@@ -1401,7 +1414,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Migrated the source code to work with foundry version 0.8.X
 - Rewrote the migration code support new features from foundry 0.8.X
 
-### Nouvelles fonctionnalités
+### New Features
 
 - Improvements have been added to the cyberware tab. For foundational cyberware that has no optional slots (such as Borgware), no Used/Total is displayed in the title.
 - Added options to choose how to display the skill values for the mook character sheet. Now one can show it in the same way as it is printed in the book. Please look at the settings for this.
@@ -1469,7 +1482,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
   - Netrunning icons for actors (and some other things) are now included in the system. They can be accessed from the tile browser in "systems/cyberpunk-red-core/icons/netrunning". Big big thanks to Verasunrise (the artist) and Hyriu33 for letting us provide this awesome artwork with our system!
 - Street Drugs have been added to the "Gear" compendium.
 
-### Att/round
+### Changes
 
 - Restructured the code for character and mook sheets for ease of development
 - Changed the scene activation when generating a scene from a net architecture to just viewing the scene. This allows to show the new scene to the GM, but not the players in order to do some more preparation if needed.
@@ -1479,7 +1492,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Default images added for compendia. Images from <https://game-icons.net>. They can be accessed from the file browser in "systems/cyberpunk-red-core/icons/compendium/default".
 - The French translation has been updated to account for all strings in this release. (Thank you VinceKun!)
 
-### Corrections de bugs
+### Bug Fixes
 
 - Borgware items (Shoulder Mount / Implanted Frames / MultiOptic Mount / Shoulder Array) are now classified as foundational cyberware and do not require a missing foundational item.
 - Code added so New Worlds will not immediately go through migration
@@ -1508,7 +1521,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ## Version 0.76.0 | Date: 2021-05-26
 
-### Nouvelles fonctionnalités
+### New Features
 
 - FnWeather made a great video demonstrating some of the following changes which you can find here: <https://www.youtube.com/watch?v=csgB6c5KhkU>. Thanks to him!
 - Added "Option Slots Size" for optional cyberware. This allows proper tracking of cyberware that can use no slots, or multiple slots. By default when first updating to this version all cyberware has an assumed slot size of 1. Please update your optional cyberware accordingly in line with the core rulebook.
@@ -1542,7 +1555,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
   - The suppressive fire option is now considered in mook sheets (same as character sheets, see issue #195).
   - Portrait added in an expandable frame.
 
-### Att/round
+### Changes
 
 - Setting the autofire maximum multiplier on an item will now be taken into account when rolling damage for autofire damage rolls. For weapons defined in the core rules (SMG, H. SMG & Assault Rifles) leaving this as 0 will utilize the core rule set for those items. You can over-ride the core rules (for homebrew) by actually setting this to a non-zero amount. If you set the multiplier in the roll dialog to a value higher than the allowable value, it will default to the maximum allowable multiplier.
 - Characters are now linked to their token by default, Mooks are not.
@@ -1551,7 +1564,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added localization to places where it was not implemented. (!325)
 - Removed "Core" tag from Critical Injury and DV compendia (which should be imported) to make them distinct from "Skills - Core" and "Cyberware - Core" (which should NOT be imported). (!379)
 
-### Corrections de bugs
+### Bug Fixes
 
 - fixed #49 - The equipped glyph now takes the same space as the other two
 - fixed #158 - Stat padding fixed for LUCK and EMP, so that they have the same font size as the others
@@ -1624,7 +1637,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Added a field for a static attack modifier on weapons.
 - Added a warning on cyberware install to remind users that installing cyberware also deducts from maximum humanity.
 
-### Corrections de bugs
+### Bug Fixes
 
 - 'Basic' skills (the ones that all characters have points in) now display as bold again (no issue to reference)
 - Token name now correctly displays in chat when rolling from a macro.
@@ -1668,7 +1681,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 - Foundation for roll glyphs embedded into chat cards implemented.
 - Many changes and fixes for data migration during updates.
 
-### Corrections de bugs
+### Bug Fixes
 
 - Applying status condition icons no longer fails.
 - Custom pause animation no longer disappears on unpause/re-pause.
