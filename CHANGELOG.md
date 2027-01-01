@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 1.2.0-alpha.1
+
+### Upstream
+
+- Merge upstream Cyberpunk RED release 0.93.3: GMs can disable Document Browser content by sourcebook as well as by compendium pack, spare ammunition is kept when taking, selling, or deleting a loaded weapon, the autofire damage chat card shows the correct formula, Linear Frame description lists edit properly, and localization updates.
+
+### Testing
+
+- Pass all 383 unit tests. The licensed Foundry browser suite was not run for this preview.
+
 ## Version 1.1.0
 
 ### Distribution
